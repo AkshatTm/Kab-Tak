@@ -2,12 +2,12 @@
 
 ## Resume block
 <!-- /resume reads this. /done rewrites it. Keep it short. -->
-- **Current slice:** S2 — Chat → task card (built and verified; waiting for review and merge)
-- **Status:** on `slice/S2-chat-card`: T1–T9 done, external review fixes F1–F5 and P1/P2 done, code review, ponytail review and Impeccable audit + polish done. Live eval passed.
-- **Last commit:** see `git log -1` on `slice/S2-chat-card`
-- **Open PR:** #3, ready for review (merge only when the user says "merge"; then move `plans/S2.md` to `plans/archive/`)
-- **Next prompt:** after the merge: "/resume" then "/slice S3", stop after writing the plan.
-- **Blockers / notes:** Groq and Gemini keys are in the main folder's `.env`; no Cerebras key (signup asks for payment details), so it is skipped and untested. The worktree has no `.env`. Free-tier rate limits fail back-to-back requests, so the live eval spaces them. Dev runs use a tmp `KABTAK_DB_URL`. S4 must bundle `parse_task.md` and `config/llm.toml`.
+- **Current slice:** S3 — Chat-driven timer + Today view (not started; S2 merged, PR #3)
+- **Status:** `plans/S3.md` is the next thing to write (`/slice S3`), then wait for approval before building.
+- **Last commit:** see `git log -1` on `main`
+- **Open PR:** none
+- **Next prompt:** "/slice S3", stop after writing the plan.
+- **Blockers / notes:** Groq and Gemini keys are in the main folder's `.env`; no Cerebras key (signup asks for payment details), so it is skipped and untested. Worktrees have no `.env`. Free-tier rate limits fail back-to-back requests, so the live eval spaces them. Dev runs use a tmp `KABTAK_DB_URL`. S4 must bundle `parse_task.md` and `config/llm.toml`. Known gaps from S2 are listed at the bottom.
 
 ## Slice log
 | Slice | Model used | PR | Result / evidence | Notes |
@@ -24,3 +24,14 @@
 - Same linker failure happened twice (no MSVC Build Tools); stopped per rules, user installed them. Not a model escalation.
 - S2: the ADR 0004 guard matches the estimate against durations parsed from the text (`app/chat/durations.py`); bare numbers no longer count. The SPEC 1.3 sentence is both a prompt example and an eval row, so that row does not measure generalisation.
 - S2: the app is dark only for now (`shortcut:` in `ui/src/index.css`); `PRODUCT.md` is the design authority file that the installed Impeccable plugin writes.
+
+## Known gaps from S2
+- Duplicate save when a reply is lost: no idempotency key on `POST /tasks`, so a retry after a lost response creates a second task.
+- Duration parsing accepts "30 min break" or "deadline in 2 hours" as the user's estimate.
+- Two tasks in one message can share one stated duration.
+- No UI-side timeout on the chat request.
+- A slowly trickling LLM reply can outlast the deadline.
+- Cerebras is untested (no key).
+- Tauri window, screen reader and touch are untested.
+- Dark theme only.
+- The eval row that matches the SPEC 1.3 sentence is also a prompt example, so it does not measure generalisation.
