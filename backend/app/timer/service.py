@@ -1,5 +1,6 @@
 """Task + timer service: loads rows, runs the pure state machine, persists, writes events."""
 
+import logging
 import threading
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
@@ -8,6 +9,7 @@ from typing import Any
 from sqlalchemy import Engine, literal_column
 from sqlmodel import Session, col, select
 
+from app.calib.service import record_prediction
 from app.db.models import Category, Event, PartType, Setting, TaskPart
 from app.db.models import Session as SessionRow
 from app.db.models import Task as TaskRow
@@ -22,6 +24,7 @@ from app.timer.studyday import parse_cutoff, study_day
 # shortcut: one lock = one process. The sidecar is a single process; use a DB-level guard if the
 # backend ever runs with several workers.
 _LOCK = threading.Lock()
+log = logging.getLogger(__name__)
 _EVENT = {
     "start": "task_started",
     "pause": "task_paused",
@@ -158,14 +161,21 @@ class TaskService:
 
     # ---- writes ------------------------------------------------------------------------------
     def create_task(self, data: TaskCreate) -> TaskView:
-        with _LOCK, session_scope(self.engine) as s:  # lock: two retries must not both insert
+        with _LOCK:  # lock: two retries must not both insert
             now = self.clock.now()
+            view, predict = self._create(data, now)
+            if predict:
+                self._shadow(view.task.id, now)
+            return view
+
+    def _create(self, data: TaskCreate, now: datetime) -> tuple[TaskView, bool]:
+        with session_scope(self.engine) as s:
             self._check_refs(s, data.category_id, data.parts)
             if data.client_key:
                 same = s.exec(select(TaskRow).where(TaskRow.client_key == data.client_key)).first()
                 if same:
-                    self._retry(s, same, data, now)
-                    return self._view(s, same)
+                    changed = self._retry(s, same, data, now)
+                    return self._view(s, same), bool({"estimate_min", "category_id"} & changed)
             row = TaskRow(
                 client_key=data.client_key,
                 title=data.title,
@@ -183,11 +193,18 @@ class TaskService:
             self._set_parts(s, row.id, data.parts)
             self._event(s, row.id, "task_created", now, {})
             s.flush()
-            return self._view(s, row)
+            return self._view(s, row), True
 
     def update_task(self, task_id: str, data: TaskPatch) -> TaskView:
-        with _LOCK, session_scope(self.engine) as s:  # a concurrent start must not interleave
+        with _LOCK:  # a concurrent start must not interleave
             now = self.clock.now()
+            view, predict = self._update(task_id, data, now)
+            if predict:
+                self._shadow(task_id, now)
+            return view
+
+    def _update(self, task_id: str, data: TaskPatch, now: datetime) -> tuple[TaskView, bool]:
+        with session_scope(self.engine) as s:
             row = self._row(s, task_id)
             sent = data.model_dump(exclude_unset=True, exclude={"parts"})
             for key in ("title", "tentative"):
@@ -202,6 +219,11 @@ class TaskService:
             ):
                 # the guess is what calibration compares against (SPEC 1.6): frozen at first start
                 raise InvalidTransition("estimate and parts can only change before the first start")
+            unstarted = row.status in (Status.DRAFT.value, Status.READY.value)
+            moved = unstarted and any(
+                key in sent and sent[key] != getattr(row, key)
+                for key in ("estimate_min", "category_id")
+            )
             for key, value in sent.items():
                 setattr(row, key, value)
             if row.status == Status.DRAFT.value and row.estimate_min:
@@ -212,7 +234,7 @@ class TaskService:
             if fields:
                 self._event(s, row.id, "task_updated", now, {"fields": fields})
             s.flush()
-            return self._view(s, row)
+            return self._view(s, row), moved
 
     def start(self, task_id: str) -> TaskView:
         return self._run(task_id, "start", None)
@@ -300,7 +322,14 @@ class TaskService:
             self._put(s, _GAP, {"from": gap_from, "to": now.isoformat()})
         self._put(s, _LAST_SEEN, now.isoformat())
 
-    def _retry(self, s: Session, row: TaskRow, data: TaskCreate, now: datetime) -> None:
+    def _shadow(self, task_id: str, now: datetime) -> None:
+        try:
+            with session_scope(self.engine) as s:
+                record_prediction(s, self._row(s, task_id), now)
+        except Exception:
+            log.exception("shadow prediction failed for task %s", task_id)
+
+    def _retry(self, s: Session, row: TaskRow, data: TaskCreate, now: datetime) -> set[str]:
         """Same card sent again: keep what the user changed since. A started task is frozen."""
         sent = data.model_dump(exclude={"parts", "client_key", "source"})
         changed = sorted(k for k, v in sent.items() if getattr(row, k) != v)
@@ -313,7 +342,7 @@ class TaskService:
             self._set_parts(s, row.id, data.parts, replace=True)
             changed.append("parts")
         if not changed:
-            return
+            return set()
         if row.status not in (Status.DRAFT.value, Status.READY.value):
             # answering 201 here would tell the user their change was saved
             raise InvalidTransition("it was already saved and started, so it wasn't changed")
@@ -321,6 +350,7 @@ class TaskService:
             setattr(row, key, value)
         row.status = (Status.READY if row.estimate_min else Status.DRAFT).value
         self._event(s, row.id, "task_updated", now, {"fields": changed})
+        return set(changed)
 
     def _run(
         self, task_id: str, cmd: str, at: datetime | None, stop_body: StopIn | None = None

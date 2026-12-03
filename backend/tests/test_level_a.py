@@ -6,7 +6,6 @@ from hypothesis import strategies as st
 
 from app.calib.level_a import (
     MODEL_VERSION,
-    Forecast,
     Sample,
     bias,
     forecast,
@@ -31,9 +30,8 @@ def test_model_version() -> None:
 
 def test_no_data_uses_the_prior_and_has_no_spread() -> None:
     assert bias([], "A") == pytest.approx(math.log(1.5))
-    assert forecast(60, "A", []) == Forecast(
-        pytest.approx(90), pytest.approx(90), pytest.approx(90)
-    )
+    got = forecast(60, "A", [])
+    assert (got.point_min, got.low_min, got.high_min) == pytest.approx((90, 90, 90))
 
 
 @pytest.mark.parametrize(
