@@ -44,7 +44,9 @@ jobs:
         working-directory: ui
       - run: npm run build
         working-directory: ui
-      - run: cargo clippy -- -D warnings
+      - run: cargo clippy --all-targets -- -D warnings
+        working-directory: src-tauri
+      - run: cargo test
         working-directory: src-tauri
   e2e:
     runs-on: windows-latest
