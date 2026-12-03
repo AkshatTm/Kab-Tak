@@ -67,7 +67,8 @@ export const getCurrent = () => request<TaskOut | null>('/api/tasks/current')
 export const getToday = () => request<TaskOut[]>('/api/tasks')
 export const startTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/start`, {})
 export const pauseTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/pause`, {})
-export const stopTask = (id: string, body: Schema['StopIn']) =>
+type StopBody = Omit<Schema['StopIn'], 'recovered'> & { recovered?: boolean }
+export const stopTask = (id: string, body: StopBody) =>
   request<TaskOut>(`/api/tasks/${id}/stop`, body)
 export const postOutcome = (task_id: string, text: string) =>
   request<Schema['OutcomeResponse']>('/api/chat/outcome', { task_id, text }, CHAT_TIMEOUT_MS)

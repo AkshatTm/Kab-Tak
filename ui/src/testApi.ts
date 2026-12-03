@@ -66,6 +66,7 @@ export const taskOut = (over: Record<string, unknown> = {}) => ({
   wall_min: null,
   open_session_start: '2026-01-01T12:00:00Z',
   closed_min: 0,
+  stop_requested_at: null,
   parts: [
     { id: 'p1', part_type_id: 'pt-practice', planned_qty: 2, completed_qty: null, order: 0 },
   ],

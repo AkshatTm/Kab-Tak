@@ -467,6 +467,45 @@
         "title": "PauseIn",
         "type": "object"
       },
+      "RecoveryOut": {
+        "properties": {
+          "gap_end": {
+            "format": "date-time",
+            "title": "Gap End",
+            "type": "string"
+          },
+          "long_gap": {
+            "title": "Long Gap",
+            "type": "boolean"
+          },
+          "reason": {
+            "enum": [
+              "stop_requested",
+              "last_seen",
+              "started"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "suggested_at": {
+            "format": "date-time",
+            "title": "Suggested At",
+            "type": "string"
+          },
+          "task": {
+            "$ref": "#/components/schemas/TaskOut"
+          }
+        },
+        "required": [
+          "task",
+          "suggested_at",
+          "reason",
+          "gap_end",
+          "long_gap"
+        ],
+        "title": "RecoveryOut",
+        "type": "object"
+      },
       "StopIn": {
         "properties": {
           "at": {
@@ -497,6 +536,11 @@
             ],
             "title": "Outcome",
             "type": "string"
+          },
+          "recovered": {
+            "default": false,
+            "title": "Recovered",
+            "type": "boolean"
           }
         },
         "required": [
@@ -725,6 +769,18 @@
             "title": "Status",
             "type": "string"
           },
+          "stop_requested_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop Requested At"
+          },
           "stopped_at": {
             "anyOf": [
               {
@@ -775,7 +831,8 @@
           "wall_min",
           "parts",
           "open_session_start",
-          "closed_min"
+          "closed_min",
+          "stop_requested_at"
         ],
         "title": "TaskOut",
         "type": "object"
@@ -1221,6 +1278,32 @@
         "summary": "Current Task"
       }
     },
+    "/api/tasks/recovery": {
+      "get": {
+        "operationId": "recovery_api_tasks_recovery_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/RecoveryOut"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Recovery Api Tasks Recovery Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Recovery"
+      }
+    },
     "/api/tasks/running": {
       "get": {
         "operationId": "running_task_api_tasks_running_get",
@@ -1373,6 +1456,65 @@
         "summary": "Patch Task"
       }
     },
+    "/api/tasks/{task_id}/keep-going": {
+      "post": {
+        "operationId": "keep_going_api_tasks__task_id__keep_going_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "title": "Task Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Keep Going"
+      }
+    },
     "/api/tasks/{task_id}/pause": {
       "post": {
         "operationId": "pause_api_tasks__task_id__pause_post",
@@ -1447,6 +1589,82 @@
           }
         },
         "summary": "Pause"
+      }
+    },
+    "/api/tasks/{task_id}/request-stop": {
+      "post": {
+        "operationId": "request_stop_api_tasks__task_id__request_stop_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "title": "Task Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/PauseIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Request Stop"
       }
     },
     "/api/tasks/{task_id}/resume": {

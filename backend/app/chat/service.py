@@ -212,12 +212,13 @@ class ChatService:
                 return answer(f"Already running: {title}", current)
             return answer(f"Resumed: {title}", tasks.resume(current.task.id))
         # done / stuck / partly: the UI stops it once the outcome is known (D5 `at`)
+        asked = tasks.request_stop(current.task.id, None)
         return answer(
             f"How did it go: {title}",
-            current,
+            asked,
             needs="outcome",
             preset=None if command == "done" else command,
-            stop_at=tasks.clock.now(),
+            stop_at=asked.stop_requested_at,
         )
 
     def _failed(self, text: str) -> ChatResponse:

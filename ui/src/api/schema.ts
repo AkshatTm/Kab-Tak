@@ -141,6 +141,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/tasks/recovery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recovery */
+        get: operations["recovery_api_tasks_recovery_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/tasks/running": {
         parameters: {
             query?: never;
@@ -176,6 +193,23 @@ export interface paths {
         patch: operations["patch_task_api_tasks__task_id__patch"];
         trace?: never;
     };
+    "/api/tasks/{task_id}/keep-going": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Keep Going */
+        post: operations["keep_going_api_tasks__task_id__keep_going_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/tasks/{task_id}/pause": {
         parameters: {
             query?: never;
@@ -187,6 +221,23 @@ export interface paths {
         put?: never;
         /** Pause */
         post: operations["pause_api_tasks__task_id__pause_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tasks/{task_id}/request-stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Request Stop */
+        post: operations["request_stop_api_tasks__task_id__request_stop_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -393,6 +444,27 @@ export interface components {
             /** At */
             at?: string | null;
         };
+        /** RecoveryOut */
+        RecoveryOut: {
+            /**
+             * Gap End
+             * Format: date-time
+             */
+            gap_end: string;
+            /** Long Gap */
+            long_gap: boolean;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "stop_requested" | "last_seen" | "started";
+            /**
+             * Suggested At
+             * Format: date-time
+             */
+            suggested_at: string;
+            task: components["schemas"]["TaskOut"];
+        };
         /** StopIn */
         StopIn: {
             /** At */
@@ -407,6 +479,11 @@ export interface components {
              * @enum {string}
              */
             outcome: "done" | "partly" | "stuck";
+            /**
+             * Recovered
+             * @default false
+             */
+            recovered: boolean;
         };
         /** TaskCreate */
         TaskCreate: {
@@ -472,6 +549,8 @@ export interface components {
             started_at: string | null;
             /** Status */
             status: string;
+            /** Stop Requested At */
+            stop_requested_at: string | null;
             /** Stopped At */
             stopped_at: string | null;
             /** Tentative */
@@ -775,6 +854,26 @@ export interface operations {
             };
         };
     };
+    recovery_api_tasks_recovery_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecoveryOut"] | null;
+                };
+            };
+        };
+    };
     running_task_api_tasks_running_get: {
         parameters: {
             query?: never;
@@ -897,7 +996,109 @@ export interface operations {
             };
         };
     };
+    keep_going_api_tasks__task_id__keep_going_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConflictOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     pause_api_tasks__task_id__pause_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PauseIn"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConflictOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    request_stop_api_tasks__task_id__request_stop_post: {
         parameters: {
             query?: never;
             header?: never;

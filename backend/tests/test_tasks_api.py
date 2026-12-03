@@ -57,6 +57,9 @@ def test_every_task_route_needs_the_token(client: TestClient) -> None:
     for method, path in [
         ("get", "/api/tasks"),
         ("get", "/api/tasks/running"),
+        ("get", "/api/tasks/recovery"),
+        ("post", "/api/tasks/x/request-stop"),
+        ("post", "/api/tasks/x/keep-going"),
         ("get", "/api/tasks/x"),
         ("post", "/api/tasks"),
         ("post", "/api/tasks/x/start"),

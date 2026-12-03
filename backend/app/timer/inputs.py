@@ -61,3 +61,4 @@ class StopIn(BaseModel):
     outcome: Literal["done", "partly", "stuck"]
     completed_parts: list[CompletedPart] = []
     at: datetime | None = None
+    recovered: bool = False

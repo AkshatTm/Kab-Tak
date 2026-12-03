@@ -156,6 +156,7 @@ def test_stopping_words_ask_for_the_outcome_and_change_nothing(
     body = say(client, word)
     assert (body["needs"], body["preset"], body["task"]["id"]) == ("outcome", preset, tid)
     assert datetime.fromisoformat(body["stop_at"]) == clock.now()
+    assert datetime.fromisoformat(body["task"]["stop_requested_at"]) == clock.now()
     assert status(client, tid) == ("paused" if paused else "running")
 
 

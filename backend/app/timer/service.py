@@ -2,7 +2,7 @@
 
 import threading
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 from sqlalchemy import Engine, literal_column
@@ -16,6 +16,7 @@ from app.timer import machine
 from app.timer.clock import Clock
 from app.timer.inputs import PartIn, PauseIn, StopIn, TaskCreate, TaskPatch
 from app.timer.machine import InvalidTransition, Span, Status
+from app.timer.recovery import Suggestion, suggest_stop
 from app.timer.studyday import parse_cutoff, study_day
 
 # shortcut: one lock = one process. The sidecar is a single process; use a DB-level guard if the
@@ -28,6 +29,15 @@ _EVENT = {
     "stop": "task_stopped",
 }
 _UNDONE = "timer_undone"
+_STOP_REQUESTED = "stop_requested"
+_STOP_KEPT = "stop_kept"
+_STOP_RELEVANT = (*_EVENT.values(), _UNDONE, _STOP_REQUESTED, _STOP_KEPT)
+_OPEN = (Status.RUNNING.value, Status.PAUSED.value)
+_LAST_SEEN = "last_seen_at"
+_GAP = "activity_gap"
+LONG_GAP = timedelta(minutes=5)
+
+Gap = tuple[datetime | None, datetime]
 
 
 class NotFound(Exception):
@@ -50,6 +60,7 @@ class TaskView:
     parts: list[TaskPart]
     open_session_start: datetime | None
     closed_min: float  # D5: finished spans; the UI adds the open one
+    stop_requested_at: datetime | None = None
 
 
 def _aware_utc(dt: datetime | None) -> datetime | None:
@@ -58,6 +69,10 @@ def _aware_utc(dt: datetime | None) -> datetime | None:
     if dt.tzinfo is None:
         raise BadInput("`at` must include a timezone")
     return dt.astimezone(UTC)
+
+
+def _is_long(gap_from: datetime | None, gap_to: datetime) -> bool:
+    return gap_from is not None and gap_to - gap_from > LONG_GAP
 
 
 class TaskService:
@@ -98,6 +113,23 @@ class TaskService:
                 .order_by(col(TaskRow.tentative), col(TaskRow.created_at).desc())
             ).first()
             return self._view(s, row) if row else None
+
+    def recovery(self) -> tuple[TaskView, Suggestion, datetime, bool] | None:
+        view = self.running_task()
+        if view is None or view.open_session_start is None:
+            return None
+        with session_scope(self.engine) as s:
+            gap = self._gap(s)
+        if gap is None:
+            return None
+        gap_from, gap_to = gap
+        suggestion = suggest_stop(
+            session_start=view.open_session_start,
+            gap_from=gap_from,
+            gap_to=gap_to,
+            stop_requested=view.stop_requested_at,
+        )
+        return (view, suggestion, gap_to, _is_long(gap_from, gap_to)) if suggestion else None
 
     def list_tasks(self, day: date | None) -> list[TaskView]:
         # shortcut: filters in Python; fine for one person's history, push into SQL if it gets slow.
@@ -190,6 +222,44 @@ class TaskService:
     def stop(self, task_id: str, body: StopIn) -> TaskView:
         return self._run(task_id, "stop", _aware_utc(body.at), body)
 
+    def request_stop(self, task_id: str, at: datetime | None) -> TaskView:
+        with _LOCK, session_scope(self.engine) as s:
+            now = self.clock.now()
+            row = self._row(s, task_id)
+            at = _aware_utc(at) or now
+            machine.stop(self._to_machine(s, row), now, at)
+            self._event(s, row.id, _STOP_REQUESTED, now, {"at": at.isoformat()})
+            s.flush()
+            return self._view(s, row)
+
+    def keep_going(self, task_id: str) -> TaskView:
+        with _LOCK, session_scope(self.engine) as s:
+            now = self.clock.now()
+            row = self._row(s, task_id)
+            if row.status not in _OPEN:
+                raise InvalidTransition(f"nothing to keep timing on a {row.status} task")
+            if self._pending_stop(s, row.id):
+                self._event(s, row.id, _STOP_KEPT, now, {})
+            gap = s.get(Setting, _GAP)
+            if gap:
+                s.delete(gap)
+            s.flush()
+            return self._view(s, row)
+
+    def begin_run(self) -> None:
+        self.heartbeat(boot=True)
+
+    def heartbeat(self, boot: bool = False) -> None:
+        with _LOCK, session_scope(self.engine) as s:
+            now = self.clock.now()
+            seen = s.get(Setting, _LAST_SEEN)
+            last = datetime.fromisoformat(seen.value_json) if seen else None
+            slept = last is not None and now - last > LONG_GAP
+            if (boot or slept) and not self._gap_unanswered(s):
+                gap_from = last.isoformat() if last else None
+                self._put(s, _GAP, {"from": gap_from, "to": now.isoformat()})
+            self._put(s, _LAST_SEEN, now.isoformat())
+
     def undo(self) -> TaskView:
         """Reverts the newest timer event, once. Stops cannot be undone."""
         with _LOCK, session_scope(self.engine) as s:
@@ -267,7 +337,8 @@ class TaskService:
                 if cmd == "pause"
                 else machine.stop(old, now, at)
             )
-            self._persist(s, row, old, new, cmd)
+            recovered = bool(stop_body and stop_body.recovered)
+            self._persist(s, row, old, new, cmd, recovered)
             if cmd == "stop":
                 row.active_min = machine.active_min(new, now)
                 row.wall_min = machine.wall_min(new)
@@ -294,6 +365,44 @@ class TaskService:
         return str(row.value_json) if row else default
 
     @staticmethod
+    def _put(s: Session, key: str, value: Any) -> None:
+        row = s.get(Setting, key)
+        if row:
+            row.value_json = value
+        else:
+            s.add(Setting(key=key, value_json=value))
+
+    @staticmethod
+    def _gap(s: Session) -> Gap | None:
+        row = s.get(Setting, _GAP)
+        if row is None:
+            return None
+        start, end = row.value_json["from"], row.value_json["to"]
+        return (datetime.fromisoformat(start) if start else None, datetime.fromisoformat(end))
+
+    def _gap_unanswered(self, s: Session) -> bool:
+        gap = self._gap(s)
+        if gap is None or not _is_long(*gap):
+            return False
+        open_start = s.exec(
+            select(SessionRow.start_at)
+            .join(TaskRow, col(TaskRow.id) == col(SessionRow.task_id))
+            .where(TaskRow.status == Status.RUNNING.value, col(SessionRow.end_at).is_(None))
+        ).first()
+        return open_start is not None and open_start < gap[1]
+
+    @staticmethod
+    def _pending_stop(s: Session, task_id: str) -> datetime | None:
+        newest = s.exec(
+            select(Event)
+            .where(Event.task_id == task_id, col(Event.type).in_(_STOP_RELEVANT))
+            .order_by(literal_column("rowid").desc())
+        ).first()
+        if newest is None or newest.type != _STOP_REQUESTED:
+            return None
+        return datetime.fromisoformat(newest.payload_json["at"])
+
+    @staticmethod
     def _sessions(s: Session, task_id: str) -> list[SessionRow]:
         return list(
             s.exec(
@@ -308,14 +417,21 @@ class TaskService:
         return machine.Task(Status(row.status), row.estimate_min, spans, row.stopped_at)
 
     def _persist(
-        self, s: Session, row: TaskRow, old: machine.Task, new: machine.Task, cmd: str
+        self,
+        s: Session,
+        row: TaskRow,
+        old: machine.Task,
+        new: machine.Task,
+        cmd: str,
+        recovered: bool,
     ) -> None:
         rows = self._sessions(s, row.id)
         if len(new.sessions) > len(old.sessions):
             s.add(SessionRow(task_id=row.id, start_at=new.sessions[-1].start))
         elif rows and new.sessions[-1].end != old.sessions[-1].end:
             rows[-1].end_at = new.sessions[-1].end
-            rows[-1].end_reason = "pause" if cmd == "pause" else "stop"
+            stopped = "recovered" if recovered else "stop"
+            rows[-1].end_reason = "pause" if cmd == "pause" else stopped
         row.status = new.status.value
         row.stopped_at = new.stopped_at
         row.started_at = new.sessions[0].start if new.sessions else None
@@ -363,4 +479,5 @@ class TaskService:
         spans = self._sessions(s, row.id)
         open_start = next((r.start_at for r in reversed(spans) if r.end_at is None), None)
         closed = sum((r.end_at - r.start_at).total_seconds() for r in spans if r.end_at) / 60
-        return TaskView(row, parts, open_start, closed)
+        pending = self._pending_stop(s, row.id) if row.status in _OPEN else None
+        return TaskView(row, parts, open_start, closed, pending)
