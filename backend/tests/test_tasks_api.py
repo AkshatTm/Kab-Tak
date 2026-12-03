@@ -1,9 +1,10 @@
 from collections.abc import Iterator
 from datetime import timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.main import create_app
@@ -37,16 +38,23 @@ def new(client: TestClient, title: str = "t", **kw: Any) -> dict[str, Any]:
     return out
 
 
+def work(client: TestClient, clock: FakeClock, minutes: int) -> None:
+    service = cast(FastAPI, client.app).state.get_service()
+    for _ in range(minutes):
+        clock.advance(1)
+        service.heartbeat()
+
+
 def test_lifecycle_over_http(client: TestClient, clock: FakeClock) -> None:
     t = new(client)
     assert t["status"] == "ready" and t["created_at"].endswith("Z")
     tid = t["id"]
     assert client.post(f"/api/tasks/{tid}/start").json()["status"] == "running"
-    clock.advance(10)
+    work(client, clock, 10)
     assert client.post(f"/api/tasks/{tid}/pause", json={}).json()["status"] == "paused"
     clock.advance(5)
     assert client.post(f"/api/tasks/{tid}/resume").json()["status"] == "running"
-    clock.advance(10)
+    work(client, clock, 10)
     done = client.post(f"/api/tasks/{tid}/stop", json={"outcome": "done"}).json()
     assert (done["status"], done["active_min"], done["wall_min"]) == ("stopped", 20, 25)
     assert client.get(f"/api/tasks/{tid}").json()["outcome"] == "done"

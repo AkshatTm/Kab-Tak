@@ -96,7 +96,7 @@ function Question({ found, onClose }: { found: Recovery; onClose: () => void }) 
 
 export default function RecoveryPrompt({ onVisible }: { onVisible?: (visible: boolean) => void }) {
   const { data, isPending } = useQuery({
-    queryKey: ['recovery'],
+    queryKey: ['tasks', 'recovery'],
     queryFn: getRecovery,
     refetchInterval: 60_000,
     refetchIntervalInBackground: true,

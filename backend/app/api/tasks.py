@@ -15,7 +15,13 @@ from app.api.schemas import (
 )
 from app.timer.inputs import PauseIn, StopIn, TaskCreate, TaskPatch
 from app.timer.machine import InvalidAt, InvalidTransition
-from app.timer.service import AlreadyRunning, BadInput, NotFound, TaskService
+from app.timer.service import (
+    AlreadyRunning,
+    BadInput,
+    NotFound,
+    RecoveryNeeded,
+    TaskService,
+)
 
 router = APIRouter(prefix="/api")
 
@@ -135,3 +141,4 @@ def register_errors(app: FastAPI) -> None:
     app.add_exception_handler(InvalidTransition, handler(409))
     app.add_exception_handler(InvalidAt, handler(422))
     app.add_exception_handler(BadInput, handler(422))
+    app.add_exception_handler(RecoveryNeeded, handler(422))

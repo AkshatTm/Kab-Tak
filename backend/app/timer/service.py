@@ -54,6 +54,10 @@ class AlreadyRunning(Exception):
         self.task_id = task_id
 
 
+class RecoveryNeeded(Exception):
+    pass
+
+
 @dataclass
 class TaskView:
     task: TaskRow
@@ -321,11 +325,26 @@ class TaskService:
     def _run(
         self, task_id: str, cmd: str, at: datetime | None, stop_body: StopIn | None = None
     ) -> TaskView:
-        with _LOCK, session_scope(self.engine) as s:  # lock covers check + write + commit (D6)
+        with _LOCK:  # lock covers check + write + commit (D6)
             now = self.clock.now()  # sampled under the lock so queued commands keep their order
-            self._catch_up(s, now)
+            with session_scope(self.engine) as s:
+                self._catch_up(s, now)
+            return self._apply(task_id, cmd, at, stop_body, now)
+
+    def _apply(
+        self,
+        task_id: str,
+        cmd: str,
+        at: datetime | None,
+        stop_body: StopIn | None,
+        now: datetime,
+    ) -> TaskView:
+        with session_scope(self.engine) as s:
             row = self._row(s, task_id)
             old = self._to_machine(s, row)
+            recovered = bool(stop_body and stop_body.recovered)
+            if cmd in ("pause", "stop") and not recovered:
+                self._check_slept(s, row, at or now)
             if cmd in ("start", "resume"):
                 other = s.exec(
                     select(TaskRow).where(
@@ -345,7 +364,6 @@ class TaskService:
                 if cmd == "pause"
                 else machine.stop(old, now, at)
             )
-            recovered = bool(stop_body and stop_body.recovered)
             self._persist(s, row, old, new, cmd, recovered)
             if cmd == "stop":
                 row.active_min = machine.active_min(new, now)
@@ -398,6 +416,14 @@ class TaskService:
             .where(TaskRow.status == Status.RUNNING.value, col(SessionRow.end_at).is_(None))
         ).first()
         return open_start is not None and open_start < gap[1]
+
+    def _check_slept(self, s: Session, row: TaskRow, end: datetime) -> None:
+        if row.status != Status.RUNNING.value or not self._gap_unanswered(s):
+            return
+        gap = self._gap(s)
+        assert gap is not None and gap[0] is not None
+        if end > gap[0]:
+            raise RecoveryNeeded('answer "Were you still working?" first')
 
     @staticmethod
     def _pending_stop(s: Session, task_id: str) -> datetime | None:

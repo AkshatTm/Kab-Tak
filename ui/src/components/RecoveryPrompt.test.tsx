@@ -184,10 +184,19 @@ it('stays busy until it knows whether the forgotten task is the current one', as
       <RecoveryPrompt onVisible={(visible) => seen.push(visible)} />
     </QueryClientProvider>,
   )
-  await waitFor(() => expect(client.getQueryData(['recovery'])).toBeTruthy())
+  await waitFor(() => expect(client.getQueryData(['tasks', 'recovery'])).toBeTruthy())
   await new Promise((resolve) => setTimeout(resolve, 50))
   expect(seen).toEqual([true])
   release()
   await found()
   expect(seen).toEqual([true])
+})
+
+it('asks as soon as a timer action refreshes the tasks', async () => {
+  let answer: unknown = null
+  const { client, asked } = show(() => answer)
+  await waitFor(() => expect(asked()).toBe(1))
+  answer = recovery()
+  await client.invalidateQueries({ queryKey: ['tasks'] })
+  expect(await found()).toBeInTheDocument()
 })
