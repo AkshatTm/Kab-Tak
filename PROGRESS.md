@@ -2,11 +2,11 @@
 
 ## Resume block
 <!-- /resume reads this. /done rewrites it. Keep it short. -->
-- **Current slice:** S3 — Chat-driven timer + Today view (built; waiting for review and merge)
-- **Status:** on `slice/S3-timer-today`, plan T1–T9 done.
-- **Last commit:** see `git log -1` on `slice/S3-timer-today`
-- **Open PR:** #5, draft, CI green (merge only when the user says "merge"; then move `plans/S3.md` to `plans/archive/`)
-- **Next prompt:** after the merge: "/resume" then "/slice S4" (tagged O: plan on Opus 5.5, build on Sonnet 5.5).
+- **Current slice:** S4 — Windows desktop shell (not started; S3 merged, PR #5)
+- **Status:** tagged **O**: write `plans/S4.md` on Opus 5.5, then build on Sonnet 5.5.
+- **Last commit:** see `git log -1` on `main`
+- **Open PR:** none
+- **Next prompt:** "/resume" then "/slice S4", stop after writing the plan.
 - **Blockers / notes:** Groq and Gemini keys are in the main folder's `.env`; no Cerebras key, so it is untested. Worktrees have no `.env`. Dev runs use a tmp `KABTAK_DB_URL`. S4 must bundle `parse_task.md`, `stop_outcome.md`, `config/llm.toml` and the migrations, and refuse `KABTAK_LLM_FAKE` in release builds.
 
 ## Slice log
