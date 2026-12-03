@@ -57,7 +57,7 @@ def create_app(
     @cache  # no LLM client is built until the first chat request
     def get_chat() -> ChatService:
         llm = completer or LlmChain(load_config(), ProviderKeys(), get_engine())
-        return ChatService(get_engine(), llm)
+        return ChatService(get_engine(), llm, get_service())
 
     app.state.get_chat = get_chat
 

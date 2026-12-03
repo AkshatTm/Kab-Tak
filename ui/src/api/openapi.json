@@ -55,9 +55,45 @@
             "title": "Cards",
             "type": "array"
           },
+          "command": {
+            "anyOf": [
+              {
+                "enum": [
+                  "start",
+                  "pause",
+                  "resume",
+                  "done",
+                  "stuck",
+                  "partly",
+                  "undo",
+                  "today"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Command"
+          },
           "intent": {
             "title": "Intent",
             "type": "string"
+          },
+          "needs": {
+            "anyOf": [
+              {
+                "enum": [
+                  "outcome",
+                  "resolve_running"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Needs"
           },
           "parse_json": {
             "anyOf": [
@@ -75,9 +111,56 @@
             "title": "Parsed",
             "type": "boolean"
           },
+          "preset": {
+            "anyOf": [
+              {
+                "enum": [
+                  "stuck",
+                  "partly"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preset"
+          },
           "reply": {
             "title": "Reply",
             "type": "string"
+          },
+          "running_task": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TaskOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stop_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop At"
+          },
+          "task": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TaskOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
