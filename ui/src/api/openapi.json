@@ -389,6 +389,19 @@
             ],
             "title": "Category Id"
           },
+          "client_key": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Key"
+          },
           "estimate_min": {
             "anyOf": [
               {

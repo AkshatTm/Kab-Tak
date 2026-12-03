@@ -28,22 +28,36 @@ async function errorText(res: Response): Promise<string> {
   return `the backend answered ${res.status}`
 }
 
-async function request<T>(path: string, body?: unknown): Promise<T> {
+// A chat call waits for the LLM chain: keep this above `deadline_s` in config/llm.toml.
+const CHAT_TIMEOUT_MS = 20_000
+const TIMEOUT_MS = 10_000
+
+async function request<T>(path: string, body?: unknown, timeoutMs = TIMEOUT_MS): Promise<T> {
   const headers: Record<string, string> = { 'X-KabTak-Token': TOKEN }
   if (body !== undefined) headers['Content-Type'] = 'application/json'
-  const res = await fetch(`${BASE}${path}`, {
-    method: body === undefined ? 'GET' : 'POST',
-    headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
-  })
-  if (!res.ok) throw new ApiError(res.status, await errorText(res))
-  return (await res.json()) as T
+  const abort = new AbortController()
+  const timer = setTimeout(() => abort.abort(), timeoutMs)
+  try {
+    const res = await fetch(`${BASE}${path}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: abort.signal,
+    })
+    if (!res.ok) throw new ApiError(res.status, await errorText(res))
+    return (await res.json()) as T
+  } catch (error) {
+    if (abort.signal.aborted) throw new ApiError(0, 'the backend took too long to answer')
+    throw error
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 export const getHealth = () => request<Health>('/api/health')
 export const getCategories = () => request<Category[]>('/api/categories')
 export const getPartTypes = () => request<PartType[]>('/api/part-types')
-export const postChat = (text: string) => request<ChatResponse>('/api/chat', { text })
+export const postChat = (text: string) => request<ChatResponse>('/api/chat', { text }, CHAT_TIMEOUT_MS)
 export const createTask = (task: TaskCreate) => request<Schema['TaskOut']>('/api/tasks', task)
 export const postCorrection = (correction: Schema['CorrectionIn']) =>
   request<Schema['CorrectionOut']>('/api/corrections', correction)

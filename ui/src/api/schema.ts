@@ -352,6 +352,8 @@ export interface components {
         TaskCreate: {
             /** Category Id */
             category_id?: string | null;
+            /** Client Key */
+            client_key?: string | null;
             /** Estimate Min */
             estimate_min?: number | null;
             /** Familiarity */

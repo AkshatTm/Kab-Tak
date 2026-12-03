@@ -96,10 +96,16 @@ class TaskService:
 
     # ---- writes ------------------------------------------------------------------------------
     def create_task(self, data: TaskCreate) -> TaskView:
-        now = self.clock.now()
-        with session_scope(self.engine) as s:
+        with _LOCK, session_scope(self.engine) as s:  # lock: two retries must not both insert
+            now = self.clock.now()
             self._check_refs(s, data.category_id, data.parts)
+            if data.client_key:
+                same = s.exec(select(TaskRow).where(TaskRow.client_key == data.client_key)).first()
+                if same:
+                    self._retry(s, same, data, now)
+                    return self._view(s, same)
             row = TaskRow(
+                client_key=data.client_key,
                 title=data.title,
                 raw_text=data.raw_text,
                 category_id=data.category_id,
@@ -159,6 +165,27 @@ class TaskService:
         return self._run(task_id, "stop", _aware_utc(body.at), body)
 
     # ---- internals ---------------------------------------------------------------------------
+    def _retry(self, s: Session, row: TaskRow, data: TaskCreate, now: datetime) -> None:
+        """Same card sent again: keep what the user changed since, unless the timer has started."""
+        if row.status not in (Status.DRAFT.value, Status.READY.value):
+            return
+        sent = data.model_dump(exclude={"parts", "client_key", "source"})
+        changed = sorted(k for k, v in sent.items() if getattr(row, k) != v)
+        old = s.exec(
+            select(TaskPart).where(TaskPart.task_id == row.id).order_by(col(TaskPart.order))
+        ).all()
+        if [(p.part_type_id, p.planned_qty) for p in old] != [
+            (p.part_type_id, p.planned_qty) for p in data.parts
+        ]:
+            self._set_parts(s, row.id, data.parts, replace=True)
+            changed.append("parts")
+        if not changed:
+            return
+        for key, value in sent.items():
+            setattr(row, key, value)
+        row.status = (Status.READY if row.estimate_min else Status.DRAFT).value
+        self._event(s, row.id, "task_updated", now, {"fields": changed})
+
     def _run(
         self, task_id: str, cmd: str, at: datetime | None, stop_body: StopIn | None = None
     ) -> TaskView:
