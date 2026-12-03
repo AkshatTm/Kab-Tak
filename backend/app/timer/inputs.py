@@ -32,6 +32,8 @@ class TaskCreate(BaseModel):
     familiarity: Literal["new", "familiar"] | None = None
     source: Literal["chat", "retro", "manual"] = "manual"
     parts: list[PartIn] = []
+    # one per card, resent on retry, so a lost reply cannot create a second task
+    client_key: Text | None = Field(default=None, min_length=1, max_length=64)
 
 
 class TaskPatch(BaseModel):

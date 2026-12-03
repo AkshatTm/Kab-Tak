@@ -20,6 +20,8 @@ node_modules/
 dist/
 *.tsbuildinfo
 coverage/
+playwright-report/
+test-results/
 # Rust / Tauri
 target/
 src-tauri/gen/

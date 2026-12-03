@@ -45,11 +45,12 @@ it('typing a guess enables Confirm and submitting saves the edited card', async 
   expect(await screen.findByText(/^Saved/)).toBeInTheDocument()
   const [task] = api.posts('POST /api/tasks')
   expect(task.body).toEqual({
+    client_key: expect.any(String),
     ...CARD,
     estimate_min: 40,
     parts: [{ part_type_id: 'pt-practice', planned_qty: 3 }],
   })
-  expect(onSaved).toHaveBeenCalledOnce()
+  await waitFor(() => expect(onSaved).toHaveBeenCalledOnce()) // runs in an effect
 })
 
 it('records one correction for an edited card', async () => {
@@ -151,4 +152,25 @@ it('returns focus to the guess when saving fails', async () => {
   enter()
   await screen.findByRole('alert')
   expect(guess()).toHaveFocus()
+})
+
+it('sends the same key again when a failed save is retried, and a new key per card', async () => {
+  let calls = 0
+  const api = fakeBackend({
+    'POST /api/tasks': () =>
+      ++calls === 1 ? new Response('x', { status: 500 }) : Response.json({ id: 't1' }, { status: 201 }),
+  })
+  show(30)
+  enter()
+  await screen.findByRole('alert')
+  enter()
+  await screen.findByText(/^Saved/)
+  cleanup()
+  show(30)
+  enter()
+  await screen.findByText(/^Saved/)
+  const [first, retry, other] = api.posts('POST /api/tasks').map((p) => (p.body as { client_key: string }).client_key)
+  expect(first).toBeTruthy()
+  expect(retry).toBe(first)
+  expect(other).not.toBe(first)
 })

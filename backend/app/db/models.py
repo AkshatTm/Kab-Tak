@@ -45,6 +45,7 @@ class Task(SQLModel, table=True):
     stopped_at: datetime | None = Field(default=None, sa_type=UTCDateTime)
     active_min: float | None = None
     wall_min: float | None = None
+    client_key: str | None = Field(default=None, unique=True, index=True)  # create retries
 
 
 class TaskPart(SQLModel, table=True):

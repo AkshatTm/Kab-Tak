@@ -21,6 +21,7 @@ export default function TaskCard(props: Props) {
   const [problem, setProblem] = useState<string | null>(null)
   const [correctionLost, setCorrectionLost] = useState(false)
   const busy = useRef(false)
+  const [clientKey] = useState(() => crypto.randomUUID()) // same key on every retry of this card
   const reported = useRef(false)
   const reasonId = useId()
   const guessBox = useRef<HTMLInputElement>(null)
@@ -40,7 +41,7 @@ export default function TaskCard(props: Props) {
     setPhase('saving')
     setProblem(null)
     try {
-      await createTask(toTaskCreate(draft))
+      await createTask({ ...toTaskCreate(draft), client_key: clientKey })
     } catch (error) {
       busy.current = false
       setPhase('editing')

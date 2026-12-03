@@ -1,21 +1,26 @@
-"""Chat text -> task cards (SPEC §2.3, §2.4). Nothing is persisted here."""
+"""Chat text -> timer commands or task cards (SPEC §2.3, §2.4). Only commands change data."""
 
 import json
 import re
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from importlib.resources import files
-from typing import Any, Protocol, TypeVar
+from typing import Any, Literal, Protocol, TypeVar
 
 from pydantic import BaseModel
 from sqlalchemy import Engine
 from sqlmodel import col, select
 
+from app.api.schemas import TaskOut
 from app.chat.durations import stated_estimate, strip_unsaid
-from app.chat.schema import ParsedTask, ParseResult
+from app.chat.fastpath import Command, match
+from app.chat.schema import OutcomeParse, ParsedTask, ParseResult
 from app.db.models import Category, Correction, PartType
 from app.db.session import session_scope
-from app.timer.inputs import PartIn, TaskCreate
+from app.timer.clock import SystemClock
+from app.timer.inputs import CompletedPart, PartIn, PauseIn, TaskCreate
+from app.timer.machine import InvalidTransition, Status
+from app.timer.service import AlreadyRunning, BadInput, TaskService, TaskView
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -42,12 +47,28 @@ class ChatResponse(BaseModel):
     cards: list[TaskCreate]
     parsed: bool
     parse_json: dict[str, Any] | None
+    # set only when intent is "command"
+    command: Command | None = None
+    needs: Literal["outcome", "resolve_running"] | None = None
+    preset: Literal["stuck", "partly"] | None = None
+    task: TaskOut | None = None
+    running_task: TaskOut | None = None
+    stop_at: datetime | None = None  # the moment the command was typed
+
+
+class OutcomeResponse(BaseModel):
+    reply: str
+    parsed: bool
+    parts: list[CompletedPart]
 
 
 class ChatService:
-    def __init__(self, engine: Engine, completer: Completer) -> None:
+    def __init__(
+        self, engine: Engine, completer: Completer, tasks: TaskService | None = None
+    ) -> None:
         self.engine = engine
         self.completer = completer
+        self.tasks = tasks or TaskService(engine, SystemClock())
 
     def add_correction(
         self, raw_text: str, llm_output: dict[str, Any] | None, corrected: TaskCreate
@@ -63,6 +84,9 @@ class ChatService:
         return row.id
 
     def parse(self, text: str) -> ChatResponse:
+        command = match(text)
+        if command:
+            return self._command(command)
         with session_scope(self.engine) as s:
             categories = s.exec(select(Category).order_by(Category.name)).all()
             part_types = s.exec(select(PartType).order_by(PartType.key)).all()
@@ -102,6 +126,98 @@ class ChatService:
 
         return ChatResponse(
             intent=intent, reply=reply, cards=cards, parsed=True, parse_json=result.model_dump()
+        )
+
+    def parse_outcome(self, task_id: str, text: str) -> OutcomeResponse:
+        """ "Partly" free text -> completed quantities, for the user to confirm. Saves nothing."""
+        planned = self.tasks.get_task(task_id).parts
+        if not planned:
+            raise BadInput("this task has no parts")
+        types = {t.id: t for t in self.tasks.part_types()}
+        listing = chr(10).join(
+            f"{i}. {types[p.part_type_id].key}, planned {p.planned_qty:g} "
+            f"{types[p.part_type_id].unit}"
+            for i, p in enumerate(planned)
+        )
+        template = files("app.chat").joinpath("prompts", "stop_outcome.md")
+        system = template.read_text(encoding="utf-8").replace("{{parts}}", listing)
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": text}]
+        result = self.completer.complete_json(messages, OutcomeParse)
+        if result is None:
+            return OutcomeResponse(
+                reply="Couldn't read that. Fill in what got done.", parsed=False, parts=[]
+            )
+        done: dict[int, float] = {}
+        for p in result.parts:
+            if 0 <= p.index < len(planned):
+                done.setdefault(p.index, p.completed_qty)
+        return OutcomeResponse(
+            reply="Check what got done, then save.",
+            parsed=True,
+            parts=[
+                CompletedPart(part_id=planned[i].id, completed_qty=qty) for i, qty in done.items()
+            ],
+        )
+
+    def _command(self, command: Command) -> ChatResponse:
+        tasks = self.tasks
+
+        def answer(reply: str, view: TaskView | None = None, **extra: Any) -> ChatResponse:
+            return ChatResponse(
+                intent="command",
+                command=command,
+                reply=reply,
+                cards=[],
+                parsed=True,
+                parse_json=None,
+                task=TaskOut.of(view) if view else None,
+                **extra,
+            )
+
+        if command == "today":
+            return answer("Here's today.")
+        if command == "undo":
+            try:
+                undone = tasks.undo()
+            except InvalidTransition:
+                return answer("Nothing to undo.")
+            return answer(f"Undone: {undone.task.title}", undone)
+        if command == "start":
+            ready = tasks.ready_task()
+            if ready is None:
+                return answer("No task is ready. Tell me what you're working on.")
+            try:
+                started = tasks.start(ready.task.id)
+            except AlreadyRunning as busy:
+                other = tasks.get_task(busy.task_id)
+                return answer(
+                    f"Still running: {other.task.title}",
+                    ready,
+                    needs="resolve_running",
+                    running_task=TaskOut.of(other),
+                    stop_at=tasks.clock.now(),
+                )
+            return answer(f"Started: {started.task.title}", started)
+
+        current = tasks.current_task()
+        if current is None:
+            return answer("Nothing is paused." if command == "resume" else "Nothing is running.")
+        title, running = current.task.title, current.task.status == Status.RUNNING
+        if command == "pause":
+            if not running:
+                return answer(f"Already paused: {title}", current)
+            return answer(f"Paused: {title}", tasks.pause(current.task.id, PauseIn()))
+        if command == "resume":
+            if running:
+                return answer(f"Already running: {title}", current)
+            return answer(f"Resumed: {title}", tasks.resume(current.task.id))
+        # done / stuck / partly: the UI stops it once the outcome is known (D5 `at`)
+        return answer(
+            f"How did it go: {title}",
+            current,
+            needs="outcome",
+            preset=None if command == "done" else command,
+            stop_at=tasks.clock.now(),
         )
 
     def _failed(self, text: str) -> ChatResponse:

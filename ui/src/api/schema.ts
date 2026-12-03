@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/chat/outcome": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Outcome */
+        post: operations["outcome_api_chat_outcome_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/corrections": {
         parameters: {
             query?: never;
@@ -101,6 +118,23 @@ export interface paths {
         put?: never;
         /** Create Task */
         post: operations["create_task_api_tasks_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tasks/current": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Current Task */
+        get: operations["current_task_api_tasks_current_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -232,16 +266,26 @@ export interface components {
         ChatResponse: {
             /** Cards */
             cards: components["schemas"]["TaskCreate"][];
+            /** Command */
+            command?: ("start" | "pause" | "resume" | "done" | "stuck" | "partly" | "undo" | "today") | null;
             /** Intent */
             intent: string;
+            /** Needs */
+            needs?: ("outcome" | "resolve_running") | null;
             /** Parse Json */
             parse_json: {
                 [key: string]: unknown;
             } | null;
             /** Parsed */
             parsed: boolean;
+            /** Preset */
+            preset?: ("stuck" | "partly") | null;
             /** Reply */
             reply: string;
+            running_task?: components["schemas"]["TaskOut"] | null;
+            /** Stop At */
+            stop_at?: string | null;
+            task?: components["schemas"]["TaskOut"] | null;
         };
         /** CompletedPart */
         CompletedPart: {
@@ -296,6 +340,22 @@ export interface components {
             status: "ok";
             /** Version */
             version: string;
+        };
+        /** OutcomeIn */
+        OutcomeIn: {
+            /** Task Id */
+            task_id: string;
+            /** Text */
+            text: string;
+        };
+        /** OutcomeResponse */
+        OutcomeResponse: {
+            /** Parsed */
+            parsed: boolean;
+            /** Parts */
+            parts: components["schemas"]["CompletedPart"][];
+            /** Reply */
+            reply: string;
         };
         /** PartIn */
         PartIn: {
@@ -352,6 +412,8 @@ export interface components {
         TaskCreate: {
             /** Category Id */
             category_id?: string | null;
+            /** Client Key */
+            client_key?: string | null;
             /** Estimate Min */
             estimate_min?: number | null;
             /** Familiarity */
@@ -383,6 +445,8 @@ export interface components {
             active_min: number | null;
             /** Category Id */
             category_id: string | null;
+            /** Closed Min */
+            closed_min: number;
             /**
              * Created At
              * Format: date-time
@@ -499,6 +563,48 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ChatResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    outcome_api_chat_outcome_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutcomeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutcomeResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
                 };
             };
             /** @description Validation Error */
@@ -645,6 +751,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    current_task_api_tasks_current_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskOut"] | null;
                 };
             };
         };

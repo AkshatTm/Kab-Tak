@@ -24,6 +24,8 @@ export function fakeBackend(routes: Record<string, () => Response> = {}) {
     'GET /api/health': () => Response.json({ status: 'ok', version: '0.1.0', db: 'ok' }),
     'GET /api/categories': () => Response.json(CATEGORIES),
     'GET /api/part-types': () => Response.json(PART_TYPES),
+    'GET /api/tasks': () => Response.json([]),
+    'GET /api/tasks/current': () => Response.json(null),
     'POST /api/tasks': () => Response.json({ id: 't1' }, { status: 201 }),
     'POST /api/corrections': () => Response.json({ id: 'c1' }, { status: 201 }),
     ...routes,
@@ -44,3 +46,28 @@ export function fakeBackend(routes: Record<string, () => Response> = {}) {
   )
   return { sent, posts: (route: string) => sent.filter((s) => s.route === route) }
 }
+
+/** A TaskOut as the backend sends it. */
+export const taskOut = (over: Record<string, unknown> = {}) => ({
+  id: 't1',
+  title: 'Graph problems',
+  raw_text: null,
+  category_id: 'cat-dsa',
+  estimate_min: 40,
+  status: 'running',
+  outcome: null,
+  tentative: false,
+  familiarity: null,
+  source: 'chat',
+  created_at: '2026-01-01T12:00:00Z',
+  started_at: '2026-01-01T12:00:00Z',
+  stopped_at: null,
+  active_min: null,
+  wall_min: null,
+  open_session_start: '2026-01-01T12:00:00Z',
+  closed_min: 0,
+  parts: [
+    { id: 'p1', part_type_id: 'pt-practice', planned_qty: 2, completed_qty: null, order: 0 },
+  ],
+  ...over,
+})

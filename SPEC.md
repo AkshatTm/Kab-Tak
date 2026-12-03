@@ -119,8 +119,16 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
 - If all providers fail: show "Couldn't understand that — fill the card manually" with an empty editable card.
 
 ### 2.4 Chat pipeline
-1. **Fast path (no LLM):** regex/keyword match for `start`, `break|pause`, `back|resume`, `done|stop`,
-   `stuck`, `partly`, `undo`, `today`. Case-insensitive, Hinglish-tolerant variants allowed.
+1. **Fast path (no LLM):** the **whole message** is one command word (case- and punctuation-insensitive):
+   `start|shuru|शुरू`, `break|pause|ruko|रुको`, `back|resume`, `done|stop|ho gaya|hogaya|हो गया`,
+   `stuck`, `partly`, `undo`, `today`.
+   - `start` takes the newest `ready` task. If another task is running, the user picks *pause it and start*
+     or *stop it first* (the normal outcome step).
+   - `break`, `done`, `stuck`, `partly` act on the running task, else the most recently paused one;
+     `back` resumes the most recently paused one and the reply names it.
+   - `done`, `stuck`, `partly` stop the task only once the outcome is known, with `at` = the moment the
+     command was typed.
+   - `undo` reverses the newest timer event of any task, once. A stop cannot be undone.
 2. **LLM path:** everything else goes to the parser with the system prompt in `chat/prompts/parse_task.md`,
    the list of categories and part types, and up to 10 recent correction examples (few-shot from the user's own fixes).
 3. Output is an **intent**: `create_task | update_task | stop_with_outcome | retro_log | plan_check | question | unknown`.
@@ -141,7 +149,7 @@ stop − first start.
 |---|---|
 | `categories` | id, name (unique), parent_id (nullable, for subcategories), created_at |
 | `part_types` | id, key (e.g. `video_watch`), unit (`content_min`, `problems`, `units`, `pages`, `items`), label |
-| `tasks` | id, title, raw_text, category_id, estimate_min, status, outcome (`done/partly/stuck/null`), tentative (bool), familiarity (`new/familiar/null`), source (`chat/retro/manual`), created_at, started_at, stopped_at, active_min, wall_min (both float minutes) |
+| `tasks` | id, title, raw_text, category_id, estimate_min, status, outcome (`done/partly/stuck/null`), tentative (bool), familiarity (`new/familiar/null`), source (`chat/retro/manual`), created_at, started_at, stopped_at, active_min, wall_min (both float minutes), client_key (unique, nullable) |
 | `task_parts` | id, task_id, part_type_id, planned_qty, completed_qty, order |
 | `sessions` | id, task_id, start_at, end_at (nullable while running), end_reason (`pause/stop/idle/recovered`) |
 | `predictions` | id, task_id, model_level (`A/B/C`), model_version, point_min, low_min, high_min, shown (bool), created_at |
@@ -185,15 +193,17 @@ Seed categories: `DSA`, `Theory subject`, `Assignment`, `Project coding`, `Admin
 | Method & path | Purpose |
 |---|---|
 | `GET /health` | liveness + DB + version |
-| `POST /chat` | `{text}` → `{intent, reply, cards[], parsed, parse_json}`; each card is a valid `POST /tasks` body |
+| `POST /chat` | `{text}` → `{intent, reply, cards[], parsed, parse_json}`; each card is a valid `POST /tasks` body. A command word answers `intent="command"` plus `command`, `task`, `needs` (`outcome` / `resolve_running`), `preset`, `running_task`, `stop_at` |
+| `POST /chat/outcome` | `{task_id, text}` → `{reply, parsed, parts: [{part_id, completed_qty}]}` for the *Partly* card; saves nothing |
 | `POST /corrections` | `{raw_text, llm_output_json, corrected_json}`, sent when a card was edited before confirm |
-| `POST /tasks` | create from confirmed card |
+| `POST /tasks` | create from confirmed card. Optional `client_key`: a retry with the same key returns the same task (updated if it has not been started) |
 | `PATCH /tasks/{id}` | edit fields / parts |
 | `POST /tasks/{id}/start` · `/pause` · `/resume` | timer control. `start`/`resume` return 409 `{detail, running_task_id}` when another task is running. `pause` takes optional `{at}` |
 | `POST /tasks/{id}/stop` | `{outcome, completed_parts?, at?}` (legal from running or paused) |
 | `GET /categories` · `GET /part-types` | seeded lookup lists (ids needed to create tasks) |
 | `POST /tasks/retro` | retro log |
 | `GET /tasks?date=YYYY-MM-DD` | today/any day view |
+| `GET /tasks/current` | the running task, else the most recently paused one; `closed_min` + `open_session_start` give elapsed time |
 | `GET /tasks/running` | current running task (for recovery + mini timer) |
 | `POST /predict` | `{draft task}` → prediction (stored; `shown` depends on mode) |
 | `GET /calibration` | per-category multipliers, rates, sample counts, mode status |

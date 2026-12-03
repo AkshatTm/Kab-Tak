@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from typing import Any
 
-from sqlalchemy import Engine
+from sqlalchemy import Engine, literal_column
 from sqlmodel import Session, col, select
 
 from app.db.models import Category, Event, PartType, Setting, TaskPart
@@ -27,6 +27,7 @@ _EVENT = {
     "resume": "task_resumed",
     "stop": "task_stopped",
 }
+_UNDONE = "timer_undone"
 
 
 class NotFound(Exception):
@@ -48,6 +49,7 @@ class TaskView:
     task: TaskRow
     parts: list[TaskPart]
     open_session_start: datetime | None
+    closed_min: float  # D5: finished spans; the UI adds the open one
 
 
 def _aware_utc(dt: datetime | None) -> datetime | None:
@@ -73,6 +75,30 @@ class TaskService:
             row = s.exec(select(TaskRow).where(TaskRow.status == Status.RUNNING.value)).first()
             return self._view(s, row) if row else None
 
+    def current_task(self) -> TaskView | None:
+        """The running task, else the one paused most recently."""
+        running = self.running_task()
+        if running:
+            return running
+        with session_scope(self.engine) as s:
+            row = s.exec(
+                select(TaskRow)
+                .join(SessionRow, col(SessionRow.task_id) == col(TaskRow.id))
+                .where(TaskRow.status == Status.PAUSED.value)
+                .order_by(col(SessionRow.end_at).desc())
+            ).first()
+            return self._view(s, row) if row else None
+
+    def ready_task(self) -> TaskView | None:
+        """What a bare "start" means: newest never-started task with a guess; "maybe" ones last."""
+        with session_scope(self.engine) as s:
+            row = s.exec(
+                select(TaskRow)
+                .where(TaskRow.status == Status.READY.value)
+                .order_by(col(TaskRow.tentative), col(TaskRow.created_at).desc())
+            ).first()
+            return self._view(s, row) if row else None
+
     def list_tasks(self, day: date | None) -> list[TaskView]:
         # shortcut: filters in Python; fine for one person's history, push into SQL if it gets slow.
         with session_scope(self.engine) as s:
@@ -96,10 +122,16 @@ class TaskService:
 
     # ---- writes ------------------------------------------------------------------------------
     def create_task(self, data: TaskCreate) -> TaskView:
-        now = self.clock.now()
-        with session_scope(self.engine) as s:
+        with _LOCK, session_scope(self.engine) as s:  # lock: two retries must not both insert
+            now = self.clock.now()
             self._check_refs(s, data.category_id, data.parts)
+            if data.client_key:
+                same = s.exec(select(TaskRow).where(TaskRow.client_key == data.client_key)).first()
+                if same:
+                    self._retry(s, same, data, now)
+                    return self._view(s, same)
             row = TaskRow(
+                client_key=data.client_key,
                 title=data.title,
                 raw_text=data.raw_text,
                 category_id=data.category_id,
@@ -158,7 +190,57 @@ class TaskService:
     def stop(self, task_id: str, body: StopIn) -> TaskView:
         return self._run(task_id, "stop", _aware_utc(body.at), body)
 
+    def undo(self) -> TaskView:
+        """Reverts the newest timer event, once. Stops cannot be undone."""
+        with _LOCK, session_scope(self.engine) as s:
+            now = self.clock.now()
+            last = s.exec(
+                select(Event)
+                .where(col(Event.type).in_([*_EVENT.values(), _UNDONE]))
+                # shortcut: SQLite insertion order (events are never deleted, and the wall clock
+                # can jump); add a sequence column if this moves to Postgres
+                .order_by(literal_column("rowid").desc())
+            ).first()
+            cmd = next((c for c, t in _EVENT.items() if last and t == last.type), None)
+            if last is None or last.task_id is None or cmd is None:
+                raise InvalidTransition("nothing to undo")
+            row = self._row(s, last.task_id)
+            new = machine.undo(self._to_machine(s, row), cmd)
+            rows = self._sessions(s, row.id)
+            if len(new.sessions) < len(rows):
+                s.delete(rows[-1])  # the span this start/resume opened; the event log keeps it
+            else:
+                rows[-1].end_at = None
+                rows[-1].end_reason = None
+            row.status = new.status.value
+            row.started_at = new.sessions[0].start if new.sessions else None
+            self._event(s, row.id, _UNDONE, now, {"undid": cmd})
+            s.flush()
+            return self._view(s, row)
+
     # ---- internals ---------------------------------------------------------------------------
+    def _retry(self, s: Session, row: TaskRow, data: TaskCreate, now: datetime) -> None:
+        """Same card sent again: keep what the user changed since. A started task is frozen."""
+        sent = data.model_dump(exclude={"parts", "client_key", "source"})
+        changed = sorted(k for k, v in sent.items() if getattr(row, k) != v)
+        old = s.exec(
+            select(TaskPart).where(TaskPart.task_id == row.id).order_by(col(TaskPart.order))
+        ).all()
+        if [(p.part_type_id, p.planned_qty) for p in old] != [
+            (p.part_type_id, p.planned_qty) for p in data.parts
+        ]:
+            self._set_parts(s, row.id, data.parts, replace=True)
+            changed.append("parts")
+        if not changed:
+            return
+        if row.status not in (Status.DRAFT.value, Status.READY.value):
+            # answering 201 here would tell the user their change was saved
+            raise InvalidTransition("it was already saved and started, so it wasn't changed")
+        for key, value in sent.items():
+            setattr(row, key, value)
+        row.status = (Status.READY if row.estimate_min else Status.DRAFT).value
+        self._event(s, row.id, "task_updated", now, {"fields": changed})
+
     def _run(
         self, task_id: str, cmd: str, at: datetime | None, stop_body: StopIn | None = None
     ) -> TaskView:
@@ -278,5 +360,7 @@ class TaskService:
                 select(TaskPart).where(TaskPart.task_id == row.id).order_by(col(TaskPart.order))
             ).all()
         )
-        open_row = next((r for r in reversed(self._sessions(s, row.id)) if r.end_at is None), None)
-        return TaskView(row, parts, open_row.start_at if open_row else None)
+        spans = self._sessions(s, row.id)
+        open_start = next((r.start_at for r in reversed(spans) if r.end_at is None), None)
+        closed = sum((r.end_at - r.start_at).total_seconds() for r in spans if r.end_at) / 60
+        return TaskView(row, parts, open_start, closed)

@@ -100,6 +100,20 @@ def stop(task: Task, now: datetime, at: datetime | None = None) -> Task:
     return replace(task, status=Status.STOPPED, sessions=sessions, stopped_at=at)
 
 
+def undo(task: Task, last_cmd: str) -> Task:
+    """The state before `last_cmd`, which must be the command that produced `task`."""
+    spans = task.sessions
+    if last_cmd == "start" and task.status is Status.RUNNING and len(spans) == 1:
+        return replace(task, status=Status.READY, sessions=())
+    if last_cmd == "pause" and task.status is Status.PAUSED:
+        return replace(
+            task, status=Status.RUNNING, sessions=(*spans[:-1], Span(spans[-1].start, None))
+        )
+    if last_cmd == "resume" and task.status is Status.RUNNING and len(spans) > 1:
+        return replace(task, status=Status.PAUSED, sessions=spans[:-1])
+    raise InvalidTransition("nothing to undo")
+
+
 def active_min(task: Task, now: datetime) -> float:
     """Sum of closed spans plus the open span up to `now`, in float minutes."""
     now = _utc(now)
