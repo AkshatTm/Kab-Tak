@@ -9,7 +9,7 @@ from typing import Any
 from sqlalchemy import Engine, literal_column
 from sqlmodel import Session, col, select
 
-from app.calib.service import record_prediction
+from app.calib.service import CalibrationOut, calibration, record_prediction
 from app.db.models import Category, Event, PartType, Setting, TaskPart
 from app.db.models import Session as SessionRow
 from app.db.models import Task as TaskRow
@@ -158,6 +158,10 @@ class TaskService:
     def part_types(self) -> list[PartType]:
         with session_scope(self.engine) as s:
             return list(s.exec(select(PartType).order_by(col(PartType.key))).all())
+
+    def calibration(self) -> CalibrationOut:
+        with session_scope(self.engine) as s:
+            return calibration(s, self.clock.now())
 
     # ---- writes ------------------------------------------------------------------------------
     def create_task(self, data: TaskCreate) -> TaskView:
