@@ -12,7 +12,11 @@ const TABS = [
 type Tab = (typeof TABS)[number][0]
 
 export default function App() {
-  const { data, isPending, isError } = useQuery({ queryKey: ['health'], queryFn: getHealth })
+  const { data, error, isPending, isError } = useQuery({
+    queryKey: ['health'],
+    queryFn: getHealth,
+    refetchInterval: 5000,
+  })
   const [tab, setTab] = useState<Tab>('chat')
   const buttons = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({})
   let status = 'Connected'
@@ -57,7 +61,7 @@ export default function App() {
         </div>
         {/* the words carry the state; the dot's shape (filled or ring) only repeats it */}
         <p
-          title={data && `Database ${data.db}, version ${data.version}`}
+          title={error?.message ?? (data && `Database ${data.db}, version ${data.version}`)}
           className={`flex items-center gap-2 text-sm ${isError ? 'text-error' : 'text-dim'}`}
         >
           <span

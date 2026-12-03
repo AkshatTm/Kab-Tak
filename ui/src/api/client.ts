@@ -1,3 +1,4 @@
+import { backendInfo, inDesktop } from '../desktop'
 import type { components, paths } from './schema'
 
 const BASE = import.meta.env.VITE_API_BASE ?? 'http://127.0.0.1:8765'
@@ -33,13 +34,25 @@ async function errorText(res: Response): Promise<string> {
 const CHAT_TIMEOUT_MS = 20_000
 const TIMEOUT_MS = 10_000
 
+async function backend(): Promise<{ base: string; token: string }> {
+  while (inDesktop()) {
+    const info = await backendInfo()
+    if (info.state === 'ready') return { base: `http://127.0.0.1:${info.port}`, token: info.token }
+    if (info.state === 'failed') throw new ApiError(0, info.message)
+    if (info.state === 'external') break
+    await new Promise((resolve) => setTimeout(resolve, 200))
+  }
+  return { base: BASE, token: TOKEN }
+}
+
 async function request<T>(path: string, body?: unknown, timeoutMs = TIMEOUT_MS): Promise<T> {
-  const headers: Record<string, string> = { 'X-KabTak-Token': TOKEN }
+  const { base, token } = await backend()
+  const headers: Record<string, string> = { 'X-KabTak-Token': token }
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   const abort = new AbortController()
   const timer = setTimeout(() => abort.abort(), timeoutMs)
   try {
-    const res = await fetch(`${BASE}${path}`, {
+    const res = await fetch(`${base}${path}`, {
       method: body === undefined ? 'GET' : 'POST',
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),

@@ -32,6 +32,14 @@ it('shows an error when the backend is unreachable', async () => {
   expect(await screen.findByText(/backend unreachable/i)).toBeInTheDocument()
 })
 
+it('says why the backend is unreachable', async () => {
+  fakeBackend({
+    'GET /api/health': () => Response.json({ detail: 'It keeps stopping.' }, { status: 503 }),
+  })
+  renderApp()
+  expect(await screen.findByTitle('It keeps stopping.')).toHaveTextContent('Backend unreachable')
+})
+
 it('switches between Chat and Today with the arrow keys and keeps the conversation', async () => {
   fakeBackend({
     'POST /api/chat': () =>
