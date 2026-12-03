@@ -1,10 +1,17 @@
 mod backend;
+mod shell;
 
 use tauri_plugin_log::{Target, TargetKind};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-  tauri::Builder::default()
+  let mut builder = tauri::Builder::default();
+  if !tauri::is_dev() {
+    builder = builder.plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+      shell::show(app, "main")
+    }));
+  }
+  builder
     .plugin(
       tauri_plugin_log::Builder::default()
         .level(log::LevelFilter::Info)
@@ -15,9 +22,16 @@ pub fn run() {
         .build(),
     )
     .plugin(tauri_plugin_shell::init())
+    .plugin(tauri_plugin_notification::init())
     .manage(backend::Backend::new())
-    .invoke_handler(tauri::generate_handler![backend::get_backend_info])
+    .invoke_handler(tauri::generate_handler![
+      backend::get_backend_info,
+      shell::show_main,
+      shell::notify
+    ])
+    .on_window_event(shell::on_window_event)
     .setup(|app| {
+      shell::setup(app.handle())?;
       backend::start(app.handle());
       Ok(())
     })
