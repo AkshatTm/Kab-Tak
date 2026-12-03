@@ -14,13 +14,13 @@ from sqlmodel import col, select
 from app.api.schemas import TaskOut
 from app.chat.durations import stated_estimate, strip_unsaid
 from app.chat.fastpath import Command, match
-from app.chat.schema import ParsedTask, ParseResult
+from app.chat.schema import OutcomeParse, ParsedTask, ParseResult
 from app.db.models import Category, Correction, PartType
 from app.db.session import session_scope
 from app.timer.clock import SystemClock
-from app.timer.inputs import PartIn, PauseIn, TaskCreate
+from app.timer.inputs import CompletedPart, PartIn, PauseIn, TaskCreate
 from app.timer.machine import InvalidTransition, Status
-from app.timer.service import AlreadyRunning, TaskService, TaskView
+from app.timer.service import AlreadyRunning, BadInput, TaskService, TaskView
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -54,6 +54,12 @@ class ChatResponse(BaseModel):
     task: TaskOut | None = None
     running_task: TaskOut | None = None
     stop_at: datetime | None = None  # the moment the command was typed
+
+
+class OutcomeResponse(BaseModel):
+    reply: str
+    parsed: bool
+    parts: list[CompletedPart]
 
 
 class ChatService:
@@ -120,6 +126,37 @@ class ChatService:
 
         return ChatResponse(
             intent=intent, reply=reply, cards=cards, parsed=True, parse_json=result.model_dump()
+        )
+
+    def parse_outcome(self, task_id: str, text: str) -> OutcomeResponse:
+        """ "Partly" free text -> completed quantities, for the user to confirm. Saves nothing."""
+        planned = self.tasks.get_task(task_id).parts
+        if not planned:
+            raise BadInput("this task has no parts")
+        types = {t.id: t for t in self.tasks.part_types()}
+        listing = chr(10).join(
+            f"{i}. {types[p.part_type_id].key}, planned {p.planned_qty:g} "
+            f"{types[p.part_type_id].unit}"
+            for i, p in enumerate(planned)
+        )
+        template = files("app.chat").joinpath("prompts", "stop_outcome.md")
+        system = template.read_text(encoding="utf-8").replace("{{parts}}", listing)
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": text}]
+        result = self.completer.complete_json(messages, OutcomeParse)
+        if result is None:
+            return OutcomeResponse(
+                reply="Couldn't read that. Fill in what got done.", parsed=False, parts=[]
+            )
+        done: dict[int, float] = {}
+        for p in result.parts:
+            if 0 <= p.index < len(planned):
+                done.setdefault(p.index, p.completed_qty)
+        return OutcomeResponse(
+            reply="Check what got done, then save.",
+            parsed=True,
+            parts=[
+                CompletedPart(part_id=planned[i].id, completed_qty=qty) for i, qty in done.items()
+            ],
         )
 
     def _command(self, command: Command) -> ChatResponse:

@@ -48,3 +48,12 @@ class ParseResult(_LlmModel):
     extra_tasks: list[ParsedTask] = []
     confidence: float = 0.0
     clarifying_question: str | None = None
+
+
+class CompletedByIndex(_LlmModel):
+    index: int
+    completed_qty: float = Field(ge=0, le=MAX_QTY, allow_inf_nan=False)
+
+
+class OutcomeParse(_LlmModel):
+    parts: list[CompletedByIndex] = []

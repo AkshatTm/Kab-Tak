@@ -315,6 +315,52 @@
         "title": "Health",
         "type": "object"
       },
+      "OutcomeIn": {
+        "properties": {
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "text"
+        ],
+        "title": "OutcomeIn",
+        "type": "object"
+      },
+      "OutcomeResponse": {
+        "properties": {
+          "parsed": {
+            "title": "Parsed",
+            "type": "boolean"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/CompletedPart"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "reply": {
+            "title": "Reply",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reply",
+          "parsed",
+          "parts"
+        ],
+        "title": "OutcomeResponse",
+        "type": "object"
+      },
       "PartIn": {
         "properties": {
           "part_type_id": {
@@ -934,6 +980,54 @@
           }
         },
         "summary": "Chat"
+      }
+    },
+    "/api/chat/outcome": {
+      "post": {
+        "operationId": "outcome_api_chat_outcome_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutcomeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutcomeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Outcome"
       }
     },
     "/api/corrections": {

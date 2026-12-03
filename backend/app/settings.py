@@ -21,5 +21,7 @@ class Settings(BaseSettings):
     db_url: str = ""
     port: int = 8765  # shortcut: unused until the S4 sidecar launcher reads it
 
+    llm_fake: bool = False  # KABTAK_LLM_FAKE: canned answers for the browser tests
+
     def resolved_db_url(self) -> str:
         return self.db_url or default_db_url()

@@ -19,6 +19,7 @@ from app.db.engine import make_engine
 from app.db.migrate import upgrade_with_backup
 from app.llm.chain import LlmChain
 from app.llm.config import ProviderKeys, load_config
+from app.llm.fake import FakeLlm
 from app.settings import Settings
 from app.timer.clock import Clock, SystemClock
 from app.timer.service import TaskService
@@ -56,7 +57,11 @@ def create_app(
 
     @cache  # no LLM client is built until the first chat request
     def get_chat() -> ChatService:
-        llm = completer or LlmChain(load_config(), ProviderKeys(), get_engine())
+        llm = completer or (
+            FakeLlm()
+            if settings.llm_fake
+            else LlmChain(load_config(), ProviderKeys(), get_engine())
+        )
         return ChatService(get_engine(), llm, get_service())
 
     app.state.get_chat = get_chat
