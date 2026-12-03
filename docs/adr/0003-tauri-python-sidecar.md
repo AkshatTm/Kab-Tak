@@ -16,4 +16,5 @@ keeping the ML/backend in Python. Later phases need a reusable local "time data 
 ## Consequences
 - Small installer compared with Electron; Rust experience feeds Phase 3.
 - Packaging the sidecar is the riskiest step → slice S4 is tagged Opus.
+- The bundle is one-folder, installed as a resource beside the shell: one process to supervise and nothing unpacked at launch (S4).
 - The HTTP API doubles as the integration point for Phases 2–4 (bot, daemon, agent/MCP).

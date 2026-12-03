@@ -60,7 +60,7 @@ User checkpoints (things only you can do):
 | D14 | LLM: the `openai` SDK with per-provider `base_url`, `response_format={"type":"json_object"}`, Pydantic validation, one repair retry, then the next provider. Live LLM tests are marked `@pytest.mark.live` and CI runs `-m "not live"` | S2 |
 | D15 | UI: React + TS strict, Tailwind v4 (`@tailwindcss/vite`), TanStack Query for server state, plain `fetch` wrapper, **no router** (tab state). Mini timer = second Vite entry `mini.html`. Recharts only from S8 | S0/S2/S4 |
 | D16 | Python pinned to **3.12** (`.python-version`) for PyInstaller/scipy wheel safety. Node LTS. Tauri CLI via `cargo install tauri-cli --locked` (`cargo tauri …` from repo root; `beforeDevCommand: npm --prefix ui run dev`) | S0 |
-| D17 | API keys: env var wins, otherwise Windows Credential Manager via `keyring` (service `KabTak`). `PUT /settings` writes to keyring and never returns a key, only `{provider: configured: bool}` | S11 (env-only until then) |
+| D17 | API keys: env var wins, otherwise Windows Credential Manager via `keyring` (service `KabTak`). `PUT /settings` writes to keyring and never returns a key, only `{provider: configured: bool}` | Reading in S4; `PUT /settings` in S11 |
 | D18 | Screenshots for evidence are committed to `docs/screenshots/` (small PNGs; reused in the README) | S2+ |
 
 Handoff plugin: **not used.** `/done` + the PROGRESS.md Resume block is the handoff. A second mechanism would conflict.
@@ -103,11 +103,11 @@ Detailed plan: `plans/S0.md`.
 
 ### S4 Windows desktop shell — **O** (Opus plans, Sonnet builds)
 **Goal:** install and run as a desktop app with tray, mini timer, overrun check-in, forgotten-timer recovery.
-- PyInstaller one-file sidecar (`backend/kabtak.spec`, bundles `migrations/` and `config/`), named per Tauri's target-triple rule, under `src-tauri/binaries/` (git-ignored, built by a script).
+- PyInstaller one-folder sidecar (`backend/kabtak.spec`, bundles `migrations/` and `config/`) under `src-tauri/binaries/` (git-ignored, built by a script), shipped as an installer resource.
 - Rust: spawn the sidecar via `tauri-plugin-shell`, read `KABTAK_READY` (D13), pass the token (D12), restart on crash, kill on exit. Expose `get_backend_info` to the UI. Tray (show / mini timer / quit), a mini timer window (always on top, `mini.html`), notifications (`tauri-plugin-notification`).
 - F5 overrun: when active time ≥ estimate → notification + in-app "Still on it?" (keep going / done / stuck); the timer keeps counting.
 - F6 recovery: on launch, if a task is running → "Were you still working? Stop at ___" (default = the last known activity, editable) → `stop` with `at`.
-- CI: `cargo clippy -D warnings` on PRs; `tauri-apps/tauri-action` build on `main` only.
+- CI: `cargo clippy -D warnings` and `cargo test` on PRs; a `desktop` installer job on `main` or on PRs labelled `desktop`.
 - **Tests first:** recovery decision logic (backend/UI unit); sidecar handshake parse (Rust unit test); a smoke script that launches the built sidecar exe and calls `/api/health`.
 - **Evidence:** the installer file produced, screenshots of tray + mini timer + recovery dialog, smoke output.
 - **Risks:** PyInstaller hidden imports (uvicorn, sqlalchemy dialects, alembic) → keep an explicit list. AV false positives on one-file exes → fall back to one-dir if Defender flags it. Leftover zombie sidecar → Job Object or kill on `RunEvent::Exit`.

@@ -5,10 +5,21 @@
 Kab Tak logs your tasks, learns your estimation error per category from your own history, and tells you
 when your day plan won't fit. Windows desktop app (Tauri 2 + React + Python sidecar + SQLite).
 
-**Status:** scaffold (slice S0) in progress. See [ROADMAP.md](ROADMAP.md) and [PROGRESS.md](PROGRESS.md).
+**Status:** early; the build order is in [ROADMAP.md](ROADMAP.md), the state in [PROGRESS.md](PROGRESS.md).
 
 ## Docs
 [SPEC.md](SPEC.md) (source of truth) · [ROADMAP.md](ROADMAP.md) · [RESEARCH.md](RESEARCH.md) · [docs/adr/](docs/adr) · [CLAUDE.md](CLAUDE.md)
+
+## Install
+Build the installer with `./scripts/build-desktop.ps1`, then run the `*-setup.exe` it prints. It installs for
+your user only, without admin rights. The installer is unsigned, so SmartScreen may warn: *More info* →
+*Run anyway* if you trust your own build.
+
+- The X button hides Kab Tak to the tray. To quit, use **Quit** in the tray menu.
+- Check-ins use Windows notifications. If they are off in Windows Settings → System → Notifications, you only
+  see the check-in inside the app.
+- Your data is in `%APPDATA%\KabTak\data.db`. Don't run the development backend on that file while the app
+  is open: two processes would write one database.
 
 ## Run
 Needs uv, Node LTS, Rust and the Visual Studio Build Tools (C++ workload); install the Tauri CLI once with `cargo install tauri-cli --locked`.
