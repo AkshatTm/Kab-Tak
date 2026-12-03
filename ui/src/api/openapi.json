@@ -394,6 +394,17 @@
         "title": "Health",
         "type": "object"
       },
+      "KeepGoingIn": {
+        "properties": {
+          "answers_recovery": {
+            "default": true,
+            "title": "Answers Recovery",
+            "type": "boolean"
+          }
+        },
+        "title": "KeepGoingIn",
+        "type": "object"
+      },
       "OutcomeIn": {
         "properties": {
           "task_id": {
@@ -1595,6 +1606,23 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/KeepGoingIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "content": {

@@ -13,7 +13,7 @@ from app.api.schemas import (
     RecoveryOut,
     TaskOut,
 )
-from app.timer.inputs import PauseIn, StopIn, TaskCreate, TaskPatch
+from app.timer.inputs import KeepGoingIn, PauseIn, StopIn, TaskCreate, TaskPatch
 from app.timer.machine import InvalidAt, InvalidTransition
 from app.timer.service import (
     AlreadyRunning,
@@ -112,8 +112,8 @@ def request_stop(task_id: str, svc: Svc, body: PauseIn | None = None) -> TaskOut
 
 
 @router.post("/tasks/{task_id}/keep-going", responses=ERR)
-def keep_going(task_id: str, svc: Svc) -> TaskOut:
-    return TaskOut.of(svc.keep_going(task_id))
+def keep_going(task_id: str, svc: Svc, body: KeepGoingIn | None = None) -> TaskOut:
+    return TaskOut.of(svc.keep_going(task_id, (body or KeepGoingIn()).answers_recovery))
 
 
 @router.get("/categories")

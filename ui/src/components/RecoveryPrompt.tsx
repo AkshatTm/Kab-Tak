@@ -36,7 +36,7 @@ function Question({ found, onClose }: { found: Recovery; onClose: () => void }) 
 
   async function stillWorking() {
     try {
-      await keepGoing(task.id)
+      await keepGoing(task.id, true)
     } catch (error) {
       setProblem(`That didn't work: ${(error as Error).message}.`)
       return

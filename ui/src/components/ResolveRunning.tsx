@@ -20,6 +20,7 @@ export default function ResolveRunning(props: Props) {
   const [waiting, setWaiting] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
   const busy = useRef(false)
+  const alreadyFree = useRef(false)
   const queryClient = useQueryClient()
   const first = useRef<HTMLButtonElement>(null)
 
@@ -44,7 +45,8 @@ export default function ResolveRunning(props: Props) {
   async function startNext(how: 'Paused' | 'Stopped') {
     setFreed(how) // from here a retry only starts
     if (await run(() => startTask(task.id))) {
-      onDone(`${how} “${running.title}”. Started: ${task.title}`)
+      const freedBy = alreadyFree.current ? '' : `${how} “${running.title}”. `
+      onDone(`${freedBy}Started: ${task.title}`)
     }
   }
 
@@ -63,6 +65,7 @@ export default function ResolveRunning(props: Props) {
         pauseTask(running.id).catch((error: unknown) => {
           // 409: it is not running any more, so an earlier try got through
           if (!(error instanceof ApiError && error.status === 409)) throw error
+          alreadyFree.current = error.message.includes('stopped')
         })
       if (await run(pause)) await startNext('Paused')
     })

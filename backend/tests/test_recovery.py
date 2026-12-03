@@ -3,9 +3,10 @@ import logging
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine
 from sqlmodel import Session, col, select
@@ -473,3 +474,25 @@ def test_a_refused_pause_over_http_names_the_question(api: TestClient, clock: Fa
     said = api.post("/api/chat", json={"text": "break"})
     assert said.status_code == 422
     assert "Were you still working?" in said.json()["detail"]
+
+
+def test_withdrawing_a_stop_request_does_not_answer_the_question(
+    svc: TaskService, clock: FakeClock
+) -> None:
+    tid, _ = slept(svc, clock)
+    svc.request_stop(tid, None)
+    assert svc.keep_going(tid, answers_recovery=False).stop_requested_at is None
+    assert svc.recovery() is not None
+    with pytest.raises(RecoveryNeeded):
+        svc.stop(tid, StopIn(outcome="done"))
+
+
+def test_keep_going_over_http_can_leave_the_question(api: TestClient, clock: FakeClock) -> None:
+    tid = api.post("/api/tasks", json={"title": "t", "estimate_min": 40}).json()["id"]
+    api.post(f"/api/tasks/{tid}/start")
+    clock.advance(480)
+    cast(FastAPI, api.app).state.get_service().heartbeat()
+    api.post(f"/api/tasks/{tid}/keep-going", json={"answers_recovery": False})
+    assert api.get("/api/tasks/recovery").json() is not None
+    api.post(f"/api/tasks/{tid}/keep-going", json={"answers_recovery": True})
+    assert api.get("/api/tasks/recovery").json() is None

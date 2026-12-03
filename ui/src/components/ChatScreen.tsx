@@ -125,7 +125,7 @@ export default function ChatScreen({ onToday }: { onToday?: () => void }) {
                           onDone={(note) => settle(entry.id, note)}
                           onCancel={(failed) => {
                             if (!failed) {
-                              void keepGoing(entry.response.task!.id)
+                              void keepGoing(entry.response.task!.id, false)
                                 .catch(() => {})
                                 .finally(refresh)
                             }

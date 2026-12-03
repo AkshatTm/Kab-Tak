@@ -263,7 +263,7 @@ class TaskService:
             s.flush()
             return self._view(s, row)
 
-    def keep_going(self, task_id: str) -> TaskView:
+    def keep_going(self, task_id: str, answers_recovery: bool = True) -> TaskView:
         with _LOCK, session_scope(self.engine) as s:
             now = self.clock.now()
             row = self._row(s, task_id)
@@ -272,7 +272,7 @@ class TaskService:
             if self._pending_stop(s, row.id):
                 self._event(s, row.id, _STOP_KEPT, now, {})
             gap = s.get(Setting, _GAP)
-            if gap:
+            if gap and answers_recovery:
                 s.delete(gap)
             s.flush()
             return self._view(s, row)

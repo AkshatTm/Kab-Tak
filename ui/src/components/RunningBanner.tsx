@@ -16,7 +16,7 @@ function Banner({ task }: { task: TaskOut }) {
   async function close(failed: boolean) {
     setFinishing(false)
     if (failed) return
-    await keepGoing(task.id).catch(() => {})
+    await keepGoing(task.id, false).catch(() => {})
     void queryClient.invalidateQueries({ queryKey: ['tasks'] })
   }
 

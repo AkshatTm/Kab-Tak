@@ -206,7 +206,7 @@ Seed categories: `DSA`, `Theory subject`, `Assignment`, `Project coding`, `Admin
 | `POST /tasks/{id}/start` · `/pause` · `/resume` | timer control. `start`/`resume` return 409 `{detail, running_task_id}` when another task is running. `pause` takes optional `{at}` |
 | `POST /tasks/{id}/stop` | `{outcome, completed_parts?, at?, recovered?}` (legal from running or paused); `recovered` marks the session's end reason |
 | `POST /tasks/{id}/request-stop` | optional `{at}`: remember when the user asked to stop; the timer keeps running until the outcome is given |
-| `POST /tasks/{id}/keep-going` | withdraw a pending stop request and answer the recovery question with "still working" |
+| `POST /tasks/{id}/keep-going` | `{answers_recovery}` (default true): withdraw a pending stop request and, when true, answer the recovery question with "still working". Esc on an outcome prompt sends false |
 | `GET /tasks/recovery` | `null`, or `{task, suggested_at, reason, gap_end, long_gap}` for a timer that ran across a gap. Task bodies carry `stop_requested_at` |
 | `GET /categories` · `GET /part-types` | seeded lookup lists (ids needed to create tasks) |
 | `POST /tasks/retro` | retro log |

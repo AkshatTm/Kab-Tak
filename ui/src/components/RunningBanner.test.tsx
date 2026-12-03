@@ -70,6 +70,7 @@ it('Escape on the outcome keeps timing', async () => {
   fireEvent.click(finish()!)
   fireEvent.keyDown(screen.getByRole('button', { name: /^done/i }), { key: 'Escape' })
   await waitFor(() => expect(api.posts('POST /api/tasks/t1/keep-going')).toHaveLength(1))
+  expect(api.posts('POST /api/tasks/t1/keep-going')[0].body).toEqual({ answers_recovery: false })
   expect(screen.queryByRole('button', { name: /^done/i })).not.toBeInTheDocument()
 })
 

@@ -439,6 +439,14 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** KeepGoingIn */
+        KeepGoingIn: {
+            /**
+             * Answers Recovery
+             * @default true
+             */
+            answers_recovery: boolean;
+        };
         /** OutcomeIn */
         OutcomeIn: {
             /** Task Id */
@@ -1083,7 +1091,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["KeepGoingIn"] | null;
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {

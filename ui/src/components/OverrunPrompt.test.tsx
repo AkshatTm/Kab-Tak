@@ -107,3 +107,25 @@ it('says nothing while something else is being asked', async () => {
   expect(prompt()).not.toBeInTheDocument()
   expect(notify).not.toHaveBeenCalled()
 })
+
+it('forgets a chosen answer once another question takes over, so nothing stops by itself', async () => {
+  const api = fakeBackend({
+    'GET /api/tasks/current': () => Response.json(over()),
+    'POST /api/tasks/t1/stop': () => Response.json({ detail: 'answer first' }, { status: 422 }),
+  })
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  const screenWith = (hidden: boolean) => (
+    <QueryClientProvider client={client}>
+      <OverrunPrompt hidden={hidden} />
+    </QueryClientProvider>
+  )
+  const view = render(screenWith(false))
+  await found()
+  click(/^done$/i)
+  await waitFor(() => expect(api.posts('POST /api/tasks/t1/stop')).toHaveLength(1))
+  view.rerender(screenWith(true))
+  view.rerender(screenWith(false))
+  await vi.advanceTimersByTimeAsync(2000)
+  expect(api.posts('POST /api/tasks/t1/stop')).toHaveLength(1)
+  expect(screen.getByRole('button', { name: /keep going/i })).toBeInTheDocument()
+})

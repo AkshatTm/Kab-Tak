@@ -83,6 +83,7 @@ it('is closed for good by "Still working"', async () => {
   click(/still working/i)
   await waitFor(() => expect(prompt()).not.toBeInTheDocument())
   expect(api.posts('POST /api/tasks/t1/keep-going')).toHaveLength(1)
+  expect(api.posts('POST /api/tasks/t1/keep-going')[0].body).toEqual({ answers_recovery: true })
   await refetch()
   expect(prompt()).not.toBeInTheDocument()
 })

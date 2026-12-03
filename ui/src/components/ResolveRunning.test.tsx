@@ -85,3 +85,11 @@ it('Escape after the pause worked says what really happened', async () => {
   fireEvent.keyDown(retry, { key: 'Escape' })
   expect(onDone).toHaveBeenCalledWith('Paused “Old”. “Next” was not started.')
 })
+
+it('does not claim it paused a task that was already stopped', async () => {
+  const { onDone } = show({
+    'POST /api/tasks/old/pause': () => Response.json({ detail: 'cannot pause a stopped task' }, { status: 409 }),
+  })
+  fireEvent.click(screen.getByRole('button', { name: /pause it and start/i }))
+  await waitFor(() => expect(onDone).toHaveBeenCalledWith('Started: Next'))
+})
