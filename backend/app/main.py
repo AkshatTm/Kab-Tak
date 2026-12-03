@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import Engine
 from starlette.middleware.base import RequestResponseEndpoint
 
+from app import paths
 from app.api.chat import router as chat_router
 from app.api.health import router as health_router
 from app.api.tasks import register_errors
@@ -33,6 +34,8 @@ def create_app(
     completer: Completer | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
+    if paths.FROZEN and settings.llm_fake:
+        raise RuntimeError("KABTAK_LLM_FAKE is not allowed in a release build")
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
