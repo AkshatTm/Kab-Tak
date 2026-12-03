@@ -34,6 +34,7 @@
 - S5: a prediction runs in its own transaction after the task commits, so it can never roll back a save.
 - S5: no migration for `model_version`; the column existed since 0001.
 - S5: `keep-going` takes `answers_recovery`; Esc sends false.
+- S5: the CI `desktop` job also runs on PRs that touch `backend/`, `ui/`, `src-tauri/`, `config/` or `scripts/` (it was `main` or a `desktop` label only).
 
 ## Known gaps from S2
 - Duration parsing accepts "30 min break" or "deadline in 2 hours" as the user's estimate.

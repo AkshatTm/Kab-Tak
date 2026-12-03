@@ -64,10 +64,25 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: playwright-report, path: ui/playwright-report }
+  changes:
+    runs-on: ubuntu-latest
+    permissions: { pull-requests: read }
+    outputs:
+      bundled: ${{ steps.files.outputs.bundled }}
+    steps:
+      - id: files
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=$(gh api --paginate "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --jq '.[].filename')
+          if grep -qE '^(backend|ui|src-tauri|config|scripts)/' <<< "$files"; then
+            echo "bundled=true" >> "$GITHUB_OUTPUT"
+          fi
   desktop:
     runs-on: windows-latest
-    needs: [backend, ui, rust]
-    if: github.ref == 'refs/heads/main' || contains(github.event.pull_request.labels.*.name, 'desktop')
+    needs: [changes, backend, ui, rust]
+    if: github.ref == 'refs/heads/main' || needs.changes.outputs.bundled == 'true' || contains(github.event.pull_request.labels.*.name, 'desktop')
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
