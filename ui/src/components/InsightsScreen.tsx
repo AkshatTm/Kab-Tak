@@ -32,9 +32,9 @@ function Category({ category, minDone, from }: Props) {
           <thead className="text-sm text-dim">
             <tr>
               <th scope="col" className="py-1 pr-3 text-left font-normal">Task</th>
-              <th scope="col" className="w-24 pr-2 text-right font-normal">Guess</th>
-              <th scope="col" className="w-24 pr-2 text-right font-normal">Actual</th>
-              <th scope="col" className="w-16 text-right font-normal">Ratio</th>
+              <th scope="col" className="pr-2 sm:w-24 text-right font-normal">Guess</th>
+              <th scope="col" className="pr-2 sm:w-24 text-right font-normal">Actual</th>
+              <th scope="col" className="text-right sm:w-16 font-normal">Ratio</th>
             </tr>
           </thead>
           <tbody>
