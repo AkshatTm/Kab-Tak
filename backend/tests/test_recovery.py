@@ -3,9 +3,10 @@ import logging
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine
 from sqlmodel import Session, col, select
@@ -19,7 +20,7 @@ from app.settings import Settings
 from app.timer.inputs import PauseIn, StopIn, TaskCreate
 from app.timer.machine import InvalidAt, InvalidTransition
 from app.timer.recovery import Suggestion, suggest_stop
-from app.timer.service import BadInput, TaskService, TaskView
+from app.timer.service import BadInput, RecoveryNeeded, TaskService, TaskView
 from tests.fakeclock import FakeClock
 
 H = {"X-KabTak-Token": "t0k"}
@@ -264,6 +265,7 @@ def test_an_answered_gap_is_replaced_by_the_next(
     beat(svc, clock, 3)
     clock.advance(480)
     svc.heartbeat()
+    svc.keep_going(tid)
     svc.pause(tid, PauseIn())
     svc.resume(tid)
     last = beat(svc, clock, 3)
@@ -289,9 +291,10 @@ def test_no_recovery_for_later_or_paused_tasks(svc: TaskService, clock: FakeCloc
     clock.advance(1)
     tid = running(svc)
     assert svc.recovery() is None
+    seen = clock.now()
     clock.advance(480)
     svc.heartbeat()
-    svc.pause(tid, PauseIn())
+    svc.pause(tid, PauseIn(at=seen))
     assert svc.recovery() is None
 
 
@@ -405,3 +408,91 @@ def test_done_before_the_first_beat_after_waking_still_asks_about_the_sleep(
     found = svc.recovery()
     assert found is not None
     assert found[1] == Suggestion(seen, "last_seen")
+
+
+def slept(svc: TaskService, clock: FakeClock) -> tuple[str, datetime]:
+    svc.heartbeat()
+    tid = running(svc)
+    seen = clock.advance(4)
+    svc.heartbeat()
+    clock.advance(480)
+    return tid, seen
+
+
+@pytest.mark.parametrize("action", ["pause", "stop"])
+def test_a_sleep_cannot_be_counted_as_work_unasked(
+    svc: TaskService, clock: FakeClock, action: str
+) -> None:
+    tid, _ = slept(svc, clock)
+    with pytest.raises(RecoveryNeeded):
+        if action == "pause":
+            svc.pause(tid, PauseIn())
+        else:
+            svc.stop(tid, StopIn(outcome="done"))
+    assert svc.get_task(tid).task.status == "running"
+    assert svc.recovery() is not None
+
+
+def test_the_recovered_stop_is_allowed(svc: TaskService, clock: FakeClock) -> None:
+    tid, seen = slept(svc, clock)
+    view = svc.stop(tid, StopIn(outcome="done", at=seen, recovered=True))
+    assert view.task.active_min == 4
+
+
+def test_still_working_counts_the_whole_time(svc: TaskService, clock: FakeClock) -> None:
+    tid, _ = slept(svc, clock)
+    with pytest.raises(RecoveryNeeded):
+        svc.stop(tid, StopIn(outcome="done"))
+    svc.keep_going(tid)
+    assert svc.stop(tid, StopIn(outcome="done")).task.active_min == 484
+
+
+def test_pausing_at_the_last_heartbeat_is_allowed(svc: TaskService, clock: FakeClock) -> None:
+    tid, seen = slept(svc, clock)
+    assert svc.pause(tid, PauseIn(at=seen)).closed_min == 4
+
+
+def test_a_short_restart_does_not_block_pause(
+    svc: TaskService, engine: Engine, clock: FakeClock
+) -> None:
+    svc.heartbeat()
+    tid = running(svc)
+    clock.advance(2)
+    again = TaskService(engine, clock)
+    again.begin_run()
+    clock.advance(1)
+    assert again.pause(tid, PauseIn()).task.status == "paused"
+
+
+def test_a_refused_pause_over_http_names_the_question(api: TestClient, clock: FakeClock) -> None:
+    tid = api.post("/api/tasks", json={"title": "t", "estimate_min": 40}).json()["id"]
+    api.post(f"/api/tasks/{tid}/start")
+    clock.advance(480)
+    r = api.post(f"/api/tasks/{tid}/pause", json={})
+    assert r.status_code == 422
+    assert "Were you still working?" in r.json()["detail"]
+    said = api.post("/api/chat", json={"text": "break"})
+    assert said.status_code == 422
+    assert "Were you still working?" in said.json()["detail"]
+
+
+def test_withdrawing_a_stop_request_does_not_answer_the_question(
+    svc: TaskService, clock: FakeClock
+) -> None:
+    tid, _ = slept(svc, clock)
+    svc.request_stop(tid, None)
+    assert svc.keep_going(tid, answers_recovery=False).stop_requested_at is None
+    assert svc.recovery() is not None
+    with pytest.raises(RecoveryNeeded):
+        svc.stop(tid, StopIn(outcome="done"))
+
+
+def test_keep_going_over_http_can_leave_the_question(api: TestClient, clock: FakeClock) -> None:
+    tid = api.post("/api/tasks", json={"title": "t", "estimate_min": 40}).json()["id"]
+    api.post(f"/api/tasks/{tid}/start")
+    clock.advance(480)
+    cast(FastAPI, api.app).state.get_service().heartbeat()
+    api.post(f"/api/tasks/{tid}/keep-going", json={"answers_recovery": False})
+    assert api.get("/api/tasks/recovery").json() is not None
+    api.post(f"/api/tasks/{tid}/keep-going", json={"answers_recovery": True})
+    assert api.get("/api/tasks/recovery").json() is None

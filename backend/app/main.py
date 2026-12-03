@@ -14,6 +14,7 @@ from sqlalchemy import Engine
 from starlette.middleware.base import RequestResponseEndpoint
 
 from app import paths
+from app.api.calibration import router as calibration_router
 from app.api.chat import router as chat_router
 from app.api.health import router as health_router
 from app.api.tasks import register_errors
@@ -111,6 +112,7 @@ def create_app(
     app.include_router(health_router)
     app.include_router(tasks_router)
     app.include_router(chat_router)
+    app.include_router(calibration_router)
     register_errors(app)
 
     @app.exception_handler(RequestValidationError)

@@ -2,6 +2,14 @@
 
 One entry per change to SPEC.md: what changed and why. Newest first.
 
+## 2026-12-04 — S5: observation dashboard and shadow Level A
+- SPEC §1.5 F6, §3.3: pause and stop that would count an unanswered long gap answer 422.
+- SPEC §3.3: removed `POST /predict` (predictions are made inside task creation, D9); described `GET /calibration`.
+- SPEC §3.1: four optional calibration settings.
+- SPEC §3.4: Level A training rows, residuals and quantiles; when predictions are stored, `model_version = levelA-v1`, `shown` false, a failed prediction never blocks a save. No migration: `predictions.model_version` already existed.
+- D9 widened: a category change before the first start also predicts again.
+- SPEC §3.3: `keep-going` takes `answers_recovery`; Esc on an outcome prompt no longer answers "Were you still working?".
+
 ## 2026-12-03 — S4: desktop shell
 - SPEC §2.1: one-folder backend started by the shell; handshake, stdin lifetime, restart rule, hide to tray.
 - SPEC §2.2: keys come from the environment, else Windows Credential Manager (read side of D17 moved from S11).

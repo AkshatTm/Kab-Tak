@@ -13,9 +13,15 @@ from app.api.schemas import (
     RecoveryOut,
     TaskOut,
 )
-from app.timer.inputs import PauseIn, StopIn, TaskCreate, TaskPatch
+from app.timer.inputs import KeepGoingIn, PauseIn, StopIn, TaskCreate, TaskPatch
 from app.timer.machine import InvalidAt, InvalidTransition
-from app.timer.service import AlreadyRunning, BadInput, NotFound, TaskService
+from app.timer.service import (
+    AlreadyRunning,
+    BadInput,
+    NotFound,
+    RecoveryNeeded,
+    TaskService,
+)
 
 router = APIRouter(prefix="/api")
 
@@ -106,8 +112,8 @@ def request_stop(task_id: str, svc: Svc, body: PauseIn | None = None) -> TaskOut
 
 
 @router.post("/tasks/{task_id}/keep-going", responses=ERR)
-def keep_going(task_id: str, svc: Svc) -> TaskOut:
-    return TaskOut.of(svc.keep_going(task_id))
+def keep_going(task_id: str, svc: Svc, body: KeepGoingIn | None = None) -> TaskOut:
+    return TaskOut.of(svc.keep_going(task_id, (body or KeepGoingIn()).answers_recovery))
 
 
 @router.get("/categories")
@@ -135,3 +141,4 @@ def register_errors(app: FastAPI) -> None:
     app.add_exception_handler(InvalidTransition, handler(409))
     app.add_exception_handler(InvalidAt, handler(422))
     app.add_exception_handler(BadInput, handler(422))
+    app.add_exception_handler(RecoveryNeeded, handler(422))

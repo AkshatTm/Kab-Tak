@@ -1,0 +1,123 @@
+from collections.abc import Iterator
+from datetime import datetime, timedelta
+from typing import Any, cast
+
+import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from sqlmodel import Session
+
+from app.db.engine import make_engine
+from app.db.models import Setting
+from app.main import create_app
+from app.settings import Settings
+from tests.fakeclock import FakeClock
+
+H = {"X-KabTak-Token": "t0k"}
+
+
+@pytest.fixture
+def clock() -> FakeClock:
+    return FakeClock()
+
+
+@pytest.fixture
+def client(migrated_url: str, clock: FakeClock) -> Iterator[TestClient]:
+    put(migrated_url, "installed_at", clock.now().isoformat())
+    app = create_app(Settings(token="t0k", db_url=migrated_url), clock)
+    with TestClient(app, headers=H) as c:
+        yield c
+
+
+def put(url: str, key: str, value: Any) -> None:
+    engine = make_engine(url)
+    with Session(engine) as s:
+        row = s.get(Setting, key) or Setting(key=key, value_json=value)
+        row.value_json = value
+        s.add(row)
+        s.commit()
+    engine.dispose()
+
+
+def ids(client: TestClient) -> dict[str, str]:
+    return {c["name"]: c["id"] for c in client.get("/api/categories").json()}
+
+
+def finish(
+    client: TestClient, clock: FakeClock, category_id: str, title: str, minutes: int = 20
+) -> str:
+    body = {"title": title, "estimate_min": 10, "category_id": category_id}
+    tid = str(client.post("/api/tasks", json=body).json()["id"])
+    client.post(f"/api/tasks/{tid}/start")
+    service = cast(FastAPI, client.app).state.get_service()
+    for _ in range(minutes):
+        clock.advance(1)
+        service.heartbeat()
+    r = client.post(f"/api/tasks/{tid}/stop", json={"outcome": "done"})
+    assert r.status_code == 200, r.text
+    return tid
+
+
+def calibration(client: TestClient) -> dict[str, Any]:
+    r = client.get("/api/calibration")
+    assert r.status_code == 200, r.text
+    body: dict[str, Any] = r.json()
+    return body
+
+
+def by_name(body: dict[str, Any], name: str) -> dict[str, Any]:
+    found: dict[str, Any] = next(c for c in body["categories"] if c["name"] == name)
+    return found
+
+
+def test_a_new_install_lists_every_category_at_zero(client: TestClient, clock: FakeClock) -> None:
+    body = calibration(client)
+    assert body["min_done"] == 5
+    assert datetime.fromisoformat(body["observing_until"]) == clock.now() + timedelta(days=7)
+    assert [c["name"] for c in body["categories"]] == sorted(ids(client))
+    assert {
+        (c["done_count"], c["mode"], c["multiplier"], len(c["recent"])) for c in body["categories"]
+    } == {(0, "observation", None, 0)}
+
+
+def test_counts_and_the_five_newest_tasks(client: TestClient, clock: FakeClock) -> None:
+    dsa = ids(client)["DSA"]
+    done = [finish(client, clock, dsa, f"t{i}") for i in range(6)]
+    got = by_name(calibration(client), "DSA")
+    assert got["done_count"] == 6
+    assert [r["title"] for r in got["recent"]] == ["t5", "t4", "t3", "t2", "t1"]
+    assert got["recent"][0] == {
+        "task_id": done[-1],
+        "title": "t5",
+        "estimate_min": 10,
+        "active_min": 20,
+    }
+    assert (got["mode"], got["multiplier"]) == ("observation", None)
+
+
+def test_the_multiplier_appears_only_in_prediction_mode(
+    client: TestClient, clock: FakeClock
+) -> None:
+    dsa = ids(client)["DSA"]
+    for i in range(5):
+        finish(client, clock, dsa, f"t{i}")
+    clock.advance(8 * 24 * 60)
+    body = calibration(client)
+    got = by_name(body, "DSA")
+    assert got["mode"] == "prediction"
+    assert got["multiplier"] == pytest.approx(2)
+    assert by_name(body, "Admin")["multiplier"] is None
+
+
+def test_thresholds_come_from_settings(
+    client: TestClient, clock: FakeClock, migrated_url: str
+) -> None:
+    put(migrated_url, "observation_min_done", 1)
+    put(migrated_url, "observation_days", 0)
+    finish(client, clock, ids(client)["DSA"], "one")
+    body = calibration(client)
+    assert (body["min_done"], by_name(body, "DSA")["mode"]) == (1, "prediction")
+
+
+def test_it_needs_the_token(client: TestClient) -> None:
+    assert TestClient(client.app).get("/api/calibration").status_code == 401

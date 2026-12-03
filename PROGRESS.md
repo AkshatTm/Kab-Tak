@@ -2,12 +2,12 @@
 
 ## Resume block
 <!-- /resume reads this. /done rewrites it. Keep it short. -->
-- **Current slice:** S5 — Observation dashboard + shadow Level A (not started; S4 merged, PR #6)
+- **Current slice:** S6 — Prediction mode, guess-first reveal (not started; S5 merged, PR #7)
 - **Status:** tagged **S**: plan and build on Sonnet 5.5.
 - **Last commit:** see `git log -1` on `main`
 - **Open PR:** none
-- **Next prompt:** "/resume" then "/slice S5", stop after writing the plan.
-- **Blockers / notes:** S4 desktop checks are partly unchecked (see Known gaps from S4). No API key is in Credential Manager (commands in README). Windows notifications are off on this PC. `%APPDATA%\KabTak\data.db` is an empty 0-byte file from before S4. Dev runs use a tmp `KABTAK_DB_URL`.
+- **Next prompt:** "/resume" then "/slice S6", stop after writing the plan.
+- **Blockers / notes:** S4 desktop checks are partly unchecked (see Known gaps from S4). No API key is in Credential Manager (commands in README). Windows notifications are off on this PC. `%APPDATA%\KabTak\data.db` is still an empty 0-byte file, so no real tasks are being collected yet. Dev runs use a tmp `KABTAK_DB_URL`.
 
 ## Slice log
 | Slice | Model used | PR | Result / evidence | Notes |
@@ -17,6 +17,7 @@
 | S2 | Sonnet 5.5 (T2/T3/T4 via Sonnet subagents; Sonnet review subagent) | #3 | pytest 280 passed; ruff + mypy clean; UI 47 tests, typecheck, lint, build green; live eval 99.4% overall, lowest field `parts` 95.9%, Groq answered all 49; screenshots `docs/screenshots/S2-*.png` | Review fixes: ADR 0004 value-matching guard, deadline, 422 for surrogates, focus stealing, lost input, offline pause, wheel rewriting the guess. Model ids in `config/llm.toml`; Groq and Gemini confirmed by live calls |
 | S3 | Sonnet 5.5 (Sonnet review subagent) | #5 | pytest 374 passed; ruff + mypy clean; UI 94 tests, typecheck, lint, build green; Playwright 2 passed; CI green; screenshots `docs/screenshots/S3-*.png` | Closed S2 gaps: duplicate save, UI timeout. Undo targets the newest timer event, not the current task |
 | S4 | Opus 5.5 (plan), Sonnet 5.5 (build, Sonnet review subagent) | #6 | pytest 429 passed; ruff + mypy clean; UI 153 tests, typecheck, lint, build green; Playwright 4 passed; cargo test 9 passed, clippy clean; installer 24.87 MiB, install / upgrade / uninstall run on this PC; screenshots `docs/screenshots/S4-*.png` | No Opus escalation. Review fixes: wake race, interrupted backup, hidden-window polling, overrun vs recovery race, prompt reopening, `taskkill` full path |
+| S5 | Sonnet 5.5 (Sonnet review subagent) | #7 | CI green including the desktop installer job; pytest 486 passed; ruff + mypy clean; UI 163 tests, typecheck, lint, build green; Playwright 5 passed; cargo test 9 passed, clippy clean; tmp-DB row `levelA-v1`, `shown = 0`; screenshot `docs/screenshots/S5-insights.png` | No Opus escalation. Review fixes: overrun answer replayed after "Still working", Esc silently answered the sleep question, wrong "Paused" message. Impeccable audit 18/20 |
 
 ## Decisions made during build
 <!-- Small decisions. Big ones get an ADR in docs/adr/. -->
@@ -29,6 +30,11 @@
 - S4: no code comments in this slice (user rule), so its limits are recorded here instead of `shortcut:` markers.
 - S4: `@tauri-apps/api` is pinned `~2.12.0` to match the Rust crate. The Tauri CLI rejects a mismatch.
 - S4: keep text files LF. A Python `write_text` on Windows turned 33 files into CRLF; fixed before the PR.
+- S5: no code comments (user rule), so limits are listed under Known gaps from S5.
+- S5: a prediction runs in its own transaction after the task commits, so it can never roll back a save.
+- S5: no migration for `model_version`; the column existed since 0001.
+- S5: `keep-going` takes `answers_recovery`; Esc sends false.
+- S5: the CI `desktop` job also runs on PRs that touch `backend/`, `ui/`, `src-tauri/`, `config/` or `scripts/` (it was `main` or a `desktop` label only).
 
 ## Known gaps from S2
 - Duration parsing accepts "30 min break" or "deadline in 2 hours" as the user's estimate.
@@ -49,7 +55,16 @@
 - The one-time tray notice counts as shown even when Windows notifications are off.
 - The heartbeat shows the backend was alive, not that the user was working.
 - A stop asked for after the last heartbeat is not used by the recovery suggestion.
-- Pause or a direct stop straight after a wake still counts the sleep, with no recovery question.
 - "Keep going" on the overrun prompt is forgotten when the window reloads.
 - A kill in the middle of a migration (not its backup) has not been tested.
 - `npm audit` (ui) reports one critical: `cross-spawn` 7.0.6, command injection on Windows when spawning batch files. It was on `main` before S4, comes only through `eslint` (a dev tool, not shipped), and npm reports a fix is available; left for its own change.
+
+## Known gaps from S5
+- Not checked: a real sleep and wake, installing the S5 installer (CI builds it), the installed app, a screen reader.
+- The mini timer shows the refused pause, but the question is only in the main window.
+- A failed prediction leaves a hole in the record, visible only in the log.
+- With skewed data the Level A point can fall outside its range; S6 must decide before showing it.
+- Calibration reads and filters finished tasks in Python (twice per request); fine for one person.
+- Level A defaults (k = 3, half-life 21) are written in both `calib/level_a.py` and `calib/service.py`.
+- Insights shows five near-empty bars on a fresh install and redraws once a second.
+- `TaskCard` test "returns focus to the guess when saving fails" failed once locally and passed on 3 reruns (it asserts focus right after the alert appears).

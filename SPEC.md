@@ -42,7 +42,7 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
 - **F3 Timer** — start / pause / resume / stop, wall time and active time, survives app restart.
 - **F4 Outcome** — Done / Partly / Stuck, with completed-quantity updates for Partly.
 - **F5 Overrun check-in** — when my estimate runs out: "Still on it?" (keep going / done / stuck). Timer keeps counting.
-- **F6 Forgotten timer recovery** — if a timer was running across a gap in backend activity (a sleep, a shutdown or a crash, on launch or after waking): "Were you still working? Stop at ___". The suggested time is the last backend heartbeat before the gap and stays editable. A window hidden in the tray is not a gap.
+- **F6 Forgotten timer recovery** (until the question is answered after a gap longer than 5 minutes, pause and stop that would count the gap are refused) — if a timer was running across a gap in backend activity (a sleep, a shutdown or a crash, on launch or after waking): "Were you still working? Stop at ___". The suggested time is the last backend heartbeat before the gap and stays editable. A window hidden in the tray is not a gap.
 - **F7 Retro log** — "I did CN unit 1 for about 40 min" → logged with `source=retro` and lower weight.
 - **F8 Today view** — list of tasks with guess vs actual and ratio.
 - **F9 Calibration** — category multipliers (Level A), content rates (Level B), blend + range (Level C).
@@ -160,7 +160,7 @@ stop − first start.
 | `predictions` | id, task_id, model_level (`A/B/C`), model_version, point_min, low_min, high_min, shown (bool), created_at |
 | `corrections` | id, raw_text, llm_output_json, corrected_json, created_at — used as few-shot examples |
 | `llm_calls` | id, provider, model, latency_ms, ok, error, prompt_tokens, completion_tokens, created_at |
-| `settings` | key, value_json. Keys so far: `day_starts_at` (`"04:00"`), `installed_at` (UTC ISO, written at first DB init), `last_seen_at` (heartbeat, once a minute), `activity_gap` (`{from, to}` of the gap still to be answered) |
+| `settings` | key, value_json. Keys so far: `day_starts_at` (`"04:00"`), `installed_at` (UTC ISO, written at first DB init), `last_seen_at` (heartbeat, once a minute), `activity_gap` (`{from, to}` of the gap still to be answered), and, optional with a default in code, `observation_days` (7), `observation_min_done` (5), `shrinkage_k` (3), `half_life_days` (21) |
 | `events` | id, task_id (nullable), type, payload_json, created_at — append-only audit log. Includes `stop_requested` (`{at}`) and `stop_kept` |
 
 Seed part types: `video_watch (content_min)`, `read_theory (units|pages)`, `handwrite_code (problems)`,
@@ -206,15 +206,14 @@ Seed categories: `DSA`, `Theory subject`, `Assignment`, `Project coding`, `Admin
 | `POST /tasks/{id}/start` · `/pause` · `/resume` | timer control. `start`/`resume` return 409 `{detail, running_task_id}` when another task is running. `pause` takes optional `{at}` |
 | `POST /tasks/{id}/stop` | `{outcome, completed_parts?, at?, recovered?}` (legal from running or paused); `recovered` marks the session's end reason |
 | `POST /tasks/{id}/request-stop` | optional `{at}`: remember when the user asked to stop; the timer keeps running until the outcome is given |
-| `POST /tasks/{id}/keep-going` | withdraw a pending stop request and answer the recovery question with "still working" |
+| `POST /tasks/{id}/keep-going` | `{answers_recovery}` (default true): withdraw a pending stop request and, when true, answer the recovery question with "still working". Esc on an outcome prompt sends false |
 | `GET /tasks/recovery` | `null`, or `{task, suggested_at, reason, gap_end, long_gap}` for a timer that ran across a gap. Task bodies carry `stop_requested_at` |
 | `GET /categories` · `GET /part-types` | seeded lookup lists (ids needed to create tasks) |
 | `POST /tasks/retro` | retro log |
 | `GET /tasks?date=YYYY-MM-DD` | today/any day view |
 | `GET /tasks/current` | the running task, else the most recently paused one; `closed_min` + `open_session_start` give elapsed time |
 | `GET /tasks/running` | current running task (for recovery + mini timer) |
-| `POST /predict` | `{draft task}` → prediction (stored; `shown` depends on mode) |
-| `GET /calibration` | per-category multipliers, rates, sample counts, mode status |
+| `GET /calibration` | `{min_done, observing_until, categories[]}`; each category has `category_id, name, done_count, mode` (`observation`/`prediction`), `multiplier` (null in observation) and `recent` (its newest 5 finished tasks: `task_id, title, estimate_min, active_min`). Content rates arrive with Level B |
 | `GET /insights?range=7d|30d|all` | metrics for the insights screen |
 | `POST /plan/check` | `{tasks[], available_min}` → realistic total, P(fit), drop suggestions |
 | `GET /export?format=json|csv` | full export |
@@ -237,6 +236,17 @@ Notation: `E` = user estimate (min), `A` = actual active minutes, `r = ln(A / E)
 - Point prediction `P_A = E · exp(b_c)`.
 - Interval: weighted 10th/90th percentiles of residuals `r − b_c` (category residuals pooled with global
   residuals when the category has < 15 samples) → `[E·exp(b_c+q10), E·exp(b_c+q90)]`.
+
+**Level A details**
+- Training rows: outcome `done`, active minutes above zero, an estimate. A row without a category counts toward the global bias only.
+- Residuals are each row's `r` minus its own category's bias. A weighted quantile is the smallest value whose cumulative weight reaches that share of the total. With no rows the range is the point itself.
+- The point can fall outside the range when the data is skewed.
+
+**Stored predictions**
+- A row is written when a task with an estimate is created, and again when the estimate or the category changes before the first start. Rows are appended, never changed. Retro logs get none.
+- `model_version` names the formula that made the row; Level A is `levelA-v1`. A changed formula gets a new value.
+- `shown` stays false until predictions are revealed on screen.
+- Prediction runs after the task is saved. If it fails, the error is logged, no row is written and the save stands.
 
 **Level B — content rates (activates when tasks-with-parts ≥ 3 × number of active part types in a category)**
 - Model: `A ≈ c₀ + Σ_k rate_k · qty_k`, solved with weighted non-negative least squares (scipy `nnls`

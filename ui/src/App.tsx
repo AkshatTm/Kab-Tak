@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { getHealth } from './api/client'
 import ChatScreen from './components/ChatScreen'
+import InsightsScreen from './components/InsightsScreen'
 import OverrunPrompt from './components/OverrunPrompt'
 import RecoveryPrompt from './components/RecoveryPrompt'
 import RunningBanner from './components/RunningBanner'
@@ -10,6 +11,7 @@ import TodayScreen from './components/TodayScreen'
 const TABS = [
   ['chat', 'Chat'],
   ['today', 'Today'],
+  ['insights', 'Insights'],
 ] as const
 type Tab = (typeof TABS)[number][0]
 
@@ -35,7 +37,8 @@ export default function App() {
   function arrows(event: KeyboardEvent) {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
     event.preventDefault()
-    show(tab === 'chat' ? 'today' : 'chat') // two tabs: either arrow goes to the other
+    const step = event.key === 'ArrowRight' ? 1 : TABS.length - 1
+    show(TABS[(TABS.findIndex(([id]) => id === tab) + step) % TABS.length][0])
   }
 
   return (
@@ -94,6 +97,14 @@ export default function App() {
           className={tab === 'today' ? 'flex min-h-0 flex-1 flex-col' : 'hidden'}
         >
           {tab === 'today' && <TodayScreen />}
+        </div>
+        <div
+          role="tabpanel"
+          id="panel-insights"
+          aria-labelledby="tab-insights"
+          className={tab === 'insights' ? 'flex min-h-0 flex-1 flex-col' : 'hidden'}
+        >
+          {tab === 'insights' && <InsightsScreen />}
         </div>
       </main>
     </div>

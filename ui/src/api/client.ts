@@ -12,6 +12,8 @@ export type Category = Schema['CategoryOut']
 export type PartType = Schema['PartTypeOut']
 export type TaskOut = Schema['TaskOut']
 export type Recovery = Schema['RecoveryOut']
+export type Calibration = Schema['CalibrationOut']
+export type CategoryProgress = Schema['CategoryProgressOut']
 
 export class ApiError extends Error {
   status: number
@@ -77,6 +79,7 @@ export const createTask = (task: TaskCreate) => request<TaskOut>('/api/tasks', t
 export const postCorrection = (correction: Schema['CorrectionIn']) =>
   request<Schema['CorrectionOut']>('/api/corrections', correction)
 
+export const getCalibration = () => request<Calibration>('/api/calibration')
 export const getCurrent = () => request<TaskOut | null>('/api/tasks/current')
 export const getToday = () => request<TaskOut[]>('/api/tasks')
 export const startTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/start`, {})
@@ -86,7 +89,8 @@ export const stopTask = (id: string, body: StopBody) =>
   request<TaskOut>(`/api/tasks/${id}/stop`, body)
 export const resumeTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/resume`, {})
 export const requestStop = (id: string) => request<TaskOut>(`/api/tasks/${id}/request-stop`, {})
-export const keepGoing = (id: string) => request<TaskOut>(`/api/tasks/${id}/keep-going`, {})
+export const keepGoing = (id: string, answers_recovery: boolean) =>
+  request<TaskOut>(`/api/tasks/${id}/keep-going`, { answers_recovery })
 export const getRecovery = () => request<Recovery | null>('/api/tasks/recovery')
 export const postOutcome = (task_id: string, text: string) =>
   request<Schema['OutcomeResponse']>('/api/chat/outcome', { task_id, text }, CHAT_TIMEOUT_MS)

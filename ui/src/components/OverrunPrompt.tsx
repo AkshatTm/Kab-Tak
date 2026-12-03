@@ -16,6 +16,7 @@ export default function OverrunPrompt({ hidden }: { hidden?: boolean }) {
   const [kept, setKept] = useState<string[]>([])
   const [answer, setAnswer] = useState<Answer | null>(null)
   const notified = useRef(new Set<string>())
+  if (hidden && answer) setAnswer(null)
 
   const due = !hidden && task && !kept.includes(task.id) && isOver(task, now) ? task : null
   const message = due

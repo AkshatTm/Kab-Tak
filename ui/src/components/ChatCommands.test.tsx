@@ -61,6 +61,7 @@ it('Escape keeps the timer going and returns to the message box', async () => {
   expect(screen.getByRole('status')).toHaveTextContent(/still timing/i)
   expect(api.posts('POST /api/tasks/t1/stop')).toHaveLength(0)
   await waitFor(() => expect(api.posts('POST /api/tasks/t1/keep-going')).toHaveLength(1))
+  expect(api.posts('POST /api/tasks/t1/keep-going')[0].body).toEqual({ answers_recovery: false })
 })
 
 it('a new message closes an unanswered prompt', async () => {

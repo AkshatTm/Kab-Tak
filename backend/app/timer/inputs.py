@@ -52,6 +52,10 @@ class PauseIn(BaseModel):
     at: datetime | None = None
 
 
+class KeepGoingIn(BaseModel):
+    answers_recovery: bool = True
+
+
 class CompletedPart(BaseModel):
     part_id: str
     completed_qty: float = Field(ge=0, le=MAX_QTY, allow_inf_nan=False)

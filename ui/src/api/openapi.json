@@ -1,6 +1,33 @@
 {
   "components": {
     "schemas": {
+      "CalibrationOut": {
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryProgressOut"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "min_done": {
+            "title": "Min Done",
+            "type": "integer"
+          },
+          "observing_until": {
+            "format": "date-time",
+            "title": "Observing Until",
+            "type": "string"
+          }
+        },
+        "required": [
+          "min_done",
+          "observing_until",
+          "categories"
+        ],
+        "title": "CalibrationOut",
+        "type": "object"
+      },
       "CategoryOut": {
         "properties": {
           "id": {
@@ -29,6 +56,58 @@
           "parent_id"
         ],
         "title": "CategoryOut",
+        "type": "object"
+      },
+      "CategoryProgressOut": {
+        "properties": {
+          "category_id": {
+            "title": "Category Id",
+            "type": "string"
+          },
+          "done_count": {
+            "title": "Done Count",
+            "type": "integer"
+          },
+          "mode": {
+            "enum": [
+              "observation",
+              "prediction"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "multiplier": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Multiplier"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "recent": {
+            "items": {
+              "$ref": "#/components/schemas/RecentOut"
+            },
+            "title": "Recent",
+            "type": "array"
+          }
+        },
+        "required": [
+          "category_id",
+          "name",
+          "done_count",
+          "mode",
+          "multiplier",
+          "recent"
+        ],
+        "title": "CategoryProgressOut",
         "type": "object"
       },
       "ChatIn": {
@@ -315,6 +394,17 @@
         "title": "Health",
         "type": "object"
       },
+      "KeepGoingIn": {
+        "properties": {
+          "answers_recovery": {
+            "default": true,
+            "title": "Answers Recovery",
+            "type": "boolean"
+          }
+        },
+        "title": "KeepGoingIn",
+        "type": "object"
+      },
       "OutcomeIn": {
         "properties": {
           "task_id": {
@@ -465,6 +555,34 @@
           }
         },
         "title": "PauseIn",
+        "type": "object"
+      },
+      "RecentOut": {
+        "properties": {
+          "active_min": {
+            "title": "Active Min",
+            "type": "number"
+          },
+          "estimate_min": {
+            "title": "Estimate Min",
+            "type": "integer"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "title",
+          "estimate_min",
+          "active_min"
+        ],
+        "title": "RecentOut",
         "type": "object"
       },
       "RecoveryOut": {
@@ -979,6 +1097,24 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/calibration": {
+      "get": {
+        "operationId": "calibration_api_calibration_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalibrationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Calibration"
+      }
+    },
     "/api/categories": {
       "get": {
         "operationId": "categories_api_categories_get",
@@ -1470,6 +1606,23 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/KeepGoingIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "content": {
