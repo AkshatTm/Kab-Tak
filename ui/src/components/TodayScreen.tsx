@@ -17,17 +17,17 @@ function Row({ task, category, now }: { task: TaskOut; category: string; now: nu
   const actual = task.started_at ? elapsedMin(task, now) : null
   return (
     <tr className="border-t border-line">
-      <th scope="row" className="py-2 pr-3 text-left font-normal break-words">
+      <th scope="row" className="py-2 pr-2 text-left font-normal break-words">
         {task.title}
       </th>
-      <td className="pr-3 text-dim">{category}</td>
-      <td className="pr-3 text-right whitespace-nowrap">
+      <td className="pr-3 text-dim max-sm:hidden">{category}</td>
+      <td className="pr-2 text-right whitespace-nowrap">
         {task.estimate_min == null ? '–' : formatMinutes(task.estimate_min)}
       </td>
-      <td className="pr-3 text-right whitespace-nowrap">
+      <td className="pr-2 text-right whitespace-nowrap">
         {actual == null ? '–' : formatActual(actual)}
       </td>
-      <td className="pr-3 text-right">
+      <td className="pr-2 text-right">
         {actual == null ? '–' : formatRatio(actual, task.estimate_min)}
       </td>
       <td className="text-dim whitespace-nowrap">{STATUS[task.outcome ?? task.status]}</td>
@@ -61,7 +61,7 @@ export default function TodayScreen() {
         <thead className="text-sm text-dim">
           <tr>
             <th scope="col" className="py-1 pr-3 text-left font-normal">Task</th>
-            <th scope="col" className="pr-3 text-left font-normal">Category</th>
+            <th scope="col" className="pr-3 text-left font-normal max-sm:hidden">Category</th>
             <th scope="col" className="pr-3 text-right font-normal">Guess</th>
             <th scope="col" className="pr-3 text-right font-normal">Actual</th>
             <th scope="col" className="pr-3 text-right font-normal">Ratio</th>
@@ -83,7 +83,7 @@ export default function TodayScreen() {
   }
 
   return (
-    <div className="min-h-0 flex-1 overflow-auto px-4">
+    <div className="min-h-0 flex-1 overflow-auto px-4 max-sm:px-2">
       <div className="mx-auto max-w-3xl py-3">{body}</div>
     </div>
   )

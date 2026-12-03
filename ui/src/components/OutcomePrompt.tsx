@@ -88,6 +88,11 @@ export default function OutcomePrompt(props: Props) {
     }
   }, [step])
 
+  // each step is taller than the last: keep its button on screen
+  useEffect(() => {
+    root.current?.scrollIntoView?.({ block: 'nearest' })
+  }, [step, problem])
+
   async function read(event: FormEvent) {
     event.preventDefault()
     if (busy.current || !text.trim()) return
