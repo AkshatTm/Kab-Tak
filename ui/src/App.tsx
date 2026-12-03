@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { getHealth } from './api/client'
 import ChatScreen from './components/ChatScreen'
+import OverrunPrompt from './components/OverrunPrompt'
 import RecoveryPrompt from './components/RecoveryPrompt'
 import RunningBanner from './components/RunningBanner'
 import TodayScreen from './components/TodayScreen'
@@ -19,6 +20,7 @@ export default function App() {
     refetchInterval: 5000,
   })
   const [tab, setTab] = useState<Tab>('chat')
+  const [recovering, setRecovering] = useState(true)
   const buttons = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({})
   let status = 'Connected'
   if (isPending) status = 'Connecting…'
@@ -73,7 +75,8 @@ export default function App() {
         </p>
       </header>
       <RunningBanner />
-      <RecoveryPrompt />
+      <RecoveryPrompt onVisible={setRecovering} />
+      <OverrunPrompt hidden={recovering} />
       <main className="flex min-h-0 flex-1 flex-col">
         {/* chat stays mounted: the conversation lives only in memory (D8) */}
         <div

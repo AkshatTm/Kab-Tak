@@ -46,3 +46,9 @@ export function formatClock(iso: string, nowMs: number): string {
   const today = then.toDateString() === new Date(nowMs).toDateString()
   return today ? time : `${then.toLocaleDateString()} ${time}`
 }
+
+export const isOver = (task: TaskOut, now: number): boolean =>
+  task.status === 'running' &&
+  task.estimate_min != null &&
+  !task.stop_requested_at &&
+  elapsedMin(task, now) >= task.estimate_min

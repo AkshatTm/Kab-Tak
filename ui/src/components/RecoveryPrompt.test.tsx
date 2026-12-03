@@ -47,6 +47,18 @@ const found = () => screen.findByRole('group', { name: /still working on “Grap
 const field = () => screen.getByLabelText(/stop at/i)
 const click = (name: RegExp) => fireEvent.click(screen.getByRole('button', { name }))
 
+it('reports itself visible until it knows there is nothing to ask', async () => {
+  const seen: boolean[] = []
+  fakeBackend()
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  render(
+    <QueryClientProvider client={client}>
+      <RecoveryPrompt onVisible={(visible) => seen.push(visible)} />
+    </QueryClientProvider>,
+  )
+  await waitFor(() => expect(seen).toEqual([true, false]))
+})
+
 it('shows nothing when there is nothing to recover', async () => {
   const { asked } = show(() => null)
   await waitFor(() => expect(asked()).toBe(1))

@@ -116,3 +116,20 @@ test('an unanswered "done" can be finished from the banner', async ({ page }) =>
   await expect(banner(page)).not.toContainText('Unanswered')
   await expect(page.getByRole('row', { name: /Unanswered/ })).toContainText('Done')
 })
+
+test('a task past its guess asks "Still on it?"', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/')
+  await addTask(page, 'Overrun', 40)
+  await command(page, 'start')
+  await expect(banner(page)).toContainText('Overrun')
+  await page.waitForLoadState('networkidle')
+
+  await page.clock.fastForward('41:00')
+  const asking = page.getByRole('group', { name: 'Still on it?' })
+  await expect(asking).toContainText('reached your guess of 40 min')
+  await page.screenshot({ path: '../docs/screenshots/S4-overrun.png' })
+  await asking.getByRole('button', { name: 'Keep going' }).click()
+  await expect(asking).toBeHidden()
+  await expect(banner(page)).toContainText('Running')
+})

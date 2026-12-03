@@ -94,8 +94,8 @@ function Question({ found, onClose }: { found: Recovery; onClose: () => void }) 
   )
 }
 
-export default function RecoveryPrompt() {
-  const { data } = useQuery({
+export default function RecoveryPrompt({ onVisible }: { onVisible?: (visible: boolean) => void }) {
+  const { data, isPending } = useQuery({
     queryKey: ['recovery'],
     queryFn: getRecovery,
     refetchInterval: 60_000,
@@ -116,6 +116,10 @@ export default function RecoveryPrompt() {
 
   const visible =
     data && open && current?.id === open.task.id && current.status === 'running' ? open : null
+  const busy = isPending || !!visible
+  useEffect(() => {
+    onVisible?.(busy)
+  }, [busy, onVisible])
   if (!visible) return null
   return (
     <Question

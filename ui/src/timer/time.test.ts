@@ -1,6 +1,14 @@
 import { expect, it } from 'vitest'
 import { taskOut } from '../testApi'
-import { elapsedMin, formatActual, formatClock, formatRatio, toLocalInput, toStopAt } from './time'
+import {
+  elapsedMin,
+  formatActual,
+  formatClock,
+  formatRatio,
+  isOver,
+  toLocalInput,
+  toStopAt,
+} from './time'
 
 const at = (iso: string) => Date.parse(iso)
 
@@ -62,4 +70,15 @@ it('adds the date to a clock time only when it is not today', () => {
   expect(formatClock(then.toISOString(), new Date(2026, 0, 6, 8, 0).getTime())).toBe(
     `${then.toLocaleDateString()} ${time}`,
   )
+})
+
+it.each([
+  ['below the guess', {}, 39.9, false],
+  ['at the guess', {}, 40, true],
+  ['past the guess', {}, 55, true],
+  ['paused', { status: 'paused' }, 55, false],
+  ['without a guess', { estimate_min: null }, 55, false],
+  ['with a stop already asked for', { stop_requested_at: '2026-01-01T12:50:00Z' }, 55, false],
+])('is over %s', (_, over, minutes, expected) => {
+  expect(isOver(taskOut(over), at('2026-01-01T12:00:00Z') + minutes * 60_000)).toBe(expected)
 })
