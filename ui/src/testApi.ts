@@ -19,6 +19,24 @@ export const CARD = {
 
 export type Sent = { route: string; body: unknown; token: string | null }
 
+/** A CategoryProgressOut as the backend sends it. */
+export const progressOut = (over: Record<string, unknown> = {}) => ({
+  category_id: 'cat-dsa',
+  name: 'DSA',
+  done_count: 0,
+  mode: 'observation',
+  multiplier: null,
+  recent: [],
+  ...over,
+})
+
+export const calibrationOut = (over: Record<string, unknown> = {}) => ({
+  min_done: 5,
+  observing_until: '2999-03-08T12:00:00Z',
+  categories: [progressOut()],
+  ...over,
+})
+
 export function fakeBackend(routes: Record<string, () => Response | Promise<Response>> = {}) {
   const all: Record<string, () => Response | Promise<Response>> = {
     'GET /api/health': () => Response.json({ status: 'ok', version: '0.1.0', db: 'ok' }),
@@ -27,6 +45,7 @@ export function fakeBackend(routes: Record<string, () => Response | Promise<Resp
     'GET /api/tasks': () => Response.json([]),
     'GET /api/tasks/current': () => Response.json(null),
     'GET /api/tasks/recovery': () => Response.json(null),
+    'GET /api/calibration': () => Response.json(calibrationOut()),
     'POST /api/tasks': () => Response.json({ id: 't1' }, { status: 201 }),
     'POST /api/corrections': () => Response.json({ id: 'c1' }, { status: 201 }),
     ...routes,

@@ -12,6 +12,8 @@ export type Category = Schema['CategoryOut']
 export type PartType = Schema['PartTypeOut']
 export type TaskOut = Schema['TaskOut']
 export type Recovery = Schema['RecoveryOut']
+export type Calibration = Schema['CalibrationOut']
+export type CategoryProgress = Schema['CategoryProgressOut']
 
 export class ApiError extends Error {
   status: number
@@ -77,6 +79,7 @@ export const createTask = (task: TaskCreate) => request<TaskOut>('/api/tasks', t
 export const postCorrection = (correction: Schema['CorrectionIn']) =>
   request<Schema['CorrectionOut']>('/api/corrections', correction)
 
+export const getCalibration = () => request<Calibration>('/api/calibration')
 export const getCurrent = () => request<TaskOut | null>('/api/tasks/current')
 export const getToday = () => request<TaskOut[]>('/api/tasks')
 export const startTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/start`, {})
