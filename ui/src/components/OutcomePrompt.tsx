@@ -5,9 +5,10 @@ import { ApiError, getPartTypes, postOutcome, stopTask, type TaskOut } from '../
 type Outcome = 'done' | 'partly' | 'stuck'
 type Props = {
   task: TaskOut
-  preset: 'stuck' | 'partly' | null
+  preset: Outcome | null
   stopAt: string // when the command was typed: choosing an outcome is not work time
   autoFocus?: boolean
+  recovered?: boolean
   onDone: (message: string) => void
   onCancel: (failed: boolean) => void // true: the timer's state is unsure
 }
@@ -19,7 +20,7 @@ const CHOICES: [Outcome, string, string][] = [
 ]
 
 export default function OutcomePrompt(props: Props) {
-  const { task, preset, stopAt, autoFocus, onDone, onCancel } = props
+  const { task, preset, stopAt, autoFocus, recovered, onDone, onCancel } = props
   const hasParts = task.parts.length > 0
   const [step, setStep] = useState<'choose' | 'text' | 'card'>(
     preset === 'partly' && hasParts ? 'text' : 'choose',
@@ -43,7 +44,12 @@ export default function OutcomePrompt(props: Props) {
     setWaiting(true)
     setProblem(null)
     try {
-      await stopTask(task.id, { outcome, at: stopAt, completed_parts: completed })
+      await stopTask(task.id, {
+        outcome,
+        at: stopAt,
+        completed_parts: completed,
+        ...(recovered && { recovered }),
+      })
     } catch (error) {
       // 409: it is not running or paused any more, so an earlier try got through
       if (error instanceof ApiError && error.status === 409) {
@@ -70,7 +76,7 @@ export default function OutcomePrompt(props: Props) {
   useEffect(() => {
     if (asked.current) return
     asked.current = true
-    if (preset === 'stuck' || (preset === 'partly' && !hasParts)) {
+    if (preset === 'done' || preset === 'stuck' || (preset === 'partly' && !hasParts)) {
       queueMicrotask(() => void stop(preset))
     }
   })

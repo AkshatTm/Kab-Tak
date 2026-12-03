@@ -26,7 +26,8 @@ cd backend; uv run ruff check .; uv run mypy .       # lint (py)
 cd ui; npm run typecheck; npm run lint               # lint (ts)
 cd backend; uv run python -m app.openapi ../ui/src/api/openapi.json; cd ../ui; npm run gen:api   # regen API types (D11)
 cd src-tauri; cargo clippy -- -D warnings            # lint (rust)
-cargo tauri build                                    # installer (needs PyInstaller sidecar, see S4)
+cd src-tauri; cargo test                             # rust tests
+./scripts/build-desktop.ps1                          # installer: backend bundle, smoke test, NSIS setup
 ```
 
 ## Hard rules

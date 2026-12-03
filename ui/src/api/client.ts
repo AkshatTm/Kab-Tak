@@ -1,3 +1,4 @@
+import { backendInfo, inDesktop } from '../desktop'
 import type { components, paths } from './schema'
 
 const BASE = import.meta.env.VITE_API_BASE ?? 'http://127.0.0.1:8765'
@@ -10,6 +11,7 @@ export type ChatResponse = Schema['ChatResponse']
 export type Category = Schema['CategoryOut']
 export type PartType = Schema['PartTypeOut']
 export type TaskOut = Schema['TaskOut']
+export type Recovery = Schema['RecoveryOut']
 
 export class ApiError extends Error {
   status: number
@@ -33,13 +35,25 @@ async function errorText(res: Response): Promise<string> {
 const CHAT_TIMEOUT_MS = 20_000
 const TIMEOUT_MS = 10_000
 
+async function backend(): Promise<{ base: string; token: string }> {
+  while (inDesktop()) {
+    const info = await backendInfo()
+    if (info.state === 'ready') return { base: `http://127.0.0.1:${info.port}`, token: info.token }
+    if (info.state === 'failed') throw new ApiError(0, info.message)
+    if (info.state === 'external') break
+    await new Promise((resolve) => setTimeout(resolve, 200))
+  }
+  return { base: BASE, token: TOKEN }
+}
+
 async function request<T>(path: string, body?: unknown, timeoutMs = TIMEOUT_MS): Promise<T> {
-  const headers: Record<string, string> = { 'X-KabTak-Token': TOKEN }
+  const { base, token } = await backend()
+  const headers: Record<string, string> = { 'X-KabTak-Token': token }
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   const abort = new AbortController()
   const timer = setTimeout(() => abort.abort(), timeoutMs)
   try {
-    const res = await fetch(`${BASE}${path}`, {
+    const res = await fetch(`${base}${path}`, {
       method: body === undefined ? 'GET' : 'POST',
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -67,7 +81,12 @@ export const getCurrent = () => request<TaskOut | null>('/api/tasks/current')
 export const getToday = () => request<TaskOut[]>('/api/tasks')
 export const startTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/start`, {})
 export const pauseTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/pause`, {})
-export const stopTask = (id: string, body: Schema['StopIn']) =>
+type StopBody = Omit<Schema['StopIn'], 'recovered'> & { recovered?: boolean }
+export const stopTask = (id: string, body: StopBody) =>
   request<TaskOut>(`/api/tasks/${id}/stop`, body)
+export const resumeTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/resume`, {})
+export const requestStop = (id: string) => request<TaskOut>(`/api/tasks/${id}/request-stop`, {})
+export const keepGoing = (id: string) => request<TaskOut>(`/api/tasks/${id}/keep-going`, {})
+export const getRecovery = () => request<Recovery | null>('/api/tasks/recovery')
 export const postOutcome = (task_id: string, text: string) =>
   request<Schema['OutcomeResponse']>('/api/chat/outcome', { task_id, text }, CHAT_TIMEOUT_MS)

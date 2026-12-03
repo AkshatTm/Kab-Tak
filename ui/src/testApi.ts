@@ -19,13 +19,14 @@ export const CARD = {
 
 export type Sent = { route: string; body: unknown; token: string | null }
 
-export function fakeBackend(routes: Record<string, () => Response> = {}) {
-  const all: Record<string, () => Response> = {
+export function fakeBackend(routes: Record<string, () => Response | Promise<Response>> = {}) {
+  const all: Record<string, () => Response | Promise<Response>> = {
     'GET /api/health': () => Response.json({ status: 'ok', version: '0.1.0', db: 'ok' }),
     'GET /api/categories': () => Response.json(CATEGORIES),
     'GET /api/part-types': () => Response.json(PART_TYPES),
     'GET /api/tasks': () => Response.json([]),
     'GET /api/tasks/current': () => Response.json(null),
+    'GET /api/tasks/recovery': () => Response.json(null),
     'POST /api/tasks': () => Response.json({ id: 't1' }, { status: 201 }),
     'POST /api/corrections': () => Response.json({ id: 'c1' }, { status: 201 }),
     ...routes,
@@ -66,6 +67,7 @@ export const taskOut = (over: Record<string, unknown> = {}) => ({
   wall_min: null,
   open_session_start: '2026-01-01T12:00:00Z',
   closed_min: 0,
+  stop_requested_at: null,
   parts: [
     { id: 'p1', part_type_id: 'pt-practice', planned_qty: 2, completed_qty: null, order: 0 },
   ],

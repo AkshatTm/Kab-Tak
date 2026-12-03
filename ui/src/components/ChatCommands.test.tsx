@@ -50,13 +50,17 @@ it('"done" opens the prompt; answering announces it and returns to the message b
 })
 
 it('Escape keeps the timer going and returns to the message box', async () => {
-  const api = fakeBackend({ 'POST /api/chat': command({}) })
+  const api = fakeBackend({
+    'POST /api/chat': command({}),
+    'POST /api/tasks/t1/keep-going': () => Response.json(taskOut()),
+  })
   renderWithClient(<ChatScreen />)
   send('done')
   fireEvent.keyDown(await screen.findByRole('button', { name: /^done/i }), { key: 'Escape' })
   expect(box()).toHaveFocus()
   expect(screen.getByRole('status')).toHaveTextContent(/still timing/i)
   expect(api.posts('POST /api/tasks/t1/stop')).toHaveLength(0)
+  await waitFor(() => expect(api.posts('POST /api/tasks/t1/keep-going')).toHaveLength(1))
 })
 
 it('a new message closes an unanswered prompt', async () => {

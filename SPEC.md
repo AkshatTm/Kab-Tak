@@ -42,7 +42,7 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
 - **F3 Timer** — start / pause / resume / stop, wall time and active time, survives app restart.
 - **F4 Outcome** — Done / Partly / Stuck, with completed-quantity updates for Partly.
 - **F5 Overrun check-in** — when my estimate runs out: "Still on it?" (keep going / done / stuck). Timer keeps counting.
-- **F6 Forgotten timer recovery** — on launch, if a timer was running: "Were you still working? Stop at ___".
+- **F6 Forgotten timer recovery** — if a timer was running across a gap in backend activity (a sleep, a shutdown or a crash, on launch or after waking): "Were you still working? Stop at ___". The suggested time is the last backend heartbeat before the gap and stays editable. A window hidden in the tray is not a gap.
 - **F7 Retro log** — "I did CN unit 1 for about 40 min" → logged with `source=retro` and lower weight.
 - **F8 Today view** — list of tasks with guess vs actual and ratio.
 - **F9 Calibration** — category multipliers (Level A), content rates (Level B), blend + range (Level C).
@@ -86,7 +86,11 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
 ```
 - During development the UI runs in the browser (`vite dev`) against `uvicorn` directly.
 - Before every Alembic upgrade at startup, `data.db` is copied to `data.db.bak-<current-revision>`; a failed migration stops the app.
-- In release, the backend is bundled with PyInstaller as a Tauri **sidecar** binary.
+- In release, the backend is bundled with PyInstaller as a **one-folder** app, installed beside the shell, which starts and supervises it.
+  - The backend binds port 0 and prints `KABTAK_READY port=<n>`; the shell passes the token in the environment and hands port and token to the UI with `get_backend_info`.
+  - The backend exits when its stdin closes, so it never outlives the shell.
+  - A crashed backend is restarted after 1, 2 and 4 s; a fourth crash in a row is reported in the UI.
+  - The X button hides the app to the tray (told once with a notification). Quit is in the tray menu. A second launch focuses the first.
 - The backend is the long-term "time data core". Later phases (Telegram bot, Rust daemon, agent/MCP)
   talk to the same API.
 
@@ -99,7 +103,7 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
 | DB | SQLite (WAL mode), Postgres-safe schema (UUID text keys, UTC ISO-8601 timestamps, no SQLite-only types) |
 | LLM | OpenAI-compatible client; Groq → Cerebras → Gemini (AI Studio) fallback chain |
 | Modelling | numpy, scipy (NNLS), statsmodels; MAPIE later |
-| Secrets | `.env` in dev; Windows Credential Manager via `keyring` in release |
+| Secrets | Environment (`.env` in dev), else Windows Credential Manager via `keyring` (service `KabTak`). The installed app reads no `.env` |
 | Tests | pytest, Hypothesis, Playwright; Vitest for UI units |
 | Lint | ruff, mypy (backend); eslint, tsc (UI); cargo clippy (Rust) |
 | CI | GitHub Actions on `windows-latest` |
@@ -127,7 +131,8 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
    - `break`, `done`, `stuck`, `partly` act on the running task, else the most recently paused one;
      `back` resumes the most recently paused one and the reply names it.
    - `done`, `stuck`, `partly` stop the task only once the outcome is known, with `at` = the moment the
-     command was typed.
+     command was typed. That moment is saved as a `stop_requested` event, so a restart keeps it and the
+     running banner offers *Finish stopping*. Esc on the outcome question means keep going.
    - `undo` reverses the newest timer event of any task, once. A stop cannot be undone.
 2. **LLM path:** everything else goes to the parser with the system prompt in `chat/prompts/parse_task.md`,
    the list of categories and part types, and up to 10 recent correction examples (few-shot from the user's own fixes).
@@ -155,8 +160,8 @@ stop − first start.
 | `predictions` | id, task_id, model_level (`A/B/C`), model_version, point_min, low_min, high_min, shown (bool), created_at |
 | `corrections` | id, raw_text, llm_output_json, corrected_json, created_at — used as few-shot examples |
 | `llm_calls` | id, provider, model, latency_ms, ok, error, prompt_tokens, completion_tokens, created_at |
-| `settings` | key, value_json. Keys so far: `day_starts_at` (`"04:00"`), `installed_at` (UTC ISO, written at first DB init) |
-| `events` | id, task_id (nullable), type, payload_json, created_at — append-only audit log |
+| `settings` | key, value_json. Keys so far: `day_starts_at` (`"04:00"`), `installed_at` (UTC ISO, written at first DB init), `last_seen_at` (heartbeat, once a minute), `activity_gap` (`{from, to}` of the gap still to be answered) |
+| `events` | id, task_id (nullable), type, payload_json, created_at — append-only audit log. Includes `stop_requested` (`{at}`) and `stop_kept` |
 
 Seed part types: `video_watch (content_min)`, `read_theory (units|pages)`, `handwrite_code (problems)`,
 `implement_code (problems)`, `practice_problem (problems)`, `notes (pages)`, `assignment (items)`,
@@ -199,7 +204,10 @@ Seed categories: `DSA`, `Theory subject`, `Assignment`, `Project coding`, `Admin
 | `POST /tasks` | create from confirmed card. Optional `client_key`: a retry with the same key returns the same task (updated if it has not been started) |
 | `PATCH /tasks/{id}` | edit fields / parts |
 | `POST /tasks/{id}/start` · `/pause` · `/resume` | timer control. `start`/`resume` return 409 `{detail, running_task_id}` when another task is running. `pause` takes optional `{at}` |
-| `POST /tasks/{id}/stop` | `{outcome, completed_parts?, at?}` (legal from running or paused) |
+| `POST /tasks/{id}/stop` | `{outcome, completed_parts?, at?, recovered?}` (legal from running or paused); `recovered` marks the session's end reason |
+| `POST /tasks/{id}/request-stop` | optional `{at}`: remember when the user asked to stop; the timer keeps running until the outcome is given |
+| `POST /tasks/{id}/keep-going` | withdraw a pending stop request and answer the recovery question with "still working" |
+| `GET /tasks/recovery` | `null`, or `{task, suggested_at, reason, gap_end, long_gap}` for a timer that ran across a gap. Task bodies carry `stop_requested_at` |
 | `GET /categories` · `GET /part-types` | seeded lookup lists (ids needed to create tasks) |
 | `POST /tasks/retro` | retro log |
 | `GET /tasks?date=YYYY-MM-DD` | today/any day view |

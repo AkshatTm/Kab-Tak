@@ -1,5 +1,8 @@
+import asyncio
+import contextlib
+import logging
 import secrets
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from functools import cache
 
@@ -10,6 +13,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import Engine
 from starlette.middleware.base import RequestResponseEndpoint
 
+from app import paths
 from app.api.chat import router as chat_router
 from app.api.health import router as health_router
 from app.api.tasks import register_errors
@@ -25,6 +29,21 @@ from app.timer.clock import Clock, SystemClock
 from app.timer.service import TaskService
 
 ORIGINS = ["http://localhost:5173", "http://tauri.localhost"]
+HEARTBEAT_S = 60.0
+log = logging.getLogger(__name__)
+
+
+async def beat_once(beat: Callable[[], None]) -> None:
+    try:
+        await asyncio.to_thread(beat)
+    except Exception:
+        log.warning("heartbeat failed", exc_info=True)
+
+
+async def beat_forever(beat: Callable[[], None]) -> None:
+    while True:
+        await asyncio.sleep(HEARTBEAT_S)
+        await beat_once(beat)
 
 
 def create_app(
@@ -33,11 +52,20 @@ def create_app(
     completer: Completer | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
+    if paths.FROZEN and settings.llm_fake:
+        raise RuntimeError("KABTAK_LLM_FAKE is not allowed in a release build")
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         upgrade_with_backup(settings.resolved_db_url())  # failure raises: app must not start
+        service = get_service()
+        await asyncio.to_thread(service.begin_run)
+        beating = asyncio.create_task(beat_forever(service.heartbeat))
         yield
+        beating.cancel()
+        with contextlib.suppress(asyncio.CancelledError):
+            await beating
+        await beat_once(service.heartbeat)
 
     app = FastAPI(title="Kab Tak", lifespan=lifespan)
 

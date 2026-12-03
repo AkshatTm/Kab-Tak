@@ -3,6 +3,8 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.paths import ENV_FILE
+
 
 def default_db_url() -> str:
     # D1: %APPDATA%\KabTak\data.db; shortcut: non-Windows falls back to ~/.kabtak
@@ -13,13 +15,12 @@ def default_db_url() -> str:
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_prefix="KABTAK_",
-        env_file=Path(__file__).resolve().parents[2] / ".env",  # repo-root .env, optional
+        env_file=ENV_FILE,
         extra="ignore",
     )
 
     token: str = ""  # empty token rejects every request
     db_url: str = ""
-    port: int = 8765  # shortcut: unused until the S4 sidecar launcher reads it
 
     llm_fake: bool = False  # KABTAK_LLM_FAKE: canned answers for the browser tests
 

@@ -12,6 +12,7 @@
   --color-accent: oklch(0.81 0.11 75);
   --color-on-accent: oklch(0.23 0.035 75);
   --color-error: oklch(0.8 0.095 20);
+  --color-over: oklch(0.8 0.085 300);
   --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, "Nirmala UI", sans-serif;
 }
 
@@ -50,6 +51,23 @@
   }
   .field:hover {
     border-color: var(--color-dim);
+  }
+  .meter {
+    width: 100%;
+    height: 0.5rem;
+    appearance: none;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--color-line);
+  }
+  .meter::-webkit-progress-bar {
+    background: var(--color-line);
+  }
+  .meter::-webkit-progress-value {
+    background: var(--color-accent);
+  }
+  .meter-over::-webkit-progress-value {
+    background: var(--color-over);
   }
   .btn {
     border: 1px solid var(--color-edge);

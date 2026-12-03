@@ -5,7 +5,14 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.api.schemas import CategoryOut, ConflictOut, ErrorOut, PartTypeOut, TaskOut
+from app.api.schemas import (
+    CategoryOut,
+    ConflictOut,
+    ErrorOut,
+    PartTypeOut,
+    RecoveryOut,
+    TaskOut,
+)
 from app.timer.inputs import PauseIn, StopIn, TaskCreate, TaskPatch
 from app.timer.machine import InvalidAt, InvalidTransition
 from app.timer.service import AlreadyRunning, BadInput, NotFound, TaskService
@@ -48,6 +55,21 @@ def current_task(svc: Svc) -> TaskOut | None:
     return TaskOut.of(v) if v else None
 
 
+@router.get("/tasks/recovery")
+def recovery(svc: Svc) -> RecoveryOut | None:
+    found = svc.recovery()
+    if found is None:
+        return None
+    view, suggestion, gap_end, long_gap = found
+    return RecoveryOut(
+        task=TaskOut.of(view),
+        suggested_at=suggestion.at,
+        reason=suggestion.reason,
+        gap_end=gap_end,
+        long_gap=long_gap,
+    )
+
+
 @router.get("/tasks/{task_id}", responses=ERR)
 def get_task(task_id: str, svc: Svc) -> TaskOut:
     return TaskOut.of(svc.get_task(task_id))
@@ -76,6 +98,16 @@ def resume(task_id: str, svc: Svc) -> TaskOut:
 @router.post("/tasks/{task_id}/stop", responses=ERR)
 def stop(task_id: str, body: StopIn, svc: Svc) -> TaskOut:
     return TaskOut.of(svc.stop(task_id, body))
+
+
+@router.post("/tasks/{task_id}/request-stop", responses=ERR)
+def request_stop(task_id: str, svc: Svc, body: PauseIn | None = None) -> TaskOut:
+    return TaskOut.of(svc.request_stop(task_id, body.at if body else None))
+
+
+@router.post("/tasks/{task_id}/keep-going", responses=ERR)
+def keep_going(task_id: str, svc: Svc) -> TaskOut:
+    return TaskOut.of(svc.keep_going(task_id))
 
 
 @router.get("/categories")

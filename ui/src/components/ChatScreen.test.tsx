@@ -123,11 +123,11 @@ it('moves focus to the next unsaved card, then back to the message box', async (
   expect(first).toHaveFocus()
   fireEvent.submit(first.closest('form')!)
   await screen.findByText(/^Saved “Graph problems”/, { selector: 'p:not([role])' })
-  expect(second).toHaveFocus()
+  await waitFor(() => expect(second).toHaveFocus())
   await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/saved/i))
   fireEvent.submit(second.closest('form')!)
   await screen.findByText(/^Saved “Second”/, { selector: 'p:not([role])' })
-  expect(box()).toHaveFocus()
+  await waitFor(() => expect(box()).toHaveFocus())
 })
 
 it('announces through one live region, not the whole conversation', () => {

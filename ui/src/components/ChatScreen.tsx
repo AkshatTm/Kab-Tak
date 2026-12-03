@@ -1,6 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
-import { getCategories, getPartTypes, postChat, type ChatResponse } from '../api/client'
+import {
+  getCategories,
+  getPartTypes,
+  keepGoing,
+  postChat,
+  type ChatResponse,
+} from '../api/client'
 import OutcomePrompt from './OutcomePrompt'
 import ResolveRunning from './ResolveRunning'
 import TaskCard from './TaskCard'
@@ -117,14 +123,19 @@ export default function ChatScreen({ onToday }: { onToday?: () => void }) {
                           stopAt={entry.response.stop_at}
                           autoFocus={text === ''}
                           onDone={(note) => settle(entry.id, note)}
-                          onCancel={(failed) =>
+                          onCancel={(failed) => {
+                            if (!failed) {
+                              void keepGoing(entry.response.task!.id)
+                                .catch(() => {})
+                                .finally(refresh)
+                            }
                             settle(
                               entry.id,
                               failed
                                 ? 'Closed. The bar at the top shows what is being timed.'
                                 : 'Still timing. Type “done” to stop.',
                             )
-                          }
+                          }}
                         />
                       )}
                       {entry.response.needs === 'resolve_running' &&

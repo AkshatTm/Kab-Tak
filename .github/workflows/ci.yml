@@ -44,7 +44,9 @@ jobs:
         working-directory: ui
       - run: npm run build
         working-directory: ui
-      - run: cargo clippy -- -D warnings
+      - run: cargo clippy --all-targets -- -D warnings
+        working-directory: src-tauri
+      - run: cargo test
         working-directory: src-tauri
   e2e:
     runs-on: windows-latest
@@ -62,3 +64,30 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: playwright-report, path: ui/playwright-report }
+  desktop:
+    runs-on: windows-latest
+    needs: [backend, ui, rust]
+    if: github.ref == 'refs/heads/main' || contains(github.event.pull_request.labels.*.name, 'desktop')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+        working-directory: backend
+      - uses: actions/setup-node@v4
+        with: { node-version: lts/*, cache: npm, cache-dependency-path: ui/package-lock.json }
+      - run: npm ci
+        working-directory: ui
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: src-tauri }
+      - run: ./scripts/build-sidecar.ps1
+      - name: Smoke test the bundled backend
+        working-directory: backend
+        env:
+          KABTAK_SIDECAR_EXE: ${{ github.workspace }}\src-tauri\binaries\kabtak-backend\kabtak-backend.exe
+        run: uv run pytest tests/test_sidecar.py -v
+      - run: npx --yes @tauri-apps/cli@2.12.6 build --config src-tauri/tauri.bundle.conf.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kabtak-setup
+          path: src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error

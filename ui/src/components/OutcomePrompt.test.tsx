@@ -173,3 +173,25 @@ it('"partly" typed in chat does not pull focus from a message being typed', () =
   )
   expect(screen.getByRole('textbox', { name: /what did you finish/i })).not.toHaveFocus()
 })
+
+it('a "done" preset stops straight away, and a recovered stop says so', async () => {
+  const api = fakeBackend({ [STOP]: () => Response.json(taskOut({ status: 'stopped' })) })
+  const onDone = vi.fn()
+  renderWithClient(
+    <OutcomePrompt
+      task={taskOut()}
+      preset="done"
+      stopAt={AT}
+      recovered
+      onDone={onDone}
+      onCancel={vi.fn()}
+    />,
+  )
+  await waitFor(() => expect(onDone).toHaveBeenCalled())
+  expect(api.posts(STOP)[0].body).toEqual({
+    outcome: 'done',
+    at: AT,
+    completed_parts: [],
+    recovered: true,
+  })
+})

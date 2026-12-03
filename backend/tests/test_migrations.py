@@ -4,6 +4,7 @@ import sqlite3
 from datetime import datetime
 from pathlib import Path
 
+import pytest
 from sqlalchemy import inspect, text
 from sqlmodel import SQLModel
 
@@ -130,3 +131,38 @@ def test_batch_migration_on_parent_table_survives_foreign_keys(tmp_path: Path) -
     with sqlite3.connect(tmp_path / "data.db") as c:
         assert c.execute("SELECT id FROM parent").fetchall() == [(1,)]
         assert c.execute("SELECT p FROM child").fetchall() == [(1,)]
+
+
+def test_an_interrupted_backup_is_not_trusted_later(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    url = _url(tmp_path / "data.db")
+    upgrade_with_backup(url, str(_script_dir(tmp_path, 1)))
+    shutil.rmtree(tmp_path / "scripts")
+    scripts = str(_script_dir(tmp_path, 2))
+    real = sqlite3.connect
+
+    class Dies:
+        def __init__(self, path: str) -> None:
+            self.conn = real(path)
+
+        def backup(self, dst: sqlite3.Connection) -> None:
+            raise KeyboardInterrupt
+
+        def close(self) -> None:
+            self.conn.close()
+
+    opened: list[str] = []
+
+    def connect(path: object) -> object:
+        opened.append(str(path))
+        return Dies(str(path)) if len(opened) == 1 else real(str(path))
+
+    with monkeypatch.context() as patched:
+        patched.setattr("app.db.migrate.sqlite3.connect", connect)
+        with pytest.raises(KeyboardInterrupt):
+            upgrade_with_backup(url, scripts)
+    assert not (tmp_path / "data.db.bak-r1").exists()
+    upgrade_with_backup(url, scripts)
+    with sqlite3.connect(tmp_path / "data.db.bak-r1") as c:
+        assert c.execute("SELECT name FROM sqlite_master WHERE name='a'").fetchall() == [("a",)]

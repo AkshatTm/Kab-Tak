@@ -1,0 +1,7 @@
+{
+  "bundle": {
+    "active": true,
+    "resources": { "binaries/kabtak-backend/": "kabtak-backend/" },
+    "windows": { "nsis": { "installMode": "currentUser", "installerHooks": "./windows/hooks.nsh" } }
+  }
+}

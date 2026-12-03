@@ -2,6 +2,8 @@ import { useQuery } from '@tanstack/react-query'
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { getHealth } from './api/client'
 import ChatScreen from './components/ChatScreen'
+import OverrunPrompt from './components/OverrunPrompt'
+import RecoveryPrompt from './components/RecoveryPrompt'
 import RunningBanner from './components/RunningBanner'
 import TodayScreen from './components/TodayScreen'
 
@@ -12,8 +14,13 @@ const TABS = [
 type Tab = (typeof TABS)[number][0]
 
 export default function App() {
-  const { data, isPending, isError } = useQuery({ queryKey: ['health'], queryFn: getHealth })
+  const { data, error, isPending, isError } = useQuery({
+    queryKey: ['health'],
+    queryFn: getHealth,
+    refetchInterval: 5000,
+  })
   const [tab, setTab] = useState<Tab>('chat')
+  const [recovering, setRecovering] = useState(true)
   const buttons = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({})
   let status = 'Connected'
   if (isPending) status = 'Connecting…'
@@ -57,7 +64,7 @@ export default function App() {
         </div>
         {/* the words carry the state; the dot's shape (filled or ring) only repeats it */}
         <p
-          title={data && `Database ${data.db}, version ${data.version}`}
+          title={error?.message ?? (data && `Database ${data.db}, version ${data.version}`)}
           className={`flex items-center gap-2 text-sm ${isError ? 'text-error' : 'text-dim'}`}
         >
           <span
@@ -68,6 +75,8 @@ export default function App() {
         </p>
       </header>
       <RunningBanner />
+      <RecoveryPrompt onVisible={setRecovering} />
+      <OverrunPrompt hidden={recovering} />
       <main className="flex min-h-0 flex-1 flex-col">
         {/* chat stays mounted: the conversation lives only in memory (D8) */}
         <div

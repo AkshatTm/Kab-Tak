@@ -2,6 +2,14 @@
 
 One entry per change to SPEC.md: what changed and why. Newest first.
 
+## 2026-12-03 — S4: desktop shell
+- SPEC §2.1: one-folder backend started by the shell; handshake, stdin lifetime, restart rule, hide to tray.
+- SPEC §2.2: keys come from the environment, else Windows Credential Manager (read side of D17 moved from S11).
+- SPEC §2.4: a stop request is saved; Esc means keep going.
+- SPEC §1.5 F6: also asks after a sleep; the suggestion is the last heartbeat.
+- SPEC §3.1: settings `last_seen_at`, `activity_gap`; events `stop_requested`, `stop_kept`. No migration.
+- SPEC §3.3: `request-stop`, `keep-going`, `recovery`, `recovered`, `stop_requested_at`.
+
 ## 2026-12-03 — S3: chat-driven timer
 - SPEC §2.4: command words, whole-message rule, which task each command acts on, undo (newest timer event, once; not a stop).
 - SPEC §3.3: `POST /chat` command fields, `POST /chat/outcome`, `GET /tasks/current`, `client_key` on `POST /tasks`.

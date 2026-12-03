@@ -1,6 +1,7 @@
 """Response models. Request bodies live in app.timer.inputs."""
 
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel
 
@@ -34,6 +35,7 @@ class TaskOut(BaseModel):
     parts: list[PartOut]
     open_session_start: datetime | None  # D5: the UI adds its own clock to this
     closed_min: float
+    stop_requested_at: datetime | None
 
     @classmethod
     def of(cls, v: TaskView) -> "TaskOut":
@@ -43,7 +45,16 @@ class TaskOut(BaseModel):
             parts=[PartOut(**p.model_dump()) for p in v.parts],
             open_session_start=v.open_session_start,
             closed_min=v.closed_min,
+            stop_requested_at=v.stop_requested_at,
         )
+
+
+class RecoveryOut(BaseModel):
+    task: TaskOut
+    suggested_at: datetime
+    reason: Literal["stop_requested", "last_seen", "started"]
+    gap_end: datetime
+    long_gap: bool
 
 
 class ErrorOut(BaseModel):
