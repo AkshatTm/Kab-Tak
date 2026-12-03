@@ -11,6 +11,7 @@ export type ChatResponse = Schema['ChatResponse']
 export type Category = Schema['CategoryOut']
 export type PartType = Schema['PartTypeOut']
 export type TaskOut = Schema['TaskOut']
+export type Recovery = Schema['RecoveryOut']
 
 export class ApiError extends Error {
   status: number
@@ -83,5 +84,9 @@ export const pauseTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/paus
 type StopBody = Omit<Schema['StopIn'], 'recovered'> & { recovered?: boolean }
 export const stopTask = (id: string, body: StopBody) =>
   request<TaskOut>(`/api/tasks/${id}/stop`, body)
+export const resumeTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/resume`, {})
+export const requestStop = (id: string) => request<TaskOut>(`/api/tasks/${id}/request-stop`, {})
+export const keepGoing = (id: string) => request<TaskOut>(`/api/tasks/${id}/keep-going`, {})
+export const getRecovery = () => request<Recovery | null>('/api/tasks/recovery')
 export const postOutcome = (task_id: string, text: string) =>
   request<Schema['OutcomeResponse']>('/api/chat/outcome', { task_id, text }, CHAT_TIMEOUT_MS)

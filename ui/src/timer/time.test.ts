@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { taskOut } from '../testApi'
-import { elapsedMin, formatActual, formatRatio } from './time'
+import { elapsedMin, formatActual, formatClock, formatRatio, toLocalInput, toStopAt } from './time'
 
 const at = (iso: string) => Date.parse(iso)
 
@@ -34,4 +34,32 @@ it.each([
   [10, null, '–'],
 ])('ratio of %s against a guess of %s', (actual, guess, text) => {
   expect(formatRatio(actual, guess)).toBe(text)
+})
+
+const START = '2026-01-01T12:00:30.279Z'
+const NOW = at('2026-01-01T13:00:00Z')
+const typed = (iso: string) => toLocalInput(iso)
+
+it.each([
+  ['the minute it started', typed('2026-01-01T12:00:00Z'), START],
+  ['a minute before the start', typed('2026-01-01T11:59:00Z'), null],
+  ['a time in the future', typed('2026-01-01T13:01:00Z'), null],
+  ['a time in between', typed('2026-01-01T12:30:00Z'), '2026-01-01T12:30:00.000Z'],
+  ['an empty field', '', null],
+])('stop time from %s', (_, local, expected) => {
+  expect(toStopAt(local, START, NOW)).toBe(expected)
+})
+
+it('writes a datetime-local value in local time, without seconds', () => {
+  const local = new Date(2026, 0, 5, 9, 7, 42)
+  expect(toLocalInput(local.toISOString())).toBe('2026-01-05T09:07')
+})
+
+it('adds the date to a clock time only when it is not today', () => {
+  const then = new Date(2026, 0, 5, 9, 7)
+  const time = then.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  expect(formatClock(then.toISOString(), new Date(2026, 0, 5, 20, 0).getTime())).toBe(time)
+  expect(formatClock(then.toISOString(), new Date(2026, 0, 6, 8, 0).getTime())).toBe(
+    `${then.toLocaleDateString()} ${time}`,
+  )
 })

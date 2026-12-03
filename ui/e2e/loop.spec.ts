@@ -97,3 +97,22 @@ test('"Pause it and start" switches tasks', async ({ page }) => {
   await command(page, 'back')
   await expect(said(page).getByText('Resumed: First')).toBeVisible()
 })
+
+test('an unanswered "done" can be finished from the banner', async ({ page }) => {
+  await page.goto('/')
+  await addTask(page, 'Unanswered', 25)
+  await command(page, 'start')
+  await page.getByRole('button', { name: 'Pause it and start' }).click()
+  await expect(banner(page)).toContainText('Unanswered')
+
+  await command(page, 'done')
+  await command(page, 'today')
+  await expect(banner(page)).toContainText('You asked to stop at')
+  await expect(page.getByRole('row', { name: /Unanswered/ })).toBeVisible()
+  await page.screenshot({ path: '../docs/screenshots/S4-finish-stopping.png' })
+  await page.getByRole('button', { name: 'Finish stopping' }).click()
+  await page.keyboard.press('d')
+
+  await expect(banner(page)).not.toContainText('Unanswered')
+  await expect(page.getByRole('row', { name: /Unanswered/ })).toContainText('Done')
+})

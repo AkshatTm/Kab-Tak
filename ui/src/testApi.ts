@@ -26,6 +26,7 @@ export function fakeBackend(routes: Record<string, () => Response> = {}) {
     'GET /api/part-types': () => Response.json(PART_TYPES),
     'GET /api/tasks': () => Response.json([]),
     'GET /api/tasks/current': () => Response.json(null),
+    'GET /api/tasks/recovery': () => Response.json(null),
     'POST /api/tasks': () => Response.json({ id: 't1' }, { status: 201 }),
     'POST /api/corrections': () => Response.json({ id: 'c1' }, { status: 201 }),
     ...routes,

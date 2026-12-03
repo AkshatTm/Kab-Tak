@@ -1,11 +1,24 @@
-import { useQuery } from '@tanstack/react-query'
-import { getCurrent, type TaskOut } from '../api/client'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
+import { getCurrent, keepGoing, type TaskOut } from '../api/client'
 import { formatMinutes } from '../card/cardState'
-import { elapsedMin, formatActual, useNow } from '../timer/time'
+import { elapsedMin, formatActual, formatClock, useNow } from '../timer/time'
+import OutcomePrompt from './OutcomePrompt'
 
 function Banner({ task }: { task: TaskOut }) {
   const now = useNow()
   const running = task.status === 'running'
+  const asked = task.stop_requested_at
+  const [finishing, setFinishing] = useState(false)
+  const queryClient = useQueryClient()
+
+  async function close(failed: boolean) {
+    setFinishing(false)
+    if (failed) return
+    await keepGoing(task.id).catch(() => {})
+    void queryClient.invalidateQueries({ queryKey: ['tasks'] })
+  }
+
   return (
     // no live region: a ticking time must not be read out
     <section
@@ -18,11 +31,37 @@ function Banner({ task }: { task: TaskOut }) {
       {task.estimate_min != null && (
         <span className="text-dim">guess {formatMinutes(task.estimate_min)}</span>
       )}
+      {asked && (
+        <div className="grid basis-full gap-2 py-1">
+          <p className="flex flex-wrap items-center gap-3">
+            <span>You asked to stop at {formatClock(asked, now)}.</span>
+            {!finishing && (
+              <button type="button" className="btn py-1" onClick={() => setFinishing(true)}>
+                Finish stopping
+              </button>
+            )}
+          </p>
+          {finishing && (
+            <OutcomePrompt
+              task={task}
+              preset={null}
+              stopAt={asked}
+              autoFocus
+              onDone={() => setFinishing(false)}
+              onCancel={(failed) => void close(failed)}
+            />
+          )}
+        </div>
+      )}
     </section>
   )
 }
 
 export default function RunningBanner() {
-  const { data } = useQuery({ queryKey: ['tasks', 'current'], queryFn: getCurrent })
-  return data ? <Banner task={data} /> : null
+  const { data } = useQuery({
+    queryKey: ['tasks', 'current'],
+    queryFn: getCurrent,
+    refetchInterval: 2000,
+  })
+  return data ? <Banner key={data.id} task={data} /> : null
 }

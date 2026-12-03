@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { getHealth } from './api/client'
 import ChatScreen from './components/ChatScreen'
+import RecoveryPrompt from './components/RecoveryPrompt'
 import RunningBanner from './components/RunningBanner'
 import TodayScreen from './components/TodayScreen'
 
@@ -72,6 +73,7 @@ export default function App() {
         </p>
       </header>
       <RunningBanner />
+      <RecoveryPrompt />
       <main className="flex min-h-0 flex-1 flex-col">
         {/* chat stays mounted: the conversation lives only in memory (D8) */}
         <div

@@ -1,4 +1,4 @@
-import { cleanup, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { fakeBackend, taskOut } from '../testApi'
 import { renderWithClient } from '../testRender'
@@ -27,4 +27,46 @@ it.each([
   expect(banner).toHaveTextContent(word)
   expect(banner).toHaveTextContent('guess 40 min')
   expect(banner.querySelector('[aria-live]')).toBeNull()
+})
+
+const ASKED = '2026-01-01T12:30:00Z'
+const pending = () => Response.json(taskOut({ stop_requested_at: ASKED }))
+const finish = () => screen.queryByRole('button', { name: /finish stopping/i })
+
+it('offers to finish only when a stop is pending', async () => {
+  fakeBackend({ 'GET /api/tasks/current': () => Response.json(taskOut()) })
+  renderWithClient(<RunningBanner />)
+  await screen.findByRole('region', { name: /current task/i })
+  expect(finish()).not.toBeInTheDocument()
+})
+
+it('stops at the time the stop was asked for', async () => {
+  const api = fakeBackend({
+    'GET /api/tasks/current': pending,
+    'POST /api/tasks/t1/stop': () => Response.json(taskOut({ status: 'stopped' })),
+  })
+  renderWithClient(<RunningBanner />)
+  const banner = await screen.findByRole('region', { name: /current task/i })
+  expect(banner).toHaveTextContent(/you asked to stop at /i)
+  fireEvent.click(finish()!)
+  fireEvent.click(screen.getByRole('button', { name: /^done/i }))
+  await waitFor(() => expect(api.posts('POST /api/tasks/t1/stop')).toHaveLength(1))
+  expect(api.posts('POST /api/tasks/t1/stop')[0].body).toEqual({
+    outcome: 'done',
+    at: ASKED,
+    completed_parts: [],
+  })
+})
+
+it('Escape on the outcome keeps timing', async () => {
+  const api = fakeBackend({
+    'GET /api/tasks/current': pending,
+    'POST /api/tasks/t1/keep-going': () => Response.json(taskOut()),
+  })
+  renderWithClient(<RunningBanner />)
+  await screen.findByRole('region', { name: /current task/i })
+  fireEvent.click(finish()!)
+  fireEvent.keyDown(screen.getByRole('button', { name: /^done/i }), { key: 'Escape' })
+  await waitFor(() => expect(api.posts('POST /api/tasks/t1/keep-going')).toHaveLength(1))
+  expect(screen.queryByRole('button', { name: /^done/i })).not.toBeInTheDocument()
 })
