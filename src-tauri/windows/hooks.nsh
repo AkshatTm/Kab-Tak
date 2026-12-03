@@ -1,0 +1,14 @@
+!macro KABTAK_CLOSE
+  !insertmacro CheckIfAppIsRunning "$INSTDIR\${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
+  Sleep 1500
+  nsExec::Exec 'taskkill /F /IM kabtak-backend.exe'
+  Pop $0
+!macroend
+
+!macro NSIS_HOOK_PREINSTALL
+  !insertmacro KABTAK_CLOSE
+!macroend
+
+!macro NSIS_HOOK_PREUNINSTALL
+  !insertmacro KABTAK_CLOSE
+!macroend
