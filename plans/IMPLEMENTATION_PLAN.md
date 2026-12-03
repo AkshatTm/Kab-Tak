@@ -115,7 +115,7 @@ Detailed plan: `plans/S0.md`.
 ### S5 Observation dashboard + shadow Level A — S
 - `app/calib/level_a.py`: pure functions, SPEC §3.4 Level A exactly (weights, clipping, shrinkage k = 3, prior ln 1.5, pooled residual quantiles when n < 15).
 - Mode logic: observation if `now − installed_at < 7d` OR category done-count < 5 (both settings) (ADR 0005).
-- Prediction creation inside task create (D9), `shown = false` in observation, `model_version = "A-1"`. Update SPEC to remove `/predict`.
+- Prediction creation inside task create (D9), `shown = false` in observation, `model_version = "levelA-v1"`. Update SPEC to remove `/predict`.
 - `GET /calibration`; UI "Learning DSA (3/5)" progress + estimate-vs-actual per category.
 - **Tests first:** shrinkage against hand-computed fixtures (no data → prior; one category → pulled toward global); weighted quantiles; recency weights; retro weight 0.5; stuck excluded; mode switching at the boundaries; prediction rows created on create with `shown=false`.
 
