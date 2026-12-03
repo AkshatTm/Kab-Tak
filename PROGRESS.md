@@ -2,12 +2,12 @@
 
 ## Resume block
 <!-- /resume reads this. /done rewrites it. Keep it short. -->
-- **Current slice:** S4 — Windows desktop shell. Built; draft PR #6 open, waiting for "merge".
-- **Status:** local checks green; some desktop behaviour is still unchecked (see Known gaps from S4). S5 is tagged **S**.
-- **Last commit:** see `git log -1` on `slice/S4-desktop-shell`
-- **Open PR:** #6 (draft)
-- **Next prompt:** check the unchecked items, say "merge", then after `/clear`: "/resume" then "/slice S5", stop after writing the plan.
-- **Blockers / notes:** No API key is in Credential Manager (commands in README). Windows notifications are off on this PC. `%APPDATA%\KabTak\data.db` is an empty 0-byte file from before S4. Dev runs use a tmp `KABTAK_DB_URL`. After the merge, move `plans/S4.md` to `plans/archive/`.
+- **Current slice:** S5 — Observation dashboard + shadow Level A (not started; S4 merged, PR #6)
+- **Status:** tagged **S**: plan and build on Sonnet 5.5.
+- **Last commit:** see `git log -1` on `main`
+- **Open PR:** none
+- **Next prompt:** "/resume" then "/slice S5", stop after writing the plan.
+- **Blockers / notes:** S4 desktop checks are partly unchecked (see Known gaps from S4). No API key is in Credential Manager (commands in README). Windows notifications are off on this PC. `%APPDATA%\KabTak\data.db` is an empty 0-byte file from before S4. Dev runs use a tmp `KABTAK_DB_URL`.
 
 ## Slice log
 | Slice | Model used | PR | Result / evidence | Notes |
@@ -52,4 +52,4 @@
 - Pause or a direct stop straight after a wake still counts the sleep, with no recovery question.
 - "Keep going" on the overrun prompt is forgotten when the window reloads.
 - A kill in the middle of a migration (not its backup) has not been tested.
-- `npm audit` reports one critical finding (`cross-spawn`); not checked whether it predates S4.
+- `npm audit` (ui) reports one critical: `cross-spawn` 7.0.6, command injection on Windows when spawning batch files. It was on `main` before S4, comes only through `eslint` (a dev tool, not shipped), and npm reports a fix is available; left for its own change.
