@@ -2,12 +2,12 @@
 
 ## Resume block
 <!-- /resume reads this. /done rewrites it. Keep it short. -->
-- **Current slice:** S4 — Windows desktop shell (not started; S3 merged, PR #5)
-- **Status:** tagged **O**: write `plans/S4.md` on Opus 5.5, then build on Sonnet 5.5.
-- **Last commit:** see `git log -1` on `main`
-- **Open PR:** none
-- **Next prompt:** "/resume" then "/slice S4", stop after writing the plan.
-- **Blockers / notes:** Groq and Gemini keys are in the main folder's `.env`; no Cerebras key, so it is untested. Worktrees have no `.env`. Dev runs use a tmp `KABTAK_DB_URL`. S4 must bundle `parse_task.md`, `stop_outcome.md`, `config/llm.toml` and the migrations, and refuse `KABTAK_LLM_FAKE` in release builds.
+- **Current slice:** S4 — Windows desktop shell. Built; draft PR #6 open, waiting for "merge".
+- **Status:** local checks green; some desktop behaviour is still unchecked (see Known gaps from S4). S5 is tagged **S**.
+- **Last commit:** see `git log -1` on `slice/S4-desktop-shell`
+- **Open PR:** #6 (draft)
+- **Next prompt:** check the unchecked items, say "merge", then after `/clear`: "/resume" then "/slice S5", stop after writing the plan.
+- **Blockers / notes:** No API key is in Credential Manager (commands in README). Windows notifications are off on this PC. `%APPDATA%\KabTak\data.db` is an empty 0-byte file from before S4. Dev runs use a tmp `KABTAK_DB_URL`. After the merge, move `plans/S4.md` to `plans/archive/`.
 
 ## Slice log
 | Slice | Model used | PR | Result / evidence | Notes |
@@ -16,6 +16,7 @@
 | S1 | Sonnet 5.5 (T2/T3 via Sonnet subagents) | #2 | pytest 81 passed (state machine, Hypothesis service model, migrations, API); ruff + mypy clean; tmp-DB lifecycle transcript, 409, restart keeps the running task; ui test/typecheck/lint/build green | Review fixed: backup never overwritten, FK off during migrations, 422 not 500 for bad PATCH/ids, estimate+parts frozen after first start, `now` sampled under the lock |
 | S2 | Sonnet 5.5 (T2/T3/T4 via Sonnet subagents; Sonnet review subagent) | #3 | pytest 280 passed; ruff + mypy clean; UI 47 tests, typecheck, lint, build green; live eval 99.4% overall, lowest field `parts` 95.9%, Groq answered all 49; screenshots `docs/screenshots/S2-*.png` | Review fixes: ADR 0004 value-matching guard, deadline, 422 for surrogates, focus stealing, lost input, offline pause, wheel rewriting the guess. Model ids in `config/llm.toml`; Groq and Gemini confirmed by live calls |
 | S3 | Sonnet 5.5 (Sonnet review subagent) | #5 | pytest 374 passed; ruff + mypy clean; UI 94 tests, typecheck, lint, build green; Playwright 2 passed; CI green; screenshots `docs/screenshots/S3-*.png` | Closed S2 gaps: duplicate save, UI timeout. Undo targets the newest timer event, not the current task |
+| S4 | Opus 5.5 (plan), Sonnet 5.5 (build, Sonnet review subagent) | #6 | pytest 429 passed; ruff + mypy clean; UI 153 tests, typecheck, lint, build green; Playwright 4 passed; cargo test 9 passed, clippy clean; installer 24.87 MiB, install / upgrade / uninstall run on this PC; screenshots `docs/screenshots/S4-*.png` | No Opus escalation. Review fixes: wake race, interrupted backup, hidden-window polling, overrun vs recovery race, prompt reopening, `taskkill` full path |
 
 ## Decisions made during build
 <!-- Small decisions. Big ones get an ADR in docs/adr/. -->
@@ -25,6 +26,9 @@
 - Same linker failure happened twice (no MSVC Build Tools); stopped per rules, user installed them. Not a model escalation.
 - S2: the ADR 0004 guard matches the estimate against durations parsed from the text (`app/chat/durations.py`); bare numbers no longer count. The SPEC 1.3 sentence is both a prompt example and an eval row, so that row does not measure generalisation.
 - S2: the app is dark only for now (`shortcut:` in `ui/src/index.css`); `PRODUCT.md` is the design authority file that the installed Impeccable plugin writes.
+- S4: no code comments in this slice (user rule), so its limits are recorded here instead of `shortcut:` markers.
+- S4: `@tauri-apps/api` is pinned `~2.12.0` to match the Rust crate. The Tauri CLI rejects a mismatch.
+- S4: keep text files LF. A Python `write_text` on Windows turned 33 files into CRLF; fixed before the PR.
 
 ## Known gaps from S2
 - Duration parsing accepts "30 min break" or "deadline in 2 hours" as the user's estimate.
@@ -40,3 +44,12 @@
 - Only the newest paused task can be resumed from chat; there is no picker.
 - The `stop_outcome.md` prompt has not been run against a real LLM, only the fake one.
 
+## Known gaps from S4
+- Unchecked: toasts (notifications are off on this PC), tray menu clicks and Quit, tray screenshot, a real LLM reply from the installed app, a real sleep and wake, no console window flashing.
+- The one-time tray notice counts as shown even when Windows notifications are off.
+- The heartbeat shows the backend was alive, not that the user was working.
+- A stop asked for after the last heartbeat is not used by the recovery suggestion.
+- Pause or a direct stop straight after a wake still counts the sleep, with no recovery question.
+- "Keep going" on the overrun prompt is forgotten when the window reloads.
+- A kill in the middle of a migration (not its backup) has not been tested.
+- `npm audit` reports one critical finding (`cross-spawn`); not checked whether it predates S4.
