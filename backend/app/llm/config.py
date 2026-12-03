@@ -1,3 +1,5 @@
+import logging
+import sys
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
@@ -29,6 +31,18 @@ def load_config(path: Path | None = None) -> LlmConfig:
     return LlmConfig(data["timeout_s"], data["deadline_s"], providers)
 
 
+def vault_key(name: str) -> str:
+    if sys.platform != "win32":
+        return ""
+    try:
+        from keyring.backends.Windows import WinVaultKeyring
+
+        return WinVaultKeyring().get_password("KabTak", name) or ""
+    except Exception as exc:
+        logging.getLogger(__name__).warning("credential manager: %s", type(exc).__name__)
+        return ""
+
+
 class ProviderKeys(BaseSettings):
     model_config = SettingsConfigDict(env_file=ENV_FILE, env_ignore_empty=True, extra="ignore")
 
@@ -37,6 +51,5 @@ class ProviderKeys(BaseSettings):
     gemini_api_key: SecretStr = SecretStr("")
 
     def get(self, key_env: str) -> str:
-        """The key for an env-var name such as GROQ_API_KEY; empty when not configured."""
         key: SecretStr = getattr(self, key_env.lower())
-        return key.get_secret_value().strip()
+        return key.get_secret_value().strip() or vault_key(key_env).strip()

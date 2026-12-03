@@ -19,4 +19,15 @@ cd ui; npm ci; npm run dev
 cargo tauri dev                                                          # from repo root
 ```
 
+## API keys
+The app reads each key from the environment first, then from Windows Credential Manager. The installed app
+reads no `.env`, so store the keys once. Each command prompts for the key, so it stays out of your shell
+history. Skip a provider you have no key for.
+```powershell
+cd backend
+uv run keyring set KabTak GROQ_API_KEY
+uv run keyring set KabTak CEREBRAS_API_KEY
+uv run keyring set KabTak GEMINI_API_KEY
+```
+
 License: MIT
