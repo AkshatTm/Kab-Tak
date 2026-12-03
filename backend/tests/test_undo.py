@@ -180,3 +180,16 @@ def test_api_current(tmp_path: Path) -> None:
         client.post(f"/api/tasks/{tid}/pause")
         body = client.get("/api/tasks/current").json()
         assert (body["id"], body["status"], body["closed_min"]) == (tid, "paused", 0)
+
+
+def test_a_bare_start_prefers_a_firm_task_over_a_newer_maybe(
+    svc: TaskService, clock: FakeClock
+) -> None:
+    firm = mk(svc, "firm")
+    clock.advance(1)
+    maybe = svc.create_task(TaskCreate(title="maybe", estimate_min=20, tentative=True)).task.id
+    ready = svc.ready_task()
+    assert ready is not None and ready.task.id == firm
+    svc.start(firm)
+    ready = svc.ready_task()
+    assert ready is not None and ready.task.id == maybe  # still reachable when it is all there is

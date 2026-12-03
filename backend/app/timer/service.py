@@ -90,12 +90,12 @@ class TaskService:
             return self._view(s, row) if row else None
 
     def ready_task(self) -> TaskView | None:
-        """What a bare "start" means: the newest task that has a guess and was never started."""
+        """What a bare "start" means: newest never-started task with a guess; "maybe" ones last."""
         with session_scope(self.engine) as s:
             row = s.exec(
                 select(TaskRow)
                 .where(TaskRow.status == Status.READY.value)
-                .order_by(col(TaskRow.created_at).desc())
+                .order_by(col(TaskRow.tentative), col(TaskRow.created_at).desc())
             ).first()
             return self._view(s, row) if row else None
 
@@ -220,9 +220,7 @@ class TaskService:
 
     # ---- internals ---------------------------------------------------------------------------
     def _retry(self, s: Session, row: TaskRow, data: TaskCreate, now: datetime) -> None:
-        """Same card sent again: keep what the user changed since, unless the timer has started."""
-        if row.status not in (Status.DRAFT.value, Status.READY.value):
-            return
+        """Same card sent again: keep what the user changed since. A started task is frozen."""
         sent = data.model_dump(exclude={"parts", "client_key", "source"})
         changed = sorted(k for k, v in sent.items() if getattr(row, k) != v)
         old = s.exec(
@@ -235,6 +233,9 @@ class TaskService:
             changed.append("parts")
         if not changed:
             return
+        if row.status not in (Status.DRAFT.value, Status.READY.value):
+            # answering 201 here would tell the user their change was saved
+            raise InvalidTransition("it was already saved and started, so it wasn't changed")
         for key, value in sent.items():
             setattr(row, key, value)
         row.status = (Status.READY if row.estimate_min else Status.DRAFT).value

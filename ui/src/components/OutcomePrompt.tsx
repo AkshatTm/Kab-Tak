@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
-import { getPartTypes, postOutcome, stopTask, type TaskOut } from '../api/client'
+import { ApiError, getPartTypes, postOutcome, stopTask, type TaskOut } from '../api/client'
 
 type Outcome = 'done' | 'partly' | 'stuck'
 type Props = {
@@ -9,7 +9,7 @@ type Props = {
   stopAt: string // when the command was typed: choosing an outcome is not work time
   autoFocus?: boolean
   onDone: (message: string) => void
-  onCancel: () => void
+  onCancel: (failed: boolean) => void // true: the timer's state is unsure
 }
 
 const CHOICES: [Outcome, string, string][] = [
@@ -32,6 +32,8 @@ export default function OutcomePrompt(props: Props) {
   const busy = useRef(false)
   const asked = useRef(false)
   const first = useRef<HTMLButtonElement>(null)
+  const root = useRef<HTMLDivElement>(null)
+  const firstQty = useRef<HTMLInputElement>(null)
   const queryClient = useQueryClient()
   const types = useQuery({ queryKey: ['part-types'], queryFn: getPartTypes })
 
@@ -43,6 +45,11 @@ export default function OutcomePrompt(props: Props) {
     try {
       await stopTask(task.id, { outcome, at: stopAt, completed_parts: completed })
     } catch (error) {
+      // 409: it is not running or paused any more, so an earlier try got through
+      if (error instanceof ApiError && error.status === 409) {
+        onDone(`“${task.title}” was already stopped.`)
+        return
+      }
       busy.current = false
       setWaiting(false)
       setProblem(`Couldn't stop: ${(error as Error).message}.`)
@@ -73,6 +80,14 @@ export default function OutcomePrompt(props: Props) {
     if (problem && document.activeElement === document.body) first.current?.focus()
   }, [problem])
 
+  // the card appears after a wait: only take focus if the user hasn't moved elsewhere
+  useEffect(() => {
+    const at = document.activeElement
+    if (step === 'card' && (at === document.body || root.current?.contains(at))) {
+      firstQty.current?.focus()
+    }
+  }, [step])
+
   async function read(event: FormEvent) {
     event.preventDefault()
     if (busy.current || !text.trim()) return
@@ -93,14 +108,14 @@ export default function OutcomePrompt(props: Props) {
   function save(event: FormEvent) {
     event.preventDefault()
     const completed = Object.entries(done)
-      .filter(([, qty]) => qty !== '' && Number(qty) >= 0)
+      .filter(([, qty]) => qty !== '')
       .map(([part_id, qty]) => ({ part_id, completed_qty: Number(qty) }))
     void stop('partly', completed)
   }
 
   function keys(event: KeyboardEvent) {
     if (event.key === 'Escape') {
-      if (!busy.current) onCancel()
+      if (!busy.current) onCancel(problem !== null)
       return
     }
     if (step !== 'choose' || event.ctrlKey || event.metaKey || event.altKey) return
@@ -112,6 +127,7 @@ export default function OutcomePrompt(props: Props) {
 
   return (
     <div
+      ref={root}
       role="group"
       aria-label={`Outcome of ${task.title}`}
       onKeyDown={keys}
@@ -141,7 +157,8 @@ export default function OutcomePrompt(props: Props) {
           <label className="grid flex-1 basis-56 gap-1 text-sm text-dim">
             What did you finish?
             <textarea
-              autoFocus
+              // typed "partly" may arrive while the next message is being written
+              autoFocus={preset === 'partly' ? autoFocus : true}
               rows={1}
               maxLength={4000}
               className="field field-sizing-content resize-none text-base text-ink"
@@ -173,7 +190,7 @@ export default function OutcomePrompt(props: Props) {
                   type="number"
                   min="0"
                   step="any"
-                  autoFocus={i === 0}
+                  ref={i === 0 ? firstQty : undefined}
                   // a focused number box steps on mouse wheel: scrolling must not rewrite it
                   onWheel={(e) => e.currentTarget.blur()}
                   className="field w-24 py-1 text-right"

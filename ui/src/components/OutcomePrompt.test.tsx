@@ -127,3 +127,49 @@ it('says what failed and can be retried', async () => {
   fireEvent.click(done())
   await waitFor(() => expect(onDone).toHaveBeenCalled())
 })
+
+it('a stop that already happened (lost reply) counts as stopped', async () => {
+  const { onDone, onCancel } = show(null, {}, {
+    [STOP]: () => Response.json({ detail: 'cannot stop a stopped task' }, { status: 409 }),
+  })
+  press('d')
+  await waitFor(() => expect(onDone).toHaveBeenCalledWith('“Graph problems” was already stopped.'))
+  expect(onCancel).not.toHaveBeenCalled()
+})
+
+it('Escape after a failed stop does not claim the timer is still going', async () => {
+  const { onCancel } = show(null, {}, { [STOP]: () => new Response('x', { status: 500 }) })
+  press('d')
+  await screen.findByRole('alert')
+  press('Escape')
+  expect(onCancel).toHaveBeenCalledWith(true)
+})
+
+it('a negative quantity is sent for the backend to refuse, not silently dropped', async () => {
+  const { api } = show('partly', {}, {
+    [STOP]: () => Response.json({ detail: [{ msg: 'must be at least 0' }] }, { status: 422 }),
+  })
+  answer('x')
+  const qty = await screen.findByRole('spinbutton', { name: /practice problems/i })
+  fireEvent.change(qty, { target: { value: '-1' } })
+  fireEvent.submit(qty.closest('form')!)
+  expect(await screen.findByRole('alert')).toHaveTextContent('must be at least 0')
+  expect(api.posts(STOP)[0].body).toMatchObject({
+    completed_parts: [{ part_id: 'p1', completed_qty: -1 }],
+  })
+})
+
+it('"partly" typed in chat does not pull focus from a message being typed', () => {
+  fakeBackend()
+  renderWithClient(
+    <OutcomePrompt
+      task={taskOut()}
+      preset="partly"
+      stopAt={AT}
+      autoFocus={false}
+      onDone={vi.fn()}
+      onCancel={vi.fn()}
+    />,
+  )
+  expect(screen.getByRole('textbox', { name: /what did you finish/i })).not.toHaveFocus()
+})

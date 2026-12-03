@@ -18,6 +18,7 @@ from app.db.models import Event
 from app.main import create_app
 from app.settings import Settings
 from app.timer.inputs import TaskCreate
+from app.timer.machine import InvalidTransition
 from app.timer.service import TaskService
 from tests.fakeclock import FakeClock
 
@@ -113,7 +114,11 @@ def test_retry_keeps_edits_made_before_the_start(svc: TaskService) -> None:
 
 
 def test_retry_never_changes_a_started_task(svc: TaskService) -> None:
-    a = svc.create_task(TaskCreate(title="old", estimate_min=30, client_key="k"))
+    card = TaskCreate(title="old", estimate_min=30, client_key="k")
+    a = svc.create_task(card)
     svc.start(a.task.id)
-    b = svc.create_task(TaskCreate(title="new", estimate_min=45, client_key="k"))
-    assert (b.task.title, b.task.estimate_min, b.task.status) == ("old", 30, "running")
+    assert svc.create_task(card).task.id == a.task.id  # the same card again: it was saved
+    with pytest.raises(InvalidTransition):  # a changed one must not be reported as saved
+        svc.create_task(TaskCreate(title="new", estimate_min=45, client_key="k"))
+    after = svc.get_task(a.task.id).task
+    assert (after.title, after.estimate_min, after.status) == ("old", 30, "running")

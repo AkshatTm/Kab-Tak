@@ -67,3 +67,21 @@ it('when only the start fails, retrying does not pause again', async () => {
   await waitFor(() => expect(onDone).toHaveBeenCalled())
   expect(timerCalls().filter((r) => r.endsWith('/pause'))).toHaveLength(1)
 })
+
+const conflict = () => Response.json({ detail: 'cannot pause a paused task' }, { status: 409 })
+
+it('a pause that already happened (lost reply) goes on to start', async () => {
+  const { onDone } = show({ 'POST /api/tasks/old/pause': conflict })
+  fireEvent.click(screen.getByRole('button', { name: /pause it and start/i }))
+  await waitFor(() => expect(onDone).toHaveBeenCalledWith('Paused “Old”. Started: Next'))
+})
+
+it('Escape after the pause worked says what really happened', async () => {
+  const { onDone } = show({ 'POST /api/tasks/new/start': () => new Response('x', { status: 500 }) })
+  fireEvent.click(screen.getByRole('button', { name: /pause it and start/i }))
+  await screen.findByRole('alert')
+  const retry = screen.getByRole('button', { name: /start “next”/i })
+  await waitFor(() => expect(retry).toHaveFocus())
+  fireEvent.keyDown(retry, { key: 'Escape' })
+  expect(onDone).toHaveBeenCalledWith('Paused “Old”. “Next” was not started.')
+})

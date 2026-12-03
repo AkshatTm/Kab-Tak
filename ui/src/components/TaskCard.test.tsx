@@ -50,7 +50,7 @@ it('typing a guess enables Confirm and submitting saves the edited card', async 
     estimate_min: 40,
     parts: [{ part_type_id: 'pt-practice', planned_qty: 3 }],
   })
-  expect(onSaved).toHaveBeenCalledOnce()
+  await waitFor(() => expect(onSaved).toHaveBeenCalledOnce()) // runs in an effect
 })
 
 it('records one correction for an edited card', async () => {

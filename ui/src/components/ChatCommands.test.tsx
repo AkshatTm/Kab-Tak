@@ -84,3 +84,23 @@ it('"today" asks the app to switch tabs', async () => {
   send('today')
   await waitFor(() => expect(onToday).toHaveBeenCalledOnce())
 })
+
+it('a slow answer to an old prompt does not close the newer one', async () => {
+  fakeBackend({ 'POST /api/chat': command({}) })
+  const ok = globalThis.fetch
+  let release = () => {}
+  const held = new Promise<void>((resolve) => (release = resolve))
+  vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+    if (!url.endsWith('/stop')) return ok(url, init)
+    await held
+    return Response.json(taskOut())
+  })
+  renderWithClient(<ChatScreen />)
+  send('done')
+  fireEvent.click(await screen.findByRole('button', { name: /^done/i }))
+  send('done')
+  await waitFor(() => expect(doneButton()).toBeEnabled())
+  release()
+  await screen.findAllByText('Stopped “Graph problems”: done.')
+  expect(doneButton()).toBeInTheDocument()
+})

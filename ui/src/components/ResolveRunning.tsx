@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useRef, useState } from 'react'
-import { pauseTask, startTask, type TaskOut } from '../api/client'
+import { useEffect, useRef, useState } from 'react'
+import { ApiError, pauseTask, startTask, type TaskOut } from '../api/client'
 import OutcomePrompt from './OutcomePrompt'
 
 type Props = {
@@ -21,6 +21,12 @@ export default function ResolveRunning(props: Props) {
   const [problem, setProblem] = useState<string | null>(null)
   const busy = useRef(false)
   const queryClient = useQueryClient()
+  const first = useRef<HTMLButtonElement>(null)
+
+  // a disabled button drops focus: give it back so Enter and Escape keep working
+  useEffect(() => {
+    if (problem && !waiting && document.activeElement === document.body) first.current?.focus()
+  }, [problem, waiting])
 
   async function run(call: () => Promise<unknown>): Promise<boolean> {
     setProblem(null)
@@ -53,7 +59,12 @@ export default function ResolveRunning(props: Props) {
 
   const pauseAndStart = () =>
     once(async () => {
-      if (await run(() => pauseTask(running.id))) await startNext('Paused')
+      const pause = () =>
+        pauseTask(running.id).catch((error: unknown) => {
+          // 409: it is not running any more, so an earlier try got through
+          if (!(error instanceof ApiError && error.status === 409)) throw error
+        })
+      if (await run(pause)) await startNext('Paused')
     })
 
   if (stopping && !freed) {
@@ -74,13 +85,16 @@ export default function ResolveRunning(props: Props) {
       role="group"
       aria-label={`Start ${task.title}`}
       onKeyDown={(e) => {
-        if (e.key === 'Escape' && !busy.current) onCancel()
+        if (e.key !== 'Escape' || busy.current) return
+        if (freed) onDone(`${freed} “${running.title}”. “${task.title}” was not started.`)
+        else onCancel()
       }}
       className="grid gap-2 rounded-lg border border-line bg-surface p-3"
     >
       <div className="flex flex-wrap gap-2">
         {freed ? (
           <button
+            ref={first}
             type="button"
             className="btn"
             autoFocus
@@ -92,6 +106,7 @@ export default function ResolveRunning(props: Props) {
         ) : (
           <>
             <button
+              ref={first}
               type="button"
               className="btn btn-primary"
               autoFocus={autoFocus}

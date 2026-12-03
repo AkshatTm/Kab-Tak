@@ -13,6 +13,7 @@ export default function ChatScreen({ onToday }: { onToday?: () => void }) {
   const [text, setText] = useState('')
   const [said, setSaid] = useState('') // read out by screen readers
   const [live, setLive] = useState<number | null>(null) // the one prompt still waiting
+  const waiting = useRef<number | null>(null) // same, for callbacks of closed prompts
   const nextId = useRef(0)
   const input = useRef<HTMLTextAreaElement>(null)
   const end = useRef<HTMLDivElement>(null)
@@ -28,7 +29,10 @@ export default function ChatScreen({ onToday }: { onToday?: () => void }) {
       setSaid(response.reply)
       const id = nextId.current++
       setEntries((e) => [...e, { id, response }])
-      if (response.needs) setLive(id)
+      if (response.needs) {
+        waiting.current = id
+        setLive(id)
+      }
       if (response.intent === 'command') refresh()
       if (response.command === 'today') onToday?.()
     },
@@ -57,10 +61,12 @@ export default function ChatScreen({ onToday }: { onToday?: () => void }) {
   }
 
   /** A prompt was answered or dismissed: note it and go back to the message box. */
-  function settle(note: string) {
-    setLive(null)
+  function settle(id: number, note: string) {
     setEntries((e) => [...e, { id: nextId.current++, note }])
     setSaid(note)
+    if (waiting.current !== id) return // a slow answer must not close a newer prompt
+    waiting.current = null
+    setLive(null)
     input.current?.focus()
   }
 
@@ -68,6 +74,7 @@ export default function ChatScreen({ onToday }: { onToday?: () => void }) {
     const message = text.trim()
     if (!message || chat.isPending) return
     const id = nextId.current++
+    waiting.current = null
     setLive(null) // a newer message may change what an open prompt was about
     setEntries((e) => [...e, { id, text: message }])
     setText('')
@@ -109,8 +116,15 @@ export default function ChatScreen({ onToday }: { onToday?: () => void }) {
                           preset={entry.response.preset ?? null}
                           stopAt={entry.response.stop_at}
                           autoFocus={text === ''}
-                          onDone={settle}
-                          onCancel={() => settle('Still timing. Type “done” to stop.')}
+                          onDone={(note) => settle(entry.id, note)}
+                          onCancel={(failed) =>
+                            settle(
+                              entry.id,
+                              failed
+                                ? 'Closed. The bar at the top shows what is being timed.'
+                                : 'Still timing. Type “done” to stop.',
+                            )
+                          }
                         />
                       )}
                       {entry.response.needs === 'resolve_running' &&
@@ -120,8 +134,8 @@ export default function ChatScreen({ onToday }: { onToday?: () => void }) {
                             running={entry.response.running_task}
                             stopAt={entry.response.stop_at}
                             autoFocus={text === ''}
-                            onDone={settle}
-                            onCancel={() => settle('Nothing changed.')}
+                            onDone={(note) => settle(entry.id, note)}
+                            onCancel={() => settle(entry.id, 'Nothing changed.')}
                           />
                         )}
                     </>
