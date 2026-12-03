@@ -53,6 +53,13 @@ class ServiceMachine(RuleBasedStateMachine):
         except (TimerError, AlreadyRunning):
             pass  # rejected commands must leave the data untouched; the invariants check that
 
+    @rule()
+    def undo(self) -> None:
+        try:
+            self.svc.undo()
+        except TimerError:
+            pass
+
     @invariant()
     def never_two_running_and_sessions_consistent(self) -> None:
         with Session(self.engine) as s:

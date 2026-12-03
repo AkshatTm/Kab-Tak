@@ -42,6 +42,12 @@ def running_task(svc: Svc) -> TaskOut | None:
     return TaskOut.of(v) if v else None
 
 
+@router.get("/tasks/current")
+def current_task(svc: Svc) -> TaskOut | None:
+    v = svc.current_task()
+    return TaskOut.of(v) if v else None
+
+
 @router.get("/tasks/{task_id}", responses=ERR)
 def get_task(task_id: str, svc: Svc) -> TaskOut:
     return TaskOut.of(svc.get_task(task_id))

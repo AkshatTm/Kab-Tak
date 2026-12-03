@@ -500,6 +500,10 @@
             ],
             "title": "Category Id"
           },
+          "closed_min": {
+            "title": "Closed Min",
+            "type": "number"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
@@ -641,7 +645,8 @@
           "active_min",
           "wall_min",
           "parts",
-          "open_session_start"
+          "open_session_start",
+          "closed_min"
         ],
         "title": "TaskOut",
         "type": "object"
@@ -1011,6 +1016,32 @@
           }
         },
         "summary": "Create Task"
+      }
+    },
+    "/api/tasks/current": {
+      "get": {
+        "operationId": "current_task_api_tasks_current_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/TaskOut"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Current Task Api Tasks Current Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Current Task"
       }
     },
     "/api/tasks/running": {

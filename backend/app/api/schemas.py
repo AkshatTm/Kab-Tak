@@ -33,6 +33,7 @@ class TaskOut(BaseModel):
     wall_min: float | None
     parts: list[PartOut]
     open_session_start: datetime | None  # D5: the UI adds its own clock to this
+    closed_min: float
 
     @classmethod
     def of(cls, v: TaskView) -> "TaskOut":
@@ -41,6 +42,7 @@ class TaskOut(BaseModel):
             **t.model_dump(),
             parts=[PartOut(**p.model_dump()) for p in v.parts],
             open_session_start=v.open_session_start,
+            closed_min=v.closed_min,
         )
 
 
