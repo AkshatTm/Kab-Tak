@@ -225,6 +225,7 @@ class TaskService:
     def request_stop(self, task_id: str, at: datetime | None) -> TaskView:
         with _LOCK, session_scope(self.engine) as s:
             now = self.clock.now()
+            self._catch_up(s, now)
             row = self._row(s, task_id)
             at = _aware_utc(at) or now
             machine.stop(self._to_machine(s, row), now, at)
@@ -251,14 +252,7 @@ class TaskService:
 
     def heartbeat(self, boot: bool = False) -> None:
         with _LOCK, session_scope(self.engine) as s:
-            now = self.clock.now()
-            seen = s.get(Setting, _LAST_SEEN)
-            last = datetime.fromisoformat(seen.value_json) if seen else None
-            slept = last is not None and now - last > LONG_GAP
-            if (boot or slept) and not self._gap_unanswered(s):
-                gap_from = last.isoformat() if last else None
-                self._put(s, _GAP, {"from": gap_from, "to": now.isoformat()})
-            self._put(s, _LAST_SEEN, now.isoformat())
+            self._beat(s, self.clock.now(), boot)
 
     def undo(self) -> TaskView:
         """Reverts the newest timer event, once. Stops cannot be undone."""
@@ -289,6 +283,19 @@ class TaskService:
             return self._view(s, row)
 
     # ---- internals ---------------------------------------------------------------------------
+    def _catch_up(self, s: Session, now: datetime) -> None:
+        if s.get(Setting, _LAST_SEEN):
+            self._beat(s, now)
+
+    def _beat(self, s: Session, now: datetime, boot: bool = False) -> None:
+        seen = s.get(Setting, _LAST_SEEN)
+        last = datetime.fromisoformat(seen.value_json) if seen else None
+        slept = last is not None and now - last > LONG_GAP
+        if (boot or slept) and not self._gap_unanswered(s):
+            gap_from = last.isoformat() if last else None
+            self._put(s, _GAP, {"from": gap_from, "to": now.isoformat()})
+        self._put(s, _LAST_SEEN, now.isoformat())
+
     def _retry(self, s: Session, row: TaskRow, data: TaskCreate, now: datetime) -> None:
         """Same card sent again: keep what the user changed since. A started task is frozen."""
         sent = data.model_dump(exclude={"parts", "client_key", "source"})
@@ -316,6 +323,7 @@ class TaskService:
     ) -> TaskView:
         with _LOCK, session_scope(self.engine) as s:  # lock covers check + write + commit (D6)
             now = self.clock.now()  # sampled under the lock so queued commands keep their order
+            self._catch_up(s, now)
             row = self._row(s, task_id)
             old = self._to_machine(s, row)
             if cmd in ("start", "resume"):

@@ -11,6 +11,7 @@ function Banner({ task }: { task: TaskOut }) {
   const asked = task.stop_requested_at
   const [finishing, setFinishing] = useState(false)
   const queryClient = useQueryClient()
+  if (finishing && !asked) setFinishing(false)
 
   async function close(failed: boolean) {
     setFinishing(false)
@@ -62,6 +63,7 @@ export default function RunningBanner() {
     queryKey: ['tasks', 'current'],
     queryFn: getCurrent,
     refetchInterval: 2000,
+    refetchIntervalInBackground: true,
   })
   return data ? <Banner key={data.id} task={data} /> : null
 }

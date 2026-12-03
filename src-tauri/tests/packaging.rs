@@ -38,6 +38,8 @@ fn install_and_uninstall_close_the_app_before_the_backend() {
   let close = &hooks[hooks.find("!macro KABTAK_CLOSE").expect("KABTAK_CLOSE")..];
   let app = close.find("CheckIfAppIsRunning").expect("closes the app");
   let wait = close.find("Sleep").expect("waits");
-  let backend = close.find("taskkill /F /IM kabtak-backend.exe").expect("kills the backend");
+  let backend = close
+    .find(r#""$SYSDIR\taskkill.exe" /F /IM kabtak-backend.exe"#)
+    .expect("kills the backend with the system taskkill");
   assert!(app < wait && wait < backend);
 }

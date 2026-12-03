@@ -116,7 +116,7 @@ export default function RecoveryPrompt({ onVisible }: { onVisible?: (visible: bo
 
   const visible =
     data && open && current?.id === open.task.id && current.status === 'running' ? open : null
-  const busy = isPending || !!visible
+  const busy = isPending || (!!open && current === undefined) || !!visible
   useEffect(() => {
     onVisible?.(busy)
   }, [busy, onVisible])

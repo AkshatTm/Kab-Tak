@@ -30,9 +30,12 @@ def upgrade_with_backup(url: str, script_location: str | Path = MIGRATIONS_DIR) 
         bak = Path(f"{db}.bak-{current}")
         # never overwrite: a retry after a half-failed migration would replace the clean copy
         if current is not None and current != head and not bak.exists():
+            part = Path(f"{bak}.tmp")
+            part.unlink(missing_ok=True)
             with (
                 closing(sqlite3.connect(db)) as src,
-                closing(sqlite3.connect(bak)) as dst,
+                closing(sqlite3.connect(part)) as dst,
             ):
                 src.backup(dst)  # includes un-checkpointed WAL pages
+            part.replace(bak)
     command.upgrade(cfg, "head")

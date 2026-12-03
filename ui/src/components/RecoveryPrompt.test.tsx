@@ -166,3 +166,28 @@ it('hides once the task is no longer the running one', async () => {
   await refetch()
   await waitFor(() => expect(prompt()).not.toBeInTheDocument())
 })
+
+it('stays busy until it knows whether the forgotten task is the current one', async () => {
+  const seen: boolean[] = []
+  let release: () => void = () => {}
+  const held = new Promise<void>((resolve) => (release = resolve))
+  fakeBackend({
+    'GET /api/tasks/recovery': () => Response.json(recovery()),
+    'GET /api/tasks/current': async () => {
+      await held
+      return Response.json(taskOut())
+    },
+  })
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  render(
+    <QueryClientProvider client={client}>
+      <RecoveryPrompt onVisible={(visible) => seen.push(visible)} />
+    </QueryClientProvider>,
+  )
+  await waitFor(() => expect(client.getQueryData(['recovery'])).toBeTruthy())
+  await new Promise((resolve) => setTimeout(resolve, 50))
+  expect(seen).toEqual([true])
+  release()
+  await found()
+  expect(seen).toEqual([true])
+})

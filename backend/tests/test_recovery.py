@@ -375,3 +375,33 @@ def test_shutdown_writes_a_last_heartbeat(
         row = s.get(Setting, "last_seen_at")
     engine.dispose()
     assert row and datetime.fromisoformat(row.value_json) == clock.now()
+
+
+@pytest.mark.parametrize("command", ["start", "resume"])
+def test_a_timer_begun_before_the_first_beat_after_waking_is_not_forgotten(
+    svc: TaskService, clock: FakeClock, command: str
+) -> None:
+    tid = svc.create_task(TaskCreate(title="t", estimate_min=40)).task.id
+    if command == "resume":
+        svc.start(tid)
+        svc.pause(tid, PauseIn())
+    svc.heartbeat()
+    clock.advance(480)
+    getattr(svc, command)(tid)
+    clock.advance(0.5)
+    svc.heartbeat()
+    assert svc.recovery() is None
+
+
+def test_done_before_the_first_beat_after_waking_still_asks_about_the_sleep(
+    svc: TaskService, clock: FakeClock
+) -> None:
+    svc.heartbeat()
+    tid = running(svc)
+    seen = clock.advance(4)
+    svc.heartbeat()
+    clock.advance(480)
+    svc.request_stop(tid, None)
+    found = svc.recovery()
+    assert found is not None
+    assert found[1] == Suggestion(seen, "last_seen")

@@ -19,8 +19,8 @@ export const CARD = {
 
 export type Sent = { route: string; body: unknown; token: string | null }
 
-export function fakeBackend(routes: Record<string, () => Response> = {}) {
-  const all: Record<string, () => Response> = {
+export function fakeBackend(routes: Record<string, () => Response | Promise<Response>> = {}) {
+  const all: Record<string, () => Response | Promise<Response>> = {
     'GET /api/health': () => Response.json({ status: 'ok', version: '0.1.0', db: 'ok' }),
     'GET /api/categories': () => Response.json(CATEGORIES),
     'GET /api/part-types': () => Response.json(PART_TYPES),
