@@ -6,5 +6,9 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: { port: 5173, strictPort: true },
-  test: { environment: 'jsdom', setupFiles: ['./src/setupTests.ts'] },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/setupTests.ts'],
+    include: ['src/**/*.test.{ts,tsx}'], // e2e/ belongs to Playwright
+  },
 })
