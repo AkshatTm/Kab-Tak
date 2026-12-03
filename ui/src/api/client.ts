@@ -9,6 +9,7 @@ export type TaskCreate = Schema['TaskCreate']
 export type ChatResponse = Schema['ChatResponse']
 export type Category = Schema['CategoryOut']
 export type PartType = Schema['PartTypeOut']
+export type TaskOut = Schema['TaskOut']
 
 export class ApiError extends Error {
   status: number
@@ -58,6 +59,15 @@ export const getHealth = () => request<Health>('/api/health')
 export const getCategories = () => request<Category[]>('/api/categories')
 export const getPartTypes = () => request<PartType[]>('/api/part-types')
 export const postChat = (text: string) => request<ChatResponse>('/api/chat', { text }, CHAT_TIMEOUT_MS)
-export const createTask = (task: TaskCreate) => request<Schema['TaskOut']>('/api/tasks', task)
+export const createTask = (task: TaskCreate) => request<TaskOut>('/api/tasks', task)
 export const postCorrection = (correction: Schema['CorrectionIn']) =>
   request<Schema['CorrectionOut']>('/api/corrections', correction)
+
+export const getCurrent = () => request<TaskOut | null>('/api/tasks/current')
+export const getToday = () => request<TaskOut[]>('/api/tasks')
+export const startTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/start`, {})
+export const pauseTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/pause`, {})
+export const stopTask = (id: string, body: Schema['StopIn']) =>
+  request<TaskOut>(`/api/tasks/${id}/stop`, body)
+export const postOutcome = (task_id: string, text: string) =>
+  request<Schema['OutcomeResponse']>('/api/chat/outcome', { task_id, text }, CHAT_TIMEOUT_MS)
