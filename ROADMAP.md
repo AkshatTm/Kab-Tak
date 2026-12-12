@@ -23,3 +23,51 @@ Rules
 | **S11 Ship for others** | S (O for signing/updater issues) | First-run onboarding with API-key setup (stored in Credential Manager), signed installer, GitHub Release, auto-update | Fresh Windows user profile install walkthrough; release artifact on GitHub |
 
 After S11: update SPEC.md for Phase 2 (Brain Dump) — don't create a new doc set.
+
+---
+
+## Beyond Phase 1
+
+Kab Tak is Phase 1 of four tools that become one product. Every phase talks to the **same local FastAPI
+backend and SQLite store**; no phase gets its own database. Each phase starts by extending SPEC.md (plus a
+CHANGES.md entry and ADRs for new big decisions), then runs in vertical slices with the same rules as above.
+The outlines below are direction, not settled scope.
+
+```
+Phase 1  Time Calibrator   ── calibrated durations + ranges ──►  Phase 2  Brain Dump
+   ▲                                                                │ tiny steps + day schedule
+   │ predicted vs actual per session                                ▼
+Phase 4  AI Body Double  ◄── start, nudges, recaps ──  Phase 3  Where Was I? + Nudge + Initiator
+```
+
+### Phase 2 — Brain Dump + Next Tiny Step (capture → structure → schedule)
+| Block | What it does | Builds on |
+|---|---|---|
+| Capture | Voice or text from anywhere: a global hotkey in the Tauri shell and a Telegram bot | `POST /chat` pipeline, fast path, provider chain |
+| Organise | The LLM sorts each item into task, reminder, note or worry and adds dates | Intent schema (§3.2), corrections as few-shot examples |
+| Structure | Big tasks become tiny steps, shown one at a time | `task_parts` (parts with quantities) |
+| Schedule | Steps go into the day using calibrated times, not raw guesses | Level C predictions and ranges, plan-check Monte Carlo |
+
+Needs from Phase 1: per-category predictions with ranges, `POST /plan/check`, stable parts model.
+
+### Phase 3 — Where Was I? + Nudge + Initiator (staying on track, getting back on track)
+| Block | What it does | Builds on |
+|---|---|---|
+| Initiator | When a scheduled step's time comes, starts you with the first tiny step | Phase 2 schedule and steps |
+| Nudge | A local Rust watcher notices drift from the stated intention and nudges gently; nothing is blocked | Running task (`GET /tasks/current`), expected length and overrun timing |
+| Where was I? | On switching away, saves a snapshot; on return, a 2-line recap and the next step | Timer events, recovery and heartbeat logic (F6) |
+
+Needs from Phase 1: recoverable timer state across sleeps and crashes, the event log, idle detection (S10).
+
+### Phase 4 — AI Body Double (the layer that connects everything)
+| Block | What it does | Builds on |
+|---|---|---|
+| Session open | Opens with today's plan | Phase 2 schedule |
+| Start | Starts you on the first step | Phase 3 Initiator |
+| Check-ins | Every N minutes; handles drift with nudges and recaps | Phase 3 Nudge and Where was I? |
+| Close | Logs predicted vs actual for the session | Phase 1 `predictions` and tasks, which sharpen the model |
+
+Exposed as an agent over the same API (tools / an MCP server). At this point the four tools are one product.
+
+### Order
+Phase 1 (S6 → S11) → SPEC update for Phase 2 → Phase 2 slices → Phase 3 → Phase 4.
