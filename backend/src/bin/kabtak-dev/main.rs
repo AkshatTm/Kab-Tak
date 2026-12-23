@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use kabtak_backend::llm::config::ProviderKeys;
-use kabtak_backend::llm::vault::SystemStore;
+use kabtak_backend::llm::vault::{CredentialStore, MemoryStore, SystemStore};
 use kabtak_backend::{Config, Error, Result, start};
 
 const ENV_FILE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../.env");
@@ -61,6 +61,11 @@ fn main() -> Result<()> {
     let fake = value("KABTAK_LLM_FAKE").to_ascii_lowercase();
     if matches!(fake.as_str(), "1" | "true" | "yes" | "on") {
         config.completer = Some(Arc::new(fake::FakeLlm));
+        let store = MemoryStore::default();
+        store
+            .write("GROQ_API_KEY@KabTak", "GROQ_API_KEY", b"fake")
+            .map_err(|code| Error::Internal(format!("fake vault: error {code}")))?;
+        config.keys = Some(ProviderKeys::new(HashMap::new(), Box::new(store)));
     } else {
         config.keys = Some(ProviderKeys::new(env, Box::new(SystemStore)));
     }

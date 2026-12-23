@@ -83,12 +83,12 @@ pub fn start(config: Config) -> Result<Running> {
     };
     let db = Arc::new(Db::open(&path)?);
     let tasks = Arc::new(TaskService::new(db.clone(), config.clock));
+    let llm = load_config()?;
+    let providers = llm.providers.clone().into();
+    let keys = config.keys.unwrap_or_else(ProviderKeys::from_env);
     let completer: Arc<dyn llm::Completer> = match config.completer {
         Some(completer) => completer,
-        None => {
-            let keys = config.keys.unwrap_or_else(ProviderKeys::from_env);
-            Arc::new(LlmChain::new(load_config()?, keys, db.clone()))
-        }
+        None => Arc::new(LlmChain::new(llm, keys.clone(), db.clone())),
     };
     let chat = Arc::new(ChatService::new(db.clone(), completer, tasks.clone()));
     let app = api::router(AppState {
@@ -96,6 +96,8 @@ pub fn start(config: Config) -> Result<Running> {
         tasks: tasks.clone(),
         chat,
         token: config.token.into(),
+        keys,
+        providers,
     });
     tasks.begin_run()?;
 
