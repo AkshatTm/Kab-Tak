@@ -14,6 +14,7 @@ mod fastpath;
 mod foundation;
 mod golden_http;
 mod health;
+mod insights;
 mod keyring;
 mod level_a;
 mod level_b;

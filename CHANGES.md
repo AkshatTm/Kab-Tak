@@ -2,6 +2,10 @@
 
 One entry per change to SPEC.md: what changed and why. Newest first.
 
+## 2026-12-23 — S8: insights
+- SPEC §3.3: `GET /insights` response, default range and which tasks each figure counts. Per-category bias and the model figures leave out categories in observation.
+- UI font: Schibsted Grotesk, bundled, with the old system fonts as fallback (owner choice).
+
 ## 2026-12-23 — Rust backend
 - SPEC §2.1–§2.3: the Python sidecar is replaced by a Rust backend inside the Tauri process (ADR 0006, owner's request: Rust and TypeScript only). No handshake, restart schedule or PyInstaller bundle; a startup failure is shown in the UI.
 - SPEC §2.2: `openapi.json` is the hand-edited contract the server is tested against.

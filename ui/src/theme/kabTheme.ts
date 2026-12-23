@@ -8,8 +8,8 @@ export const kabTheme = defineTheme({
   name: 'kabtak',
   typography: {
     scale: { base: 14, ratio: 1.2 },
-    body: { family: 'Segoe UI Variable Text', fallbacks: '"Segoe UI", system-ui, "Nirmala UI", sans-serif' },
-    heading: { family: 'Segoe UI Variable Display', fallbacks: '"Segoe UI", system-ui, "Nirmala UI", sans-serif' },
+    body: { family: 'Schibsted Grotesk Variable', fallbacks: '"Segoe UI Variable Text", "Segoe UI", system-ui, "Nirmala UI", sans-serif' },
+    heading: { family: 'Schibsted Grotesk Variable', fallbacks: '"Segoe UI Variable Display", "Segoe UI", system-ui, "Nirmala UI", sans-serif' },
   },
   tokens: {
     '--color-background-body': [paper(0.965), slate(0.21)],

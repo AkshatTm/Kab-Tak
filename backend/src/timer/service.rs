@@ -5,6 +5,7 @@ use chrono::{DateTime, NaiveDate, TimeDelta, Utc};
 use rusqlite::{Connection, params};
 use serde_json::{Value, json};
 
+use crate::calib::insights::{self, InsightsOut, Range};
 use crate::calib::service::{self as calib, CalibrationOut, RevealOut};
 use crate::db::rows::{
     self, Category, Event, PartType, Session, Task, TaskPart, add_event, get_setting, new_id,
@@ -199,6 +200,11 @@ impl TaskService {
 
     pub fn calibration(&self) -> Result<CalibrationOut> {
         self.db.read(|c| calib::calibration(c, self.clock.now()))
+    }
+
+    pub fn insights(&self, range: Range) -> Result<InsightsOut> {
+        self.db
+            .read(|c| insights::insights(c, self.clock.now(), range))
     }
 
     pub fn create_task(&self, data: &TaskCreate) -> Result<TaskView> {

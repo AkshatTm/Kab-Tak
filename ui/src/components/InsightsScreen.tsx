@@ -9,6 +9,7 @@ import { formatMinutes, unitLabel } from '../card/cardState'
 import { formatActual, formatRatio, useNow } from '../timer/time'
 import DataTable, { type Column } from './DataTable'
 import ExportButtons from './ExportButtons'
+import InsightsOverview from './InsightsOverview'
 
 const shortDate = (iso: string) =>
   new Date(iso).toLocaleDateString([], { day: 'numeric', month: 'short' })
@@ -116,6 +117,7 @@ export default function InsightsScreen() {
     <div className="scroll">
       <div className="column">
         {body}
+        <InsightsOverview />
         <ExportButtons />
       </div>
     </div>
