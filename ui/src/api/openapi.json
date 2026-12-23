@@ -756,6 +756,122 @@
         "title": "PauseIn",
         "type": "object"
       },
+      "PlanIn": {
+        "properties": {
+          "available_min": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 10000.0,
+            "title": "Available Min",
+            "type": "integer"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/PlanTaskIn"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Tasks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "tasks",
+          "available_min"
+        ],
+        "title": "PlanIn",
+        "type": "object"
+      },
+      "PlanOut": {
+        "properties": {
+          "after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TotalsOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "buffer_min": {
+            "title": "Buffer Min",
+            "type": "number"
+          },
+          "drop": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Drop",
+            "type": "array"
+          },
+          "face_value": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Face Value",
+            "type": "array"
+          },
+          "median_min": {
+            "title": "Median Min",
+            "type": "number"
+          },
+          "p80_min": {
+            "title": "P80 Min",
+            "type": "number"
+          },
+          "p_fit": {
+            "title": "P Fit",
+            "type": "number"
+          }
+        },
+        "required": [
+          "median_min",
+          "p80_min",
+          "p_fit",
+          "buffer_min",
+          "face_value",
+          "drop",
+          "after"
+        ],
+        "title": "PlanOut",
+        "type": "object"
+      },
+      "PlanTaskIn": {
+        "properties": {
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "estimate_min": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 10000.0,
+            "title": "Estimate Min",
+            "type": "integer"
+          },
+          "low_priority": {
+            "default": false,
+            "title": "Low Priority",
+            "type": "boolean"
+          },
+          "tentative": {
+            "default": false,
+            "title": "Tentative",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "estimate_min"
+        ],
+        "title": "PlanTaskIn",
+        "type": "object"
+      },
       "RecentOut": {
         "properties": {
           "active_min": {
@@ -1289,6 +1405,29 @@
         "title": "TaskPatch",
         "type": "object"
       },
+      "TotalsOut": {
+        "properties": {
+          "median_min": {
+            "title": "Median Min",
+            "type": "number"
+          },
+          "p80_min": {
+            "title": "P80 Min",
+            "type": "number"
+          },
+          "p_fit": {
+            "title": "P Fit",
+            "type": "number"
+          }
+        },
+        "required": [
+          "median_min",
+          "p80_min",
+          "p_fit"
+        ],
+        "title": "TotalsOut",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -1539,6 +1678,44 @@
           }
         },
         "summary": "Part Types"
+      }
+    },
+    "/api/plan/check": {
+      "post": {
+        "operationId": "plan_check_api_plan_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Plan Check"
       }
     },
     "/api/tasks": {

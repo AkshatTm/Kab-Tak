@@ -9,6 +9,7 @@ export type Health = paths['/api/health']['get']['responses']['200']['content'][
 export type TaskCreate = Schema['TaskCreate']
 export type ChatResponse = Schema['ChatResponse']
 export type Category = Schema['CategoryOut']
+export type PlanResult = Schema['PlanOut']
 export type PartType = Schema['PartTypeOut']
 export type TaskOut = Schema['TaskOut']
 export type Recovery = Schema['RecoveryOut']
@@ -81,6 +82,8 @@ export const createTask = (task: TaskCreate) =>
 export const postCorrection = (correction: Schema['CorrectionIn']) =>
   request<Schema['CorrectionOut']>('/api/corrections', correction)
 
+export const postPlanCheck = (plan: Schema['PlanIn']) =>
+  request<PlanResult>('/api/plan/check', plan)
 export const getCalibration = () => request<Calibration>('/api/calibration')
 export const getCurrent = () => request<TaskOut | null>('/api/tasks/current')
 export const getToday = () => request<TaskOut[]>('/api/tasks')

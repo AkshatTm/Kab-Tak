@@ -10,6 +10,7 @@ import {
   keepGoing,
   postChat,
   type ChatResponse,
+  type TaskCreate,
 } from '../api/client'
 import OutcomePrompt from './OutcomePrompt'
 import ResolveRunning from './ResolveRunning'
@@ -18,7 +19,11 @@ import TaskCard from './TaskCard'
 type Entry = { id: number } & ({ text: string } | { response: ChatResponse } | { note: string })
 
 /** The conversation lives in memory only (D8). */
-export default function ChatScreen({ onToday }: { onToday?: () => void }) {
+export default function ChatScreen(props: {
+  onToday?: () => void
+  onPlan?: (cards: TaskCreate[]) => void
+}) {
+  const { onToday, onPlan } = props
   const [entries, setEntries] = useState<Entry[]>([])
   const [text, setText] = useState('')
   const [said, setSaid] = useState('') // read out by screen readers
@@ -45,6 +50,7 @@ export default function ChatScreen({ onToday }: { onToday?: () => void }) {
       }
       if (response.intent === 'command') refresh()
       if (response.command === 'today') onToday?.()
+      if (response.intent === 'plan_check' && response.cards.length) onPlan?.(response.cards)
     },
     onError: (_, { message, id }) => {
       setEntries((e) => e.filter((entry) => entry.id !== id))
@@ -152,7 +158,7 @@ export default function ChatScreen({ onToday }: { onToday?: () => void }) {
                         )}
                     </>
                   )}
-                  {categories.data && partTypes.data
+                  {entry.response.intent === 'plan_check' ? null : categories.data && partTypes.data
                     ? entry.response.cards.map((card, i) => (
                         <TaskCard
                           key={i}
