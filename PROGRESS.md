@@ -26,6 +26,7 @@
 | S8 | Sonnet 5.6 | (not yet) | cargo test (326 in `it`, 1 ignored), clippy clean; UI 198 tests, typecheck, lint, build; 10 Playwright; screenshots `docs/screenshots/S8-*.png` | No separate review or design audit |
 
 ## Known gaps from S8
+- Flaky test on Windows: in full parallel runs an HTTP test can fail with `ConnectionAborted` (10053), seen in `golden_http::golden_session_replays`. One source (tokenless requests in `openapi.rs`) is fixed.
 - Not checked: the installed app or the Tauri window (font and charts), a screen reader, hover tooltips on the charts.
 - Coverage and model against guess were only seen on seeded throwaway data.
 - The trend and figures sit below the per-category sections; the range control does not filter those sections.
