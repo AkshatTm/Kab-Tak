@@ -75,7 +75,9 @@ export const getHealth = () => request<Health>('/api/health')
 export const getCategories = () => request<Category[]>('/api/categories')
 export const getPartTypes = () => request<PartType[]>('/api/part-types')
 export const postChat = (text: string) => request<ChatResponse>('/api/chat', { text }, CHAT_TIMEOUT_MS)
-export const createTask = (task: TaskCreate) => request<TaskOut>('/api/tasks', task)
+export type Reveal = Schema['RevealOut']
+export const createTask = (task: TaskCreate) =>
+  request<Schema['CreatedTaskOut']>('/api/tasks', task)
 export const postCorrection = (correction: Schema['CorrectionIn']) =>
   request<Schema['CorrectionOut']>('/api/corrections', correction)
 

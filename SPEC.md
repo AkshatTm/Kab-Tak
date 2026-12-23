@@ -239,13 +239,14 @@ Notation: `E` = user estimate (min), `A` = actual active minutes, `r = ln(A / E)
 
 **Level A details**
 - Training rows: outcome `done`, active minutes above zero, an estimate. A row without a category counts toward the global bias only.
+- The range is widened when needed so that it always contains the point.
 - Residuals are each row's `r` minus its own category's bias. A weighted quantile is the smallest value whose cumulative weight reaches that share of the total. With no rows the range is the point itself.
-- The point can fall outside the range when the data is skewed.
+-
 
 **Stored predictions**
 - A row is written when a task with an estimate is created, and again when the estimate or the category changes before the first start. Rows are appended, never changed. Retro logs get none.
-- `model_version` names the formula that made the row; Level A is `levelA-v1`. A changed formula gets a new value.
-- `shown` stays false until predictions are revealed on screen.
+- `model_version` names the formula that made the row; Level A is `levelA-v2`. A changed formula gets a new value.
+- `shown` is true only when the row is returned to the screen: the task has a category that is in prediction mode. `POST /tasks` then answers with `reveal` (point, range, finished-task count, last 5 similar tasks); it is null otherwise and no other route carries a prediction.
 - Prediction runs after the task is saved. If it fails, the error is logged, no row is written and the save stands.
 
 **Level B — content rates (activates when tasks-with-parts ≥ 3 × number of active part types in a category)**

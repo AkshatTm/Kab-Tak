@@ -2,6 +2,10 @@
 
 One entry per change to SPEC.md: what changed and why. Newest first.
 
+## 2026-12-23 — S6: guess-first reveal
+- SPEC §3.3/§3.4: `POST /tasks` answers with `reveal` in prediction mode; `shown` is true only then.
+- SPEC §3.4: the range always contains the point, so `model_version` is now `levelA-v2`.
+
 ## 2026-12-23 — S5.5: Astryx design system
 - SPEC §2.2: the UI is built on Astryx instead of Tailwind (owner's request); a light theme joins the dark one.
 

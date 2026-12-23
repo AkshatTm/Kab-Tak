@@ -126,3 +126,15 @@ body {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+/* the one special moment (design plan): a short rise, none under reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: rise var(--duration-medium) var(--ease-standard);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacing-2));
+  }
+}

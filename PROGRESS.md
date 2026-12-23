@@ -18,6 +18,8 @@
 | S3 | Sonnet 5.5 (Sonnet review subagent) | #5 | pytest 374 passed; ruff + mypy clean; UI 94 tests, typecheck, lint, build green; Playwright 2 passed; CI green; screenshots `docs/screenshots/S3-*.png` | Closed S2 gaps: duplicate save, UI timeout. Undo targets the newest timer event, not the current task |
 | S4 | Opus 5.5 (plan), Sonnet 5.5 (build, Sonnet review subagent) | #6 | pytest 429 passed; ruff + mypy clean; UI 153 tests, typecheck, lint, build green; Playwright 4 passed; cargo test 9 passed, clippy clean; installer 24.87 MiB, install / upgrade / uninstall run on this PC; screenshots `docs/screenshots/S4-*.png` | No Opus escalation. Review fixes: wake race, interrupted backup, hidden-window polling, overrun vs recovery race, prompt reopening, `taskkill` full path |
 | S5 | Sonnet 5.5 (Sonnet review subagent) | #7 | CI green including the desktop installer job; pytest 486 passed; ruff + mypy clean; UI 163 tests, typecheck, lint, build green; Playwright 5 passed; cargo test 9 passed, clippy clean; tmp-DB row `levelA-v1`, `shown = 0`; screenshot `docs/screenshots/S5-insights.png` | No Opus escalation. Review fixes: overrun answer replayed after "Still working", Esc silently answered the sleep question, wrong "Paused" message. Impeccable audit 18/20 |
+| S5.5 | Sonnet 5.6 | #8 | CI green incl. desktop job; 162 UI tests, 5 Playwright; screenshots `docs/screenshots/S5.5-*.png` | Owner asked for Astryx; light theme added; tabs open on press; recovery time stays a native input |
+| S6 | Sonnet 5.6 | (this PR) | pytest, UI tests, 6 Playwright; screenshot `docs/screenshots/S6-reveal.png` | Level A range now contains the point (`levelA-v2`) |
 
 ## Decisions made during build
 <!-- Small decisions. Big ones get an ADR in docs/adr/. -->

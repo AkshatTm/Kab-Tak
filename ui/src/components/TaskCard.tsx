@@ -6,9 +6,16 @@ import { Selector } from '@astryxdesign/core/Selector'
 import { TextInput } from '@astryxdesign/core/TextInput'
 import { VStack } from '@astryxdesign/core/VStack'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
-import { createTask, postCorrection, type Category, type PartType } from '../api/client'
+import {
+  createTask,
+  postCorrection,
+  type Category,
+  type PartType,
+  type Reveal as Prediction,
+} from '../api/client'
 import { blocker, formatMinutes, fromCard, isEdited, toTaskCreate, type Card } from '../card/cardState'
 import NumberText from './NumberText'
+import Reveal from './Reveal'
 
 type Props = {
   card: Card
@@ -27,6 +34,7 @@ export default function TaskCard(props: Props) {
   const [phase, setPhase] = useState<'editing' | 'saving' | 'saved'>('editing')
   const [problem, setProblem] = useState<string | null>(null)
   const [correctionLost, setCorrectionLost] = useState(false)
+  const [prediction, setPrediction] = useState<Prediction | null>(null)
   const busy = useRef(false)
   const [clientKey] = useState(() => crypto.randomUUID()) // same key on every retry of this card
   const reported = useRef(false)
@@ -48,7 +56,8 @@ export default function TaskCard(props: Props) {
     setPhase('saving')
     setProblem(null)
     try {
-      await createTask({ ...toTaskCreate(draft), client_key: clientKey })
+      const saved = await createTask({ ...toTaskCreate(draft), client_key: clientKey })
+      setPrediction(saved.reveal ?? null)
     } catch (error) {
       busy.current = false
       setPhase('editing')
@@ -90,6 +99,7 @@ export default function TaskCard(props: Props) {
         <p>
           Saved “{draft.title.trim()}”. Your guess: <strong>{savedGuess}</strong>.{lost}
         </p>
+        {prediction && <Reveal prediction={prediction} guess={draft.estimate_min!} />}
       </Panel>
     )
   }
