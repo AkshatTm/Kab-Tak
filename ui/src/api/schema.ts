@@ -352,6 +352,7 @@ export interface components {
             multiplier: number | null;
             /** Name */
             name: string;
+            rates: components["schemas"]["RatesOut"] | null;
             /** Recent */
             recent: components["schemas"]["RecentOut"][];
         };
@@ -528,6 +529,15 @@ export interface components {
             /** Planned Qty */
             planned_qty: number;
         };
+        /** PartRateOut */
+        PartRateOut: {
+            /** Label */
+            label: string;
+            /** Min Per Unit */
+            min_per_unit: number;
+            /** Unit */
+            unit: string;
+        };
         /** PartTypeOut */
         PartTypeOut: {
             /** Id */
@@ -543,6 +553,13 @@ export interface components {
         PauseIn: {
             /** At */
             at?: string | null;
+        };
+        /** RatesOut */
+        RatesOut: {
+            /** Parts */
+            parts: components["schemas"]["PartRateOut"][];
+            /** Setup Min */
+            setup_min: number | null;
         };
         /** RecentOut */
         RecentOut: {
@@ -586,6 +603,8 @@ export interface components {
             high_min: number;
             /** Low Min */
             low_min: number;
+            /** Model Level */
+            model_level: string;
             /** Point Min */
             point_min: number;
             /** Recent */
