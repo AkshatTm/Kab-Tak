@@ -1,6 +1,7 @@
 import os
 import queue
 import socket
+import sqlite3
 import subprocess
 import sys
 import threading
@@ -146,3 +147,32 @@ def test_exe_refuses_the_fake_llm(launch: Launch) -> None:
     sidecar = launch(KABTAK_LLM_FAKE="1")
     assert sidecar.ready_port() is None
     assert sidecar.proc.wait(timeout=WAIT_S) != 0
+
+
+def test_every_level_is_computed_by_the_running_backend(launch: Launch, tmp_path: Path) -> None:
+    port = launch().ready_port()
+    assert port
+    with client(port) as api:
+        dsa = next(c["id"] for c in api.get("/api/categories").json() if c["name"] == "DSA")
+        kind = api.get("/api/part-types").json()[0]["id"]
+        body = {
+            "title": "t",
+            "estimate_min": 10,
+            "category_id": dsa,
+            "parts": [{"part_type_id": kind, "planned_qty": 1}],
+        }
+        for _ in range(3):
+            tid = api.post("/api/tasks", json=body).json()["id"]
+            assert api.post(f"/api/tasks/{tid}/start").status_code == 200
+            stopped = api.post(f"/api/tasks/{tid}/stop", json={"outcome": "done"})
+            assert stopped.status_code == 200
+        last = api.post("/api/tasks", json=body).json()["id"]
+    db = sqlite3.connect(tmp_path / "sidecar.db")
+    try:
+        got = db.execute(
+            "select model_level, point_min from predictions where task_id = ? order by 1", (last,)
+        ).fetchall()
+    finally:
+        db.close()
+    assert [level for level, _ in got] == ["A", "B", "C"]
+    assert [point for _, point in got] == pytest.approx([2, 2, 2])

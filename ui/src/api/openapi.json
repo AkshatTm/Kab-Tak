@@ -91,6 +91,16 @@
             "title": "Name",
             "type": "string"
           },
+          "rates": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RatesOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "recent": {
             "items": {
               "$ref": "#/components/schemas/RecentOut"
@@ -105,7 +115,8 @@
           "done_count",
           "mode",
           "multiplier",
-          "recent"
+          "recent",
+          "rates"
         ],
         "title": "CategoryProgressOut",
         "type": "object"
@@ -710,6 +721,29 @@
         "title": "PartOut",
         "type": "object"
       },
+      "PartRateOut": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "min_per_unit": {
+            "title": "Min Per Unit",
+            "type": "number"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "unit",
+          "min_per_unit"
+        ],
+        "title": "PartRateOut",
+        "type": "object"
+      },
       "PartTypeOut": {
         "properties": {
           "id": {
@@ -872,6 +906,34 @@
         "title": "PlanTaskIn",
         "type": "object"
       },
+      "RatesOut": {
+        "properties": {
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/PartRateOut"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "setup_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Setup Min"
+          }
+        },
+        "required": [
+          "setup_min",
+          "parts"
+        ],
+        "title": "RatesOut",
+        "type": "object"
+      },
       "RecentOut": {
         "properties": {
           "active_min": {
@@ -957,6 +1019,10 @@
             "title": "Low Min",
             "type": "number"
           },
+          "model_level": {
+            "title": "Model Level",
+            "type": "string"
+          },
           "point_min": {
             "title": "Point Min",
             "type": "number"
@@ -975,7 +1041,8 @@
           "low_min",
           "high_min",
           "done_count",
-          "recent"
+          "recent",
+          "model_level"
         ],
         "title": "RevealOut",
         "type": "object"
