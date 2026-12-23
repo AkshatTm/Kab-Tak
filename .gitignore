@@ -2,15 +2,13 @@
 .env
 .env.*
 !.env.example
-# Python
+# Leftovers of the removed Python backend in old checkouts
 __pycache__/
-*.py[cod]
 .venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .hypothesis/
-*.egg-info/
 # DB
 *.db
 *.db-journal
@@ -25,9 +23,6 @@ test-results/
 # Rust / Tauri
 target/
 src-tauri/gen/
-# PyInstaller
-build/
-src-tauri/binaries/
 # OS / editor
 .DS_Store
 Thumbs.db

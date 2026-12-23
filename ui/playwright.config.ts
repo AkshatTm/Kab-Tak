@@ -20,8 +20,9 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: `uv run uvicorn app.main:app --port ${API_PORT}`,
-      cwd: '../backend',
+      command: `cargo run -p kabtak-backend --bin kabtak-dev -- --port ${API_PORT}`,
+      cwd: '..',
+      timeout: 600_000,
       url: `http://127.0.0.1:${API_PORT}/api/health`, // 401 without the token still means "up"
       reuseExistingServer: false,
       env: {

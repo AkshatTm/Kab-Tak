@@ -1,0 +1,3096 @@
+{
+ "http": [
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "json_invalid",
+      "loc": [
+       "body",
+       1
+      ],
+      "msg": "JSON decode error"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": }",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "json_invalid",
+      "loc": [
+       "body",
+       10
+      ],
+      "msg": "JSON decode error"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "[]",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "model_attributes_type",
+      "loc": [
+       "body"
+      ],
+      "msg": "Input should be a valid dictionary or object to extract fields from"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "1",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "model_attributes_type",
+      "loc": [
+       "body"
+      ],
+      "msg": "Input should be a valid dictionary or object to extract fields from"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "\"x\"",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "model_attributes_type",
+      "loc": [
+       "body"
+      ],
+      "msg": "Input should be a valid dictionary or object to extract fields from"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "null",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "model_attributes_type",
+      "loc": [
+       "body"
+      ],
+      "msg": "Input should be a valid dictionary or object to extract fields from"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "title"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\"}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_too_short",
+      "loc": [
+       "body",
+       "title"
+      ],
+      "msg": "String should have at least 1 character"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \" \"}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": null}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_type",
+      "loc": [
+       "body",
+       "title"
+      ],
+      "msg": "Input should be a valid string"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": 1}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_type",
+      "loc": [
+       "body",
+       "title"
+      ],
+      "msg": "Input should be a valid string"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": true}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_type",
+      "loc": [
+       "body",
+       "title"
+      ],
+      "msg": "Input should be a valid string"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": []}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_type",
+      "loc": [
+       "body",
+       "title"
+      ],
+      "msg": "Input should be a valid string"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"estimate_min\": \"5\"}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"estimate_min\": \" 5 \"}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"estimate_min\": 5.0}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"estimate_min\": \"5.0\"}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"estimate_min\": 5.5}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "int_from_float",
+      "loc": [
+       "body",
+       "estimate_min"
+      ],
+      "msg": "Input should be a valid integer, got a number with a fractional part"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"estimate_min\": true}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"estimate_min\": \"abc\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "int_parsing",
+      "loc": [
+       "body",
+       "estimate_min"
+      ],
+      "msg": "Input should be a valid integer, unable to parse string as an integer"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"estimate_min\": 0}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "greater_than",
+      "loc": [
+       "body",
+       "estimate_min"
+      ],
+      "msg": "Input should be greater than 0"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"estimate_min\": -1}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "greater_than",
+      "loc": [
+       "body",
+       "estimate_min"
+      ],
+      "msg": "Input should be greater than 0"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"estimate_min\": 10000}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"estimate_min\": 10001}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "less_than_equal",
+      "loc": [
+       "body",
+       "estimate_min"
+      ],
+      "msg": "Input should be less than or equal to 10000"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"estimate_min\": 100000000000000000000000000}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "less_than_equal",
+      "loc": [
+       "body",
+       "estimate_min"
+      ],
+      "msg": "Input should be less than or equal to 10000"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"estimate_min\": null}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"estimate_min\": []}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "int_type",
+      "loc": [
+       "body",
+       "estimate_min"
+      ],
+      "msg": "Input should be a valid integer"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\":\"t\",\"estimate_min\":1e999}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "finite_number",
+      "loc": [
+       "body",
+       "estimate_min"
+      ],
+      "msg": "Input should be a finite number"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"tentative\": \"yes\"}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"tentative\": \"no\"}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"tentative\": \"on\"}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"tentative\": 1}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"tentative\": 0}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"tentative\": 2}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "bool_parsing",
+      "loc": [
+       "body",
+       "tentative"
+      ],
+      "msg": "Input should be a valid boolean, unable to interpret input"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"tentative\": 1.0}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"tentative\": \"maybe\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "bool_parsing",
+      "loc": [
+       "body",
+       "tentative"
+      ],
+      "msg": "Input should be a valid boolean, unable to interpret input"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"tentative\": null}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "bool_type",
+      "loc": [
+       "body",
+       "tentative"
+      ],
+      "msg": "Input should be a valid boolean"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"tentative\": []}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "bool_type",
+      "loc": [
+       "body",
+       "tentative"
+      ],
+      "msg": "Input should be a valid boolean"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"familiarity\": \"new\"}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"familiarity\": \"x\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "literal_error",
+      "loc": [
+       "body",
+       "familiarity"
+      ],
+      "msg": "Input should be 'new' or 'familiar'"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"familiarity\": 1}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "literal_error",
+      "loc": [
+       "body",
+       "familiarity"
+      ],
+      "msg": "Input should be 'new' or 'familiar'"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"source\": \"retro\"}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"source\": \"x\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "literal_error",
+      "loc": [
+       "body",
+       "source"
+      ],
+      "msg": "Input should be 'chat', 'retro' or 'manual'"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"source\": null}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "literal_error",
+      "loc": [
+       "body",
+       "source"
+      ],
+      "msg": "Input should be 'chat', 'retro' or 'manual'"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"raw_text\": 1}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_type",
+      "loc": [
+       "body",
+       "raw_text"
+      ],
+      "msg": "Input should be a valid string"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"category_id\": \"{cat}\"}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"category_id\": \"nope\"}",
+   "status": 422,
+   "response": {
+    "detail": "unknown category nope"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"category_id\": 1}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_type",
+      "loc": [
+       "body",
+       "category_id"
+      ],
+      "msg": "Input should be a valid string"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"parts\": null}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "list_type",
+      "loc": [
+       "body",
+       "parts"
+      ],
+      "msg": "Input should be a valid list"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"parts\": {}}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "list_type",
+      "loc": [
+       "body",
+       "parts"
+      ],
+      "msg": "Input should be a valid list"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"parts\": \"x\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "list_type",
+      "loc": [
+       "body",
+       "parts"
+      ],
+      "msg": "Input should be a valid list"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"parts\": [1]}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "model_attributes_type",
+      "loc": [
+       "body",
+       "parts",
+       0
+      ],
+      "msg": "Input should be a valid dictionary or object to extract fields from"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"parts\": [{}]}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "parts",
+       0,
+       "part_type_id"
+      ],
+      "msg": "Field required"
+     },
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "parts",
+       0,
+       "planned_qty"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"parts\": [{\"part_type_id\": \"{part}\", \"planned_qty\": \"2.5\"}]}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"parts\": [{\"part_type_id\": \"{part}\", \"planned_qty\": 0}]}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "greater_than",
+      "loc": [
+       "body",
+       "parts",
+       0,
+       "planned_qty"
+      ],
+      "msg": "Input should be greater than 0"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"parts\": [{\"part_type_id\": \"{part}\", \"planned_qty\": 100001}]}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "less_than_equal",
+      "loc": [
+       "body",
+       "parts",
+       0,
+       "planned_qty"
+      ],
+      "msg": "Input should be less than or equal to 100000"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"parts\": [{\"part_type_id\": \"{part}\", \"planned_qty\": true}]}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"parts\": [{\"part_type_id\": \"{part}\", \"planned_qty\": \"nan\"}]}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "finite_number",
+      "loc": [
+       "body",
+       "parts",
+       0,
+       "planned_qty"
+      ],
+      "msg": "Input should be a finite number"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"parts\": [{\"part_type_id\": \"{part}\", \"planned_qty\": \"inf\"}]}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "finite_number",
+      "loc": [
+       "body",
+       "parts",
+       0,
+       "planned_qty"
+      ],
+      "msg": "Input should be a finite number"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\":\"t\",\"parts\":[{\"part_type_id\":\"{part}\",\"planned_qty\":NaN}]}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "finite_number",
+      "loc": [
+       "body",
+       "parts",
+       0,
+       "planned_qty"
+      ],
+      "msg": "Input should be a finite number"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"parts\": [{\"part_type_id\": \"nope\", \"planned_qty\": 1}]}",
+   "status": 422,
+   "response": {
+    "detail": "unknown part type nope"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"client_key\": \"\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "too_short",
+      "loc": [
+       "body",
+       "client_key"
+      ],
+      "msg": "Value should have at least 1 item after validation, not 0"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"client_key\": \"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\"}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"client_key\": \"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "too_long",
+      "loc": [
+       "body",
+       "client_key"
+      ],
+      "msg": "Value should have at most 64 items after validation, not 65"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"client_key\": \"कककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककककक\"}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"t\", \"unknown_field\": 1}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"\", \"estimate_min\": 0, \"familiarity\": \"x\", \"parts\": [{\"planned_qty\": -1}]}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_too_short",
+      "loc": [
+       "body",
+       "title"
+      ],
+      "msg": "String should have at least 1 character"
+     },
+     {
+      "type": "greater_than",
+      "loc": [
+       "body",
+       "estimate_min"
+      ],
+      "msg": "Input should be greater than 0"
+     },
+     {
+      "type": "literal_error",
+      "loc": [
+       "body",
+       "familiarity"
+      ],
+      "msg": "Input should be 'new' or 'familiar'"
+     },
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "parts",
+       0,
+       "part_type_id"
+      ],
+      "msg": "Field required"
+     },
+     {
+      "type": "greater_than",
+      "loc": [
+       "body",
+       "parts",
+       0,
+       "planned_qty"
+      ],
+      "msg": "Input should be greater than 0"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\": \"a\\ud800\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_unicode",
+      "loc": [
+       "body",
+       "title"
+      ],
+      "msg": "Input should be a valid string, unable to parse raw data as a unicode string"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "body": "{\"title\":\"t\",\"raw_text\":\"a\\ud800\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "value_error",
+      "loc": [
+       "body",
+       "raw_text"
+      ],
+      "msg": "Value error, text contains an unpaired surrogate"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/retro",
+   "body": "{}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "title"
+      ],
+      "msg": "Field required"
+     },
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "active_min"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/retro",
+   "body": "{\"title\": \"t\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "active_min"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/retro",
+   "body": "{\"title\": \"t\", \"active_min\": null}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "int_type",
+      "loc": [
+       "body",
+       "active_min"
+      ],
+      "msg": "Input should be a valid integer"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/retro",
+   "body": "{\"title\": \"t\", \"active_min\": \"3\"}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/retro",
+   "body": "{\"title\": \"t\", \"active_min\": 0}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "greater_than",
+      "loc": [
+       "body",
+       "active_min"
+      ],
+      "msg": "Input should be greater than 0"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/retro",
+   "body": "{\"title\": \"t\", \"active_min\": 3, \"outcome\": \"x\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "literal_error",
+      "loc": [
+       "body",
+       "outcome"
+      ],
+      "msg": "Input should be 'done', 'partly' or 'stuck'"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/retro",
+   "body": "{\"title\": \"t\", \"active_min\": 3, \"outcome\": null}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "literal_error",
+      "loc": [
+       "body",
+       "outcome"
+      ],
+      "msg": "Input should be 'done', 'partly' or 'stuck'"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/retro",
+   "body": "{\"title\": \"\", \"active_min\": 10001}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_too_short",
+      "loc": [
+       "body",
+       "title"
+      ],
+      "msg": "String should have at least 1 character"
+     },
+     {
+      "type": "less_than_equal",
+      "loc": [
+       "body",
+       "active_min"
+      ],
+      "msg": "Input should be less than or equal to 10000"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/retro",
+   "body": "{\"title\": \"t\", \"active_min\": 3, \"category_id\": \"nope\"}",
+   "status": 422,
+   "response": {
+    "detail": "unknown category nope"
+   }
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{}",
+   "status": 200
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"title\": null}",
+   "status": 422,
+   "response": {
+    "detail": "title cannot be null"
+   }
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"title\": \"\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "too_short",
+      "loc": [
+       "body",
+       "title"
+      ],
+      "msg": "Value should have at least 1 item after validation, not 0"
+     }
+    ]
+   }
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"title\": 1}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_type",
+      "loc": [
+       "body",
+       "title"
+      ],
+      "msg": "Input should be a valid string"
+     }
+    ]
+   }
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"tentative\": null}",
+   "status": 422,
+   "response": {
+    "detail": "tentative cannot be null"
+   }
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"tentative\": \"true\"}",
+   "status": 200
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"estimate_min\": null}",
+   "status": 200
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"estimate_min\": 0}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "greater_than",
+      "loc": [
+       "body",
+       "estimate_min"
+      ],
+      "msg": "Input should be greater than 0"
+     }
+    ]
+   }
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"estimate_min\": \"12\"}",
+   "status": 200
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"category_id\": null}",
+   "status": 200
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"category_id\": \"nope\"}",
+   "status": 422,
+   "response": {
+    "detail": "unknown category nope"
+   }
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"familiarity\": null}",
+   "status": 200
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"familiarity\": \"old\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "literal_error",
+      "loc": [
+       "body",
+       "familiarity"
+      ],
+      "msg": "Input should be 'new' or 'familiar'"
+     }
+    ]
+   }
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"parts\": null}",
+   "status": 200
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"parts\": []}",
+   "status": 200
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"raw_text\": null}",
+   "status": 200
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/{task}",
+   "body": "{\"extra\": 1}",
+   "status": 200
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/nope",
+   "body": "{}",
+   "status": 404,
+   "response": {
+    "detail": "nope"
+   }
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/tasks/nope",
+   "body": "{\"title\": 1}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_type",
+      "loc": [
+       "body",
+       "title"
+      ],
+      "msg": "Input should be a valid string"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/pause",
+   "body": null,
+   "status": 409,
+   "response": {
+    "detail": "cannot pause a ready task"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/pause",
+   "body": "null",
+   "status": 409,
+   "response": {
+    "detail": "cannot pause a ready task"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/pause",
+   "body": "{}",
+   "status": 409,
+   "response": {
+    "detail": "cannot pause a ready task"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/pause",
+   "body": "{\"at\": null}",
+   "status": 409,
+   "response": {
+    "detail": "cannot pause a ready task"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/pause",
+   "body": "{\"at\": \"x\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "datetime_from_date_parsing",
+      "loc": [
+       "body",
+       "at"
+      ],
+      "msg": "Input should be a valid datetime or date, input is too short"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/pause",
+   "body": "{\"at\": 5}",
+   "status": 409,
+   "response": {
+    "detail": "cannot pause a ready task"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/pause",
+   "body": "{\"at\": \"2026-01-01\"}",
+   "status": 422,
+   "response": {
+    "detail": "`at` must include a timezone"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/pause",
+   "body": "{\"at\": \"2026-01-01T12:00:00\"}",
+   "status": 422,
+   "response": {
+    "detail": "`at` must include a timezone"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/pause",
+   "body": "{\"at\": \"2026-01-01 12:00:00Z\"}",
+   "status": 409,
+   "response": {
+    "detail": "cannot pause a ready task"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/pause",
+   "body": "{\"idle\": \"x\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "bool_parsing",
+      "loc": [
+       "body",
+       "idle"
+      ],
+      "msg": "Input should be a valid boolean, unable to interpret input"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/pause",
+   "body": "{\"idle\": null}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "bool_type",
+      "loc": [
+       "body",
+       "idle"
+      ],
+      "msg": "Input should be a valid boolean"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/pause",
+   "body": "[]",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "model_attributes_type",
+      "loc": [
+       "body"
+      ],
+      "msg": "Input should be a valid dictionary or object to extract fields from"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/pause",
+   "body": "{",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "json_invalid",
+      "loc": [
+       "body",
+       1
+      ],
+      "msg": "JSON decode error"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/request-stop",
+   "body": null,
+   "status": 409,
+   "response": {
+    "detail": "cannot stop a ready task"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/request-stop",
+   "body": "{}",
+   "status": 409,
+   "response": {
+    "detail": "cannot stop a ready task"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/request-stop",
+   "body": "{\"at\": \"2026-01-01T12:00:00\"}",
+   "status": 422,
+   "response": {
+    "detail": "`at` must include a timezone"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/request-stop",
+   "body": "{\"at\": \"2026-01-01T17:30:00+05:30\"}",
+   "status": 409,
+   "response": {
+    "detail": "cannot stop a ready task"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/request-stop",
+   "body": "{\"at\": true}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "datetime_type",
+      "loc": [
+       "body",
+       "at"
+      ],
+      "msg": "Input should be a valid datetime"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/keep-going",
+   "body": null,
+   "status": 409,
+   "response": {
+    "detail": "nothing to keep timing on a ready task"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/keep-going",
+   "body": "{}",
+   "status": 409,
+   "response": {
+    "detail": "nothing to keep timing on a ready task"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/keep-going",
+   "body": "{\"answers_recovery\": \"x\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "bool_parsing",
+      "loc": [
+       "body",
+       "answers_recovery"
+      ],
+      "msg": "Input should be a valid boolean, unable to interpret input"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/keep-going",
+   "body": "{\"answers_recovery\": null}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "bool_type",
+      "loc": [
+       "body",
+       "answers_recovery"
+      ],
+      "msg": "Input should be a valid boolean"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/keep-going",
+   "body": "{\"answers_recovery\": \"off\"}",
+   "status": 409,
+   "response": {
+    "detail": "nothing to keep timing on a ready task"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/stop",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/stop",
+   "body": "{}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "outcome"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/stop",
+   "body": "{\"outcome\": \"x\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "literal_error",
+      "loc": [
+       "body",
+       "outcome"
+      ],
+      "msg": "Input should be 'done', 'partly' or 'stuck'"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/stop",
+   "body": "{\"outcome\": null}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "literal_error",
+      "loc": [
+       "body",
+       "outcome"
+      ],
+      "msg": "Input should be 'done', 'partly' or 'stuck'"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/stop",
+   "body": "{\"outcome\": \"done\", \"completed_parts\": null}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "list_type",
+      "loc": [
+       "body",
+       "completed_parts"
+      ],
+      "msg": "Input should be a valid list"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/stop",
+   "body": "{\"outcome\": \"done\", \"completed_parts\": [{}]}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "completed_parts",
+       0,
+       "part_id"
+      ],
+      "msg": "Field required"
+     },
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "completed_parts",
+       0,
+       "completed_qty"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/stop",
+   "body": "{\"outcome\": \"done\", \"completed_parts\": [{\"part_id\": \"{taskpart}\", \"completed_qty\": -1}]}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "greater_than_equal",
+      "loc": [
+       "body",
+       "completed_parts",
+       0,
+       "completed_qty"
+      ],
+      "msg": "Input should be greater than or equal to 0"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/stop",
+   "body": "{\"outcome\": \"done\", \"completed_parts\": [{\"part_id\": \"nope\", \"completed_qty\": 1}]}",
+   "status": 422,
+   "response": {
+    "detail": "unknown part nope for this task"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/stop",
+   "body": "{\"outcome\": \"done\", \"recovered\": \"x\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "bool_parsing",
+      "loc": [
+       "body",
+       "recovered"
+      ],
+      "msg": "Input should be a valid boolean, unable to interpret input"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/stop",
+   "body": "{\"outcome\": \"done\", \"at\": \"nope\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "datetime_from_date_parsing",
+      "loc": [
+       "body",
+       "at"
+      ],
+      "msg": "Input should be a valid datetime or date, input is too short"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task}/stop",
+   "body": "{\"outcome\": \"done\", \"at\": \"2026-01-01T12:00:00\"}",
+   "status": 422,
+   "response": {
+    "detail": "`at` must include a timezone"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "body": "{}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "text"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "body": "{\"text\": null}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_type",
+      "loc": [
+       "body",
+       "text"
+      ],
+      "msg": "Input should be a valid string"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "body": "{\"text\": 1}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_type",
+      "loc": [
+       "body",
+       "text"
+      ],
+      "msg": "Input should be a valid string"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "body": "{\"text\": \"\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_too_short",
+      "loc": [
+       "body",
+       "text"
+      ],
+      "msg": "String should have at least 1 character"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "body": "{\"text\": \"   \"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_too_short",
+      "loc": [
+       "body",
+       "text"
+      ],
+      "msg": "String should have at least 1 character"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "body": "{\"text\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "body": "{\"text\": \"  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  \"}",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "body": "{\"text\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_too_long",
+      "loc": [
+       "body",
+       "text"
+      ],
+      "msg": "String should have at most 4000 characters"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "body": "{\"text\": \"a\\ud800\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_unicode",
+      "loc": [
+       "body",
+       "text"
+      ],
+      "msg": "Input should be a valid string, unable to parse raw data as a unicode string"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "body": "{",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "json_invalid",
+      "loc": [
+       "body",
+       1
+      ],
+      "msg": "JSON decode error"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat/outcome",
+   "body": "{}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "task_id"
+      ],
+      "msg": "Field required"
+     },
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "text"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat/outcome",
+   "body": "{\"task_id\": 1, \"text\": \"\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_type",
+      "loc": [
+       "body",
+       "task_id"
+      ],
+      "msg": "Input should be a valid string"
+     },
+     {
+      "type": "string_too_short",
+      "loc": [
+       "body",
+       "text"
+      ],
+      "msg": "String should have at least 1 character"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat/outcome",
+   "body": "{\"task_id\": \"nope\", \"text\": \"x\"}",
+   "status": 404,
+   "response": {
+    "detail": "nope"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat/outcome",
+   "body": "{\"task_id\": \"{task}\", \"text\": \"x\"}",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/corrections",
+   "body": "{}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "raw_text"
+      ],
+      "msg": "Field required"
+     },
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "corrected_json"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/corrections",
+   "body": "{\"raw_text\": \"x\", \"corrected_json\": null}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "model_attributes_type",
+      "loc": [
+       "body",
+       "corrected_json"
+      ],
+      "msg": "Input should be a valid dictionary or object to extract fields from"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/corrections",
+   "body": "{\"raw_text\": \"x\", \"corrected_json\": {\"title\": \"\"}}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_too_short",
+      "loc": [
+       "body",
+       "corrected_json",
+       "title"
+      ],
+      "msg": "String should have at least 1 character"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/corrections",
+   "body": "{\"raw_text\": \"x\", \"corrected_json\": {\"title\": \"t\"}, \"llm_output_json\": []}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "dict_type",
+      "loc": [
+       "body",
+       "llm_output_json"
+      ],
+      "msg": "Input should be a valid dictionary"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/corrections",
+   "body": "{\"raw_text\": \"x\", \"corrected_json\": {\"title\": \"t\"}, \"llm_output_json\": null}",
+   "status": 201
+  },
+  {
+   "method": "POST",
+   "path": "/api/corrections",
+   "body": "{\"raw_text\": \"\", \"corrected_json\": \"t\"}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_too_short",
+      "loc": [
+       "body",
+       "raw_text"
+      ],
+      "msg": "String should have at least 1 character"
+     },
+     {
+      "type": "model_attributes_type",
+      "loc": [
+       "body",
+       "corrected_json"
+      ],
+      "msg": "Input should be a valid dictionary or object to extract fields from"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/corrections",
+   "body": "{\"raw_text\": \"a\\ud800\", \"corrected_json\": {\"title\": \"t\"}}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_unicode",
+      "loc": [
+       "body",
+       "raw_text"
+      ],
+      "msg": "Input should be a valid string, unable to parse raw data as a unicode string"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/corrections",
+   "body": "{\"raw_text\": \"t\", \"corrected_json\": {\"title\": \"a\\ud800\"}}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_unicode",
+      "loc": [
+       "body",
+       "corrected_json",
+       "title"
+      ],
+      "msg": "Input should be a valid string, unable to parse raw data as a unicode string"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/plan/check",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/plan/check",
+   "body": "{}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "tasks"
+      ],
+      "msg": "Field required"
+     },
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "available_min"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/plan/check",
+   "body": "{\"tasks\": [], \"available_min\": 60}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "too_short",
+      "loc": [
+       "body",
+       "tasks"
+      ],
+      "msg": "List should have at least 1 item after validation, not 0"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/plan/check",
+   "body": "{\"tasks\": [{}], \"available_min\": 60}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "tasks",
+       0,
+       "estimate_min"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/plan/check",
+   "body": "{\"tasks\": [{\"estimate_min\": 0}], \"available_min\": 60}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "greater_than",
+      "loc": [
+       "body",
+       "tasks",
+       0,
+       "estimate_min"
+      ],
+      "msg": "Input should be greater than 0"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/plan/check",
+   "body": "{\"tasks\": [{\"estimate_min\": 5}], \"available_min\": 0}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "greater_than",
+      "loc": [
+       "body",
+       "available_min"
+      ],
+      "msg": "Input should be greater than 0"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/plan/check",
+   "body": "{\"tasks\": [{\"estimate_min\": 5}], \"available_min\": 10001}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "less_than_equal",
+      "loc": [
+       "body",
+       "available_min"
+      ],
+      "msg": "Input should be less than or equal to 10000"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/plan/check",
+   "body": "{\"tasks\": [{\"estimate_min\": 5}], \"available_min\": \"60\"}",
+   "status": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/plan/check",
+   "body": "{\"tasks\": [{\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}, {\"estimate_min\": 5}], \"available_min\": 60}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "too_long",
+      "loc": [
+       "body",
+       "tasks"
+      ],
+      "msg": "List should have at most 50 items after validation, not 51"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/plan/check",
+   "body": "{\"tasks\": null, \"available_min\": null}",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "list_type",
+      "loc": [
+       "body",
+       "tasks"
+      ],
+      "msg": "Input should be a valid list"
+     },
+     {
+      "type": "int_type",
+      "loc": [
+       "body",
+       "available_min"
+      ],
+      "msg": "Input should be a valid integer"
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/plan/check",
+   "body": "{\"tasks\": [{\"estimate_min\": 5, \"category_id\": \"nope\"}], \"available_min\": 60}",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks?date=x",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "date_from_datetime_parsing",
+      "loc": [
+       "query",
+       "date"
+      ],
+      "msg": "Input should be a valid date or datetime, input is too short"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks?date=",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "date_from_datetime_parsing",
+      "loc": [
+       "query",
+       "date"
+      ],
+      "msg": "Input should be a valid date or datetime, input is too short"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks?date=2026-13-01",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "date_from_datetime_parsing",
+      "loc": [
+       "query",
+       "date"
+      ],
+      "msg": "Input should be a valid date or datetime, month value is outside expected range of 1-12"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks?date=2026-02-30",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "date_from_datetime_parsing",
+      "loc": [
+       "query",
+       "date"
+      ],
+      "msg": "Input should be a valid date or datetime, day value is outside expected range"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks?date=2026-01-01",
+   "body": null,
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks?date=2026-1-1",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "date_from_datetime_parsing",
+      "loc": [
+       "query",
+       "date"
+      ],
+      "msg": "Input should be a valid date or datetime, input is too short"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks?date=20260101",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "date_from_datetime_inexact",
+      "loc": [
+       "query",
+       "date"
+      ],
+      "msg": "Datetimes provided to dates should have zero time - e.g. be exact dates"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks?date=0",
+   "body": null,
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks?date=2026-01-01T00:00:00",
+   "body": null,
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks?date=2026-01-01T01:00:00",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "date_from_datetime_inexact",
+      "loc": [
+       "query",
+       "date"
+      ],
+      "msg": "Datetimes provided to dates should have zero time - e.g. be exact dates"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks?date=86400",
+   "body": null,
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/export?format=json",
+   "body": null,
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/export?format=csv",
+   "body": null,
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/export?format=JSON",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "literal_error",
+      "loc": [
+       "query",
+       "format"
+      ],
+      "msg": "Input should be 'json' or 'csv'"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/export?format=",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "literal_error",
+      "loc": [
+       "query",
+       "format"
+      ],
+      "msg": "Input should be 'json' or 'csv'"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/export?format=xml",
+   "body": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "literal_error",
+      "loc": [
+       "query",
+       "format"
+      ],
+      "msg": "Input should be 'json' or 'csv'"
+     }
+    ]
+   }
+  }
+ ],
+ "llm": [
+  {
+   "schema": "ParseResult",
+   "reply": "",
+   "errors": [
+    {
+     "type": "json_invalid",
+     "loc": [],
+     "msg": "Invalid JSON: EOF while parsing a value at line 1 column 0"
+    }
+   ],
+   "error_text": "1 validation error for ParseResult\n  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "x",
+   "errors": [
+    {
+     "type": "json_invalid",
+     "loc": [],
+     "msg": "Invalid JSON: expected value at line 1 column 1"
+    }
+   ],
+   "error_text": "1 validation error for ParseResult\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='x', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "[]",
+   "errors": [
+    {
+     "type": "model_type",
+     "loc": [],
+     "msg": "Input should be an object"
+    }
+   ],
+   "error_text": "1 validation error for ParseResult\n  Input should be an object [type=model_type, input_value=[], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/model_type"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "null",
+   "errors": [
+    {
+     "type": "model_type",
+     "loc": [],
+     "msg": "Input should be an object"
+    }
+   ],
+   "error_text": "1 validation error for ParseResult\n  Input should be an object [type=model_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/model_type"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{}",
+   "errors": [
+    {
+     "type": "missing",
+     "loc": [
+      "intent"
+     ],
+     "msg": "Field required"
+    }
+   ],
+   "error_text": "1 validation error for ParseResult\nintent\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"nope\"}",
+   "errors": [
+    {
+     "type": "literal_error",
+     "loc": [
+      "intent"
+     ],
+     "msg": "Input should be 'create_task', 'update_task', 'stop_with_outcome', 'retro_log', 'plan_check', 'question' or 'unknown'"
+    }
+   ],
+   "error_text": "1 validation error for ParseResult\nintent\n  Input should be 'create_task', 'update_task', 'stop_with_outcome', 'retro_log', 'plan_check', 'question' or 'unknown' [type=literal_error, input_value='nope', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": null}",
+   "errors": [
+    {
+     "type": "missing",
+     "loc": [
+      "intent"
+     ],
+     "msg": "Field required"
+    }
+   ],
+   "error_text": "1 validation error for ParseResult\nintent\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"unknown\"}",
+   "ok": {
+    "intent": "unknown",
+    "task": null,
+    "extra_tasks": [],
+    "confidence": 0.0,
+    "clarifying_question": null
+   }
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"create_task\", \"task\": null, \"extra_tasks\": null, \"confidence\": null}",
+   "ok": {
+    "intent": "create_task",
+    "task": null,
+    "extra_tasks": [],
+    "confidence": 0.0,
+    "clarifying_question": null
+   }
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"create_task\", \"task\": {}}",
+   "errors": [
+    {
+     "type": "missing",
+     "loc": [
+      "task",
+      "title"
+     ],
+     "msg": "Field required"
+    }
+   ],
+   "error_text": "1 validation error for ParseResult\ntask.title\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"create_task\", \"task\": {\"title\": \"  \"}}",
+   "errors": [
+    {
+     "type": "string_too_short",
+     "loc": [
+      "task",
+      "title"
+     ],
+     "msg": "String should have at least 1 character"
+    }
+   ],
+   "error_text": "1 validation error for ParseResult\ntask.title\n  String should have at least 1 character [type=string_too_short, input_value='  ', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_short"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"create_task\", \"task\": {\"title\": \"  padded  \", \"estimate_min\": \"90\", \"tentative\": \"yes\", \"parts\": null, \"junk\": 1}}",
+   "ok": {
+    "intent": "create_task",
+    "task": {
+     "title": "padded",
+     "category": null,
+     "estimate_min": 90,
+     "actual_min": null,
+     "familiarity": null,
+     "tentative": true,
+     "parts": []
+    },
+    "extra_tasks": [],
+    "confidence": 0.0,
+    "clarifying_question": null
+   }
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"create_task\", \"task\": {\"title\": \"t\", \"estimate_min\": 90.0, \"actual_min\": \"5\"}}",
+   "ok": {
+    "intent": "create_task",
+    "task": {
+     "title": "t",
+     "category": null,
+     "estimate_min": 90,
+     "actual_min": 5,
+     "familiarity": null,
+     "tentative": false,
+     "parts": []
+    },
+    "extra_tasks": [],
+    "confidence": 0.0,
+    "clarifying_question": null
+   }
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"create_task\", \"task\": {\"title\": \"t\", \"estimate_min\": 90.5}}",
+   "errors": [
+    {
+     "type": "int_from_float",
+     "loc": [
+      "task",
+      "estimate_min"
+     ],
+     "msg": "Input should be a valid integer, got a number with a fractional part"
+    }
+   ],
+   "error_text": "1 validation error for ParseResult\ntask.estimate_min\n  Input should be a valid integer, got a number with a fractional part [type=int_from_float, input_value=90.5, input_type=float]\n    For further information visit https://errors.pydantic.dev/2.14/v/int_from_float"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"create_task\", \"task\": {\"title\": \"t\", \"estimate_min\": \"soon\"}}",
+   "errors": [
+    {
+     "type": "int_parsing",
+     "loc": [
+      "task",
+      "estimate_min"
+     ],
+     "msg": "Input should be a valid integer, unable to parse string as an integer"
+    }
+   ],
+   "error_text": "1 validation error for ParseResult\ntask.estimate_min\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='soon', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/int_parsing"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"create_task\", \"task\": {\"title\": \"t\", \"estimate_min\": 0, \"familiarity\": \"old\"}}",
+   "errors": [
+    {
+     "type": "greater_than",
+     "loc": [
+      "task",
+      "estimate_min"
+     ],
+     "msg": "Input should be greater than 0"
+    },
+    {
+     "type": "literal_error",
+     "loc": [
+      "task",
+      "familiarity"
+     ],
+     "msg": "Input should be 'new' or 'familiar'"
+    }
+   ],
+   "error_text": "2 validation errors for ParseResult\ntask.estimate_min\n  Input should be greater than 0 [type=greater_than, input_value=0, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/greater_than\ntask.familiarity\n  Input should be 'new' or 'familiar' [type=literal_error, input_value='old', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"create_task\", \"task\": {\"title\": \"t\", \"parts\": [{\"type\": \"notes\", \"quantity\": \"2\"}]}}",
+   "ok": {
+    "intent": "create_task",
+    "task": {
+     "title": "t",
+     "category": null,
+     "estimate_min": null,
+     "actual_min": null,
+     "familiarity": null,
+     "tentative": false,
+     "parts": [
+      {
+       "type": "notes",
+       "quantity": 2.0,
+       "unit": null
+      }
+     ]
+    },
+    "extra_tasks": [],
+    "confidence": 0.0,
+    "clarifying_question": null
+   }
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"create_task\", \"task\": {\"title\": \"t\", \"parts\": [{\"type\": \"notes\", \"quantity\": 0}]}}",
+   "errors": [
+    {
+     "type": "greater_than",
+     "loc": [
+      "task",
+      "parts",
+      0,
+      "quantity"
+     ],
+     "msg": "Input should be greater than 0"
+    }
+   ],
+   "error_text": "1 validation error for ParseResult\ntask.parts.0.quantity\n  Input should be greater than 0 [type=greater_than, input_value=0, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/greater_than"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"create_task\", \"task\": {\"title\": \"t\", \"parts\": [{\"quantity\": 1, \"unit\": null}]}}",
+   "errors": [
+    {
+     "type": "missing",
+     "loc": [
+      "task",
+      "parts",
+      0,
+      "type"
+     ],
+     "msg": "Field required"
+    }
+   ],
+   "error_text": "1 validation error for ParseResult\ntask.parts.0.type\n  Field required [type=missing, input_value={'quantity': 1}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"create_task\", \"extra_tasks\": [{\"title\": null}], \"confidence\": \"0.5\"}",
+   "errors": [
+    {
+     "type": "missing",
+     "loc": [
+      "extra_tasks",
+      0,
+      "title"
+     ],
+     "msg": "Field required"
+    }
+   ],
+   "error_text": "1 validation error for ParseResult\nextra_tasks.0.title\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+  },
+  {
+   "schema": "ParseResult",
+   "reply": "{\"intent\": \"create_task\", \"confidence\": \"high\", \"clarifying_question\": 1}",
+   "errors": [
+    {
+     "type": "float_parsing",
+     "loc": [
+      "confidence"
+     ],
+     "msg": "Input should be a valid number, unable to parse string as a number"
+    },
+    {
+     "type": "string_type",
+     "loc": [
+      "clarifying_question"
+     ],
+     "msg": "Input should be a valid string"
+    }
+   ],
+   "error_text": "2 validation errors for ParseResult\nconfidence\n  Input should be a valid number, unable to parse string as a number [type=float_parsing, input_value='high', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/float_parsing\nclarifying_question\n  Input should be a valid string [type=string_type, input_value=1, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type"
+  },
+  {
+   "schema": "OutcomeParse",
+   "reply": "{}",
+   "ok": {
+    "parts": []
+   }
+  },
+  {
+   "schema": "OutcomeParse",
+   "reply": "{\"parts\": null}",
+   "ok": {
+    "parts": []
+   }
+  },
+  {
+   "schema": "OutcomeParse",
+   "reply": "{\"parts\": [{}]}",
+   "errors": [
+    {
+     "type": "missing",
+     "loc": [
+      "parts",
+      0,
+      "index"
+     ],
+     "msg": "Field required"
+    },
+    {
+     "type": "missing",
+     "loc": [
+      "parts",
+      0,
+      "completed_qty"
+     ],
+     "msg": "Field required"
+    }
+   ],
+   "error_text": "2 validation errors for OutcomeParse\nparts.0.index\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nparts.0.completed_qty\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+  },
+  {
+   "schema": "OutcomeParse",
+   "reply": "{\"parts\": [{\"index\": \"0\", \"completed_qty\": \"1\"}]}",
+   "ok": {
+    "parts": [
+     {
+      "index": 0,
+      "completed_qty": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "schema": "OutcomeParse",
+   "reply": "{\"parts\": [{\"index\": 0.5, \"completed_qty\": -1}]}",
+   "errors": [
+    {
+     "type": "int_from_float",
+     "loc": [
+      "parts",
+      0,
+      "index"
+     ],
+     "msg": "Input should be a valid integer, got a number with a fractional part"
+    },
+    {
+     "type": "greater_than_equal",
+     "loc": [
+      "parts",
+      0,
+      "completed_qty"
+     ],
+     "msg": "Input should be greater than or equal to 0"
+    }
+   ],
+   "error_text": "2 validation errors for OutcomeParse\nparts.0.index\n  Input should be a valid integer, got a number with a fractional part [type=int_from_float, input_value=0.5, input_type=float]\n    For further information visit https://errors.pydantic.dev/2.14/v/int_from_float\nparts.0.completed_qty\n  Input should be greater than or equal to 0 [type=greater_than_equal, input_value=-1, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal"
+  }
+ ]
+}

@@ -45,22 +45,22 @@ User checkpoints (things only you can do):
 | # | Decision | Where it goes / when |
 |---|---|---|
 | D1 | Data dir `%APPDATA%\KabTak\` (fix ADR 0001's old `TimeCalibrator` path). Dev uses the **same** DB file by default so dogfooding data is real. Tests always use a tmp DB. `KABTAK_DB_URL` env overrides | ADR 0001 + SPEC §2.1, S0 |
-| D2 | **Before every Alembic upgrade at startup, copy `data.db` → `data.db.bak-<rev>`.** Migrations must never drop user data | SPEC §2.1, S1 |
-| D3 | IDs: `str(uuid4())` text PKs. Timestamps: one small `UTCDateTime` SQLAlchemy TypeDecorator (aware UTC in, aware UTC out). API emits ISO-8601 with `Z` | S1 |
-| D4 | **Study day** = local day with a cutoff, setting `day_starts_at` (default `04:00`). A task at 00:30 belongs to the previous day. The backend uses the OS local timezone (it's a local sidecar). `GET /tasks?date=` uses the study day | SPEC §3.3 + settings, S1 |
+| D2 | **Before every migration of an existing database at startup, copy `data.db` → `data.db.bak-<rev>`.** Migrations must never drop user data | SPEC §2.1, S1 |
+| D3 | IDs: UUID v4 text PKs. Timestamps: stored as UTC `YYYY-MM-DD HH:MM:SS.ffffff`, one conversion module (`backend/src/time.rs`). API emits ISO-8601 with `Z` | S1 |
+| D4 | **Study day** = local day with a cutoff, setting `day_starts_at` (default `04:00`). A task at 00:30 belongs to the previous day. The backend uses the OS local timezone (it runs on the user's machine). `GET /tasks?date=` uses the study day | SPEC §3.3 + settings, S1 |
 | D5 | Backend owns timer state. `pause` / `stop` accept an optional `at` (≤ now, ≥ the open session's start), needed for idle discard and forgotten-timer recovery. Elapsed time in the UI = server `started_at` of the open session + local clock, and it re-syncs from `GET /tasks/running` | SPEC §3.3, S1 |
 | D6 | "Only one running": `start` returns **409** with the running task's id. The UI asks pause/stop, then retries. Enforced in the service layer inside one transaction (no DB trick), proven with a Hypothesis test | S1 |
 | D7 | Task status: created **with** an estimate → `ready`; without → `draft` (can't start). Parsed cards aren't persisted until confirmed | S1/S2 |
 | D8 | Chat history isn't persisted in Phase 1 (`shortcut:` — the UI keeps it in memory; the `events` table is the audit log). Fast-path commands resolve their target from the DB: `start` → latest `ready` task, `break/back/done` → the running/paused task | SPEC §2.4, S3 |
 | D9 | **Predictions are made inside task creation** (and again only if the estimate is edited before the first start), one row per available level, `shown` decided by mode. **Remove `POST /predict`** from SPEC. Plan check doesn't store predictions (they're aggregates with no task). Guess-first holds because the estimate is part of the create request | SPEC §1.6/§3.3, S5 |
 | D10 | `installed_at` setting written on first DB init. It starts the observation clock | S1 |
-| D11 | API types: backend dumps OpenAPI (`uv run python -m app.openapi > ui/src/api/openapi.json`); UI generates types with `openapi-typescript`. CI regenerates and fails on diff. No hand-written API types | S0 wiring, S1 first use |
-| D12 | Auth from S0: middleware checks `X-KabTak-Token`. Dev token comes from `.env` (`KABTAK_TOKEN`) and Vite env. Release: Rust generates a token per launch and passes it to the sidecar via env and to the UI via a Tauri command. CORS allows only `http://localhost:5173` and `http://tauri.localhost` | S0, S4 |
-| D13 | Sidecar handshake: Python binds port 0, prints `KABTAK_READY port=<n>` to stdout. Rust reads it (no port race). The Python entry point runs `uvicorn.run(app)` programmatically (PyInstaller-safe) and runs Alembic programmatically with the bundled `migrations/` dir | S4 |
-| D14 | LLM: the `openai` SDK with per-provider `base_url`, `response_format={"type":"json_object"}`, Pydantic validation, one repair retry, then the next provider. Live LLM tests are marked `@pytest.mark.live` and CI runs `-m "not live"` | S2 |
+| D11 | API types: `ui/src/api/openapi.json` is the contract, edited with the route; a backend test checks the server against it. UI generates types with `openapi-typescript`. CI regenerates and fails on diff. No hand-written API types | S0 wiring, S1 first use; ADR 0006 |
+| D12 | Auth from S0: middleware checks `X-KabTak-Token`. Dev token comes from `.env` (`KABTAK_TOKEN`) and Vite env. Release: Rust generates a token per launch and passes it to the backend and to the UI via a Tauri command. CORS allows only `http://localhost:5173` and `http://tauri.localhost` | S0, S4 |
+| D13 | The backend runs inside the Tauri process, binds port 0 and returns the port to the shell. Migrations and prompts are embedded in the binary | ADR 0006 |
+| D14 | LLM: an OpenAI-compatible client with per-provider `base_url`, `response_format={"type":"json_object"}`, schema validation, one repair retry, then the next provider. The live LLM eval is `#[ignore]`d | S2; ADR 0006 |
 | D15 | UI: React + TS strict, Tailwind v4 (`@tailwindcss/vite`), TanStack Query for server state, plain `fetch` wrapper, **no router** (tab state). Mini timer = second Vite entry `mini.html`. Recharts only from S8 | S0/S2/S4 |
-| D16 | Python pinned to **3.12** (`.python-version`) for PyInstaller/scipy wheel safety. Node LTS. Tauri CLI via `cargo install tauri-cli --locked` (`cargo tauri …` from repo root; `beforeDevCommand: npm --prefix ui run dev`) | S0 |
-| D17 | API keys: env var wins, otherwise Windows Credential Manager via `keyring` (service `KabTak`). `PUT /settings` writes to keyring and never returns a key, only `{provider: configured: bool}` | Reading in S4; `PUT /settings` in S11 |
+| D16 | Rust stable and Node LTS. Tauri CLI via `cargo install tauri-cli --locked` (`cargo tauri …` from repo root; `beforeDevCommand: npm run dev`, run in `ui/`) | S0; ADR 0006 |
+| D17 | API keys: env var wins, otherwise Windows Credential Manager (service `KabTak`). `PUT /settings` stores them there and never returns a key, only `{provider: configured: bool}` | Reading in S4; `PUT /settings` in S11 |
 | D18 | Screenshots for evidence are committed to `docs/screenshots/` (small PNGs; reused in the README) | S2+ |
 
 Handoff plugin: **not used.** `/done` + the PROGRESS.md Resume block is the handoff. A second mechanism would conflict.
@@ -68,6 +68,8 @@ Handoff plugin: **not used.** `/done` + the PROGRESS.md Resume block is the hand
 ---
 
 ## 2. Slices
+
+The backend was ported to Rust after S10 (ADR 0006). The S0–S7, S9 and S10 sections record how they were first built in Python; file names and libraries in them are historical.
 
 ### S0 Scaffold + GitHub — S
 Detailed plan: `plans/S0.md`.
@@ -148,7 +150,7 @@ Detailed plan: `plans/S0.md`.
 - **Tests first:** retro weighting; idle actions map to the right API calls; export round-trip (row counts match).
 
 ### S11 Ship for others — S (Opus for signing/updater trouble)
-- Onboarding (F15): keys → keyring (D17), categories, observation explainer. At least one provider key required.
+- Onboarding (F15): keys → Credential Manager (D17), categories, observation explainer. At least one provider key required.
 - `/ponytail-debt` + `/ponytail-audit` → fix what matters before release.
 - Release workflow on tag `v*`: tauri-action builds the installer, the Tauri updater signs it (an updater keypair in GitHub secrets — this is not Authenticode), then a GitHub Release with `latest.json`.
 - **Code-signing decision (user):** unsigned (SmartScreen warning), or SignPath Foundation (free for OSS, needs approval), or Azure Trusted Signing (paid, needs identity verification).
@@ -160,8 +162,8 @@ After S11: SPEC.md update for Phase 2 (Brain Dump), not a new doc set.
 ---
 
 ## 3. Cross-cutting rules for every slice
-- Tests: backend `uv run pytest` (CI: `-m "not live"`), UI `npm test` (Vitest), e2e Playwright from S3.
-- A schema change = a new Alembic revision + a migration test from the previous head with data present.
+- Tests: `cargo test --workspace` (the live LLM eval is ignored by default), UI `npm test` (Vitest), e2e Playwright from S3.
+- A schema change = a new SQL migration in `backend/migrations/` + a migration test from the previous head with data present.
 - No new dependency without one line in the slice plan saying why the stdlib or an installed one isn't enough.
 - Every `shortcut:` comment names its limit and the trigger to upgrade.
 - If the SPEC is wrong or silent → fix SPEC + add a CHANGES.md entry in the same PR. Never work around it silently.

@@ -9,11 +9,11 @@ Rules
 
 | Slice | Tag | What the user can do | Demo / evidence |
 |---|---|---|---|
-| **S0 Scaffold + GitHub** | S | Clone the repo and run backend, UI and Tauri dev with one command each | `uv run pytest` green, `GET /api/health` 200, Vite page loads, `cargo tauri dev` opens a window, GitHub repo exists with CI passing on `main` |
-| **S1 Data core** | S | Create, start, pause, resume, stop a task through the API | pytest for the timer state machine (incl. Hypothesis: active ≤ wall, never two running), Alembic migration, curl transcript |
+| **S0 Scaffold + GitHub** | S | Clone the repo and run backend, UI and Tauri dev with one command each | `cargo test` green, `GET /api/health` 200, Vite page loads, `cargo tauri dev` opens a window, GitHub repo exists with CI passing on `main` |
+| **S1 Data core** | S | Create, start, pause, resume, stop a task through the API | tests for the timer state machine (incl. property tests: active ≤ wall, never two running), database migration, curl transcript |
 | **S2 Chat → task card** | S (O for prompt + schema design if eval < 90%) | Type the "Video 2…" sentence in the browser chat, see a parsed card, edit and confirm | Eval set of ≥ 25 sample sentences (`tests/fixtures/chat_eval.jsonl`) with ≥ 90% field accuracy; provider fallback test with mocked 429s; screenshot |
 | **S3 Chat-driven timer + Today view** | S | "start" / "break" / "back" / "done" in chat; Done/Partly/Stuck; Today list with guess vs actual | Playwright test of the full loop; fast-path commands make zero LLM calls (asserted) |
-| **S4 Windows desktop shell** | O | Install and run as a desktop app: tray, mini timer, overrun "Still on it?", forgotten-timer recovery on launch | PyInstaller sidecar builds; `scripts/build-desktop.ps1` produces an installer; screenshots of tray + mini timer; recovery test |
+| **S4 Windows desktop shell** | O | Install and run as a desktop app: tray, mini timer, overrun "Still on it?", forgotten-timer recovery on launch | `scripts/build-desktop.ps1` produces an installer; screenshots of tray + mini timer; recovery test |
 | **S5 Observation dashboard + shadow Level A** | S | See per-category guess vs actual and "Learning DSA (3/5)"; shadow predictions stored | Unit tests for shrinkage maths; `predictions.shown=false` rows created in observation mode; screenshot |
 | **S6 Prediction mode (guess-first reveal)** | S | After observation ends, type a guess → see calibrated time + range + last 5 similar tasks | Test that prediction is never returned before an estimate exists; screenshot |
 | **S7 Level B content rates + Level C blend + backtest** | O | See learned rates ("1 lecture-min ≈ 1.8 min") and a blended prediction | Walk-forward backtest report (markdown) on real + synthetic data; NNLS property tests |
@@ -28,7 +28,7 @@ After S11: update SPEC.md for Phase 2 (Brain Dump) — don't create a new doc se
 
 ## Beyond Phase 1
 
-Kab Tak is Phase 1 of four tools that become one product. Every phase talks to the **same local FastAPI
+Kab Tak is Phase 1 of four tools that become one product. Every phase talks to the **same local
 backend and SQLite store**; no phase gets its own database. Each phase starts by extending SPEC.md (plus a
 CHANGES.md entry and ADRs for new big decisions), then runs in vertical slices with the same rules as above.
 The outlines below are direction, not settled scope.

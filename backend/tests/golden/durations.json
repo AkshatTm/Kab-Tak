@@ -1,0 +1,12181 @@
+{
+ "cases": [
+  {
+   "text": "Backtracking video 2 finish + 2 problems, I think 90 min",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 50,
+     "end": 56,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "next one, 20 min",
+   "spans": [
+    {
+     "minutes": 20,
+     "start": 10,
+     "end": 16,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 20,
+     "video_quantities": [],
+     "result": 20
+    },
+    {
+     "estimate": 20,
+     "video_quantities": [
+      20.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "anything 10 min",
+   "spans": [
+    {
+     "minutes": 10,
+     "start": 9,
+     "end": 15,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 10,
+     "video_quantities": [],
+     "result": 10
+    },
+    {
+     "estimate": 10,
+     "video_quantities": [
+      10.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Video 2, 30 min left on backtracking. Then handwrite both problem codes, then implement them on laptop. I think 1.5 hours.",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 9,
+     "end": 15,
+     "material": true
+    },
+    {
+     "minutes": 90,
+     "start": 112,
+     "end": 121,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Graph problems, 40 min",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 16,
+     "end": 22,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": 40
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Backtracking Video 2 finish + 2 problems, I think 90 min",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 50,
+     "end": 56,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Will graphs 40 min and maybe notes fit in 2 hours?",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 12,
+     "end": 18,
+     "material": false
+    },
+    {
+     "minutes": 120,
+     "start": 42,
+     "end": 49,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": 40
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "x 5 min",
+   "spans": [
+    {
+     "minutes": 5,
+     "start": 2,
+     "end": 7,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 5,
+     "video_quantities": [],
+     "result": 5
+    },
+    {
+     "estimate": 5,
+     "video_quantities": [
+      5.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "graph sheet, 1 hour",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 13,
+     "end": 19,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "watch a 25 min video",
+   "spans": [
+    {
+     "minutes": 25,
+     "start": 8,
+     "end": 14,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 25,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 25,
+     "video_quantities": [
+      25.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Watch a 25 minute video on tries",
+   "spans": [
+    {
+     "minutes": 25,
+     "start": 8,
+     "end": 17,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 25,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 25,
+     "video_quantities": [
+      25.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "A 30 min, maybe B 20 min",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 2,
+     "end": 8,
+     "material": false
+    },
+    {
+     "minutes": 20,
+     "start": 18,
+     "end": 24,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 20,
+     "video_quantities": [],
+     "result": 20
+    },
+    {
+     "estimate": 20,
+     "video_quantities": [
+      20.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "DBMS assignment, 1.5 hours",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 17,
+     "end": 26,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "DBMS assignment ek ghanta",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 16,
+     "end": 25,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "notes do ghante lagenge",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 6,
+     "end": 15,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "revision, half an hour",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 10,
+     "end": 22,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "OS padhna hai, aadha ghanta",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 15,
+     "end": 27,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "graphs 45m",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 7,
+     "end": 10,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "fix the bug in a couple of hrs",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 15,
+     "end": 30,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "das minute ka kaam",
+   "spans": [
+    {
+     "minutes": 10,
+     "start": 0,
+     "end": 10,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 10,
+     "video_quantities": [],
+     "result": 10
+    },
+    {
+     "estimate": 10,
+     "video_quantities": [
+      10.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "do ghanto lagenge",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "kaam ek ghantay ka",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 5,
+     "end": 15,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "एक घंटा लगेगा",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 0,
+     "end": 7,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "२० मिनट",
+   "spans": [
+    {
+     "minutes": 20,
+     "start": 0,
+     "end": 7,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 20,
+     "video_quantities": [],
+     "result": 20
+    },
+    {
+     "estimate": 20,
+     "video_quantities": [
+      20.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "dedh ghanta",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "That usually takes about 45 minutes.",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 25,
+     "end": 35,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Watch a 25 minute DSA video on tries",
+   "spans": [
+    {
+     "minutes": 25,
+     "start": 8,
+     "end": 17,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 25,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 25,
+     "video_quantities": [
+      25.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Watch the tries video for 30 min",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 26,
+     "end": 32,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Solve 3 problems in 1 hour",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 20,
+     "end": 26,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "25 min video, total 35 min",
+   "spans": [
+    {
+     "minutes": 25,
+     "start": 0,
+     "end": 6,
+     "material": true
+    },
+    {
+     "minutes": 35,
+     "start": 20,
+     "end": 26,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 25,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 25,
+     "video_quantities": [
+      25.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 35,
+     "video_quantities": [],
+     "result": 35
+    },
+    {
+     "estimate": 35,
+     "video_quantities": [
+      35.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "watch for 20 min, then B",
+   "spans": [
+    {
+     "minutes": 20,
+     "start": 10,
+     "end": 16,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 20,
+     "video_quantities": [],
+     "result": 20
+    },
+    {
+     "estimate": 20,
+     "video_quantities": [
+      20.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Backtracking (45 min)",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 14,
+     "end": 20,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Backtracking - about 2 hours",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 21,
+     "end": 28,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1 hour graph revision",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 0,
+     "end": 6,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Tries 25 min video",
+   "spans": [
+    {
+     "minutes": 25,
+     "start": 6,
+     "end": 12,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 25,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 25,
+     "video_quantities": [
+      25.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "45 minutes",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 0,
+     "end": 10,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "text",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "minutes",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "material",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "90 min",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 6,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "90mins",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 6,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1.5 hours",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "2 hrs",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 0,
+     "end": 5,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "2h",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 0,
+     "end": 2,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1 hour 30 minutes",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 17,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1h 30m",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 6,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "half an hour",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 12,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "a quarter of an hour",
+   "spans": [
+    {
+     "minutes": 15,
+     "start": 0,
+     "end": 20,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 15,
+     "video_quantities": [],
+     "result": 15
+    },
+    {
+     "estimate": 15,
+     "video_quantities": [
+      15.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "an hour and a half",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 18,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "2 and a half hours",
+   "spans": [
+    {
+     "minutes": 150,
+     "start": 0,
+     "end": 18,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 150,
+     "video_quantities": [],
+     "result": 150
+    },
+    {
+     "estimate": 150,
+     "video_quantities": [
+      150.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "a couple of hrs",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 0,
+     "end": 15,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "forty five minutes",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 0,
+     "end": 18,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "twenty-five min",
+   "spans": [
+    {
+     "minutes": 25,
+     "start": 0,
+     "end": 15,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 25,
+     "video_quantities": [],
+     "result": 25
+    },
+    {
+     "estimate": 25,
+     "video_quantities": [
+      25.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "ek ghanta",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "aadha ghanta",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 12,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "dhai ghante",
+   "spans": [
+    {
+     "minutes": 150,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 150,
+     "video_quantities": [],
+     "result": 150
+    },
+    {
+     "estimate": 150,
+     "video_quantities": [
+      150.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "sava ghanta",
+   "spans": [
+    {
+     "minutes": 75,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 75,
+     "video_quantities": [],
+     "result": 75
+    },
+    {
+     "estimate": 75,
+     "video_quantities": [
+      75.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "sava do ghante",
+   "spans": [
+    {
+     "minutes": 135,
+     "start": 0,
+     "end": 14,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 135,
+     "video_quantities": [],
+     "result": 135
+    },
+    {
+     "estimate": 135,
+     "video_quantities": [
+      135.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "paune do ghante",
+   "spans": [
+    {
+     "minutes": 105,
+     "start": 0,
+     "end": 15,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 105,
+     "video_quantities": [],
+     "result": 105
+    },
+    {
+     "estimate": 105,
+     "video_quantities": [
+      105.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "sadhe teen ghante",
+   "spans": [
+    {
+     "minutes": 210,
+     "start": 0,
+     "end": 17,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 210,
+     "video_quantities": [],
+     "result": 210
+    },
+    {
+     "estimate": 210,
+     "video_quantities": [
+      210.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "2 ghante",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 0,
+     "end": 8,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "डेढ़ घंटे",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "20 min video, total 35 min",
+   "spans": [
+    {
+     "minutes": 20,
+     "start": 0,
+     "end": 6,
+     "material": true
+    },
+    {
+     "minutes": 35,
+     "start": 20,
+     "end": 26,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 20,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 20,
+     "video_quantities": [
+      20.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 35,
+     "video_quantities": [],
+     "result": 35
+    },
+    {
+     "estimate": 35,
+     "video_quantities": [
+      35.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1h30",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 4,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1hr30",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 5,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1 ghanta 30",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1 hour 30",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1 hour 30 lagega",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1 hour, 30 minutes",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 18,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1,5 hours",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1 hour 20 problems",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 0,
+     "end": 6,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "saadhe teen ghante",
+   "spans": [
+    {
+     "minutes": 210,
+     "start": 0,
+     "end": 18,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 210,
+     "video_quantities": [],
+     "result": 210
+    },
+    {
+     "estimate": 210,
+     "video_quantities": [
+      210.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "pona ghanta",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "paun ghanta",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "adha ghnta",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 10,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "2 ghnte",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 0,
+     "end": 7,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "45 मिनिट",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 0,
+     "end": 8,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "पैंतालीस मिनट",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 0,
+     "end": 13,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "pachpan minute",
+   "spans": [
+    {
+     "minutes": 55,
+     "start": 0,
+     "end": 14,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 55,
+     "video_quantities": [],
+     "result": 55
+    },
+    {
+     "estimate": 55,
+     "video_quantities": [
+      55.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "one hundred twenty minutes",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Solve 3 problems",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "admin stuff, twenty",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "do the second assignment",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "minimum spanning tree, 2 hashmaps",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "watch video 2",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Watch 40 minutes of DSA lecture video, I'll need 60 min",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 6,
+     "end": 16,
+     "material": true
+    },
+    {
+     "minutes": 60,
+     "start": 49,
+     "end": 55,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Video 2, 30 min left on backtracking. I think 1.5 hours",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 9,
+     "end": 15,
+     "material": true
+    },
+    {
+     "minutes": 90,
+     "start": 46,
+     "end": 55,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "DSA ka 20 minute ka video, total 35 min lagenge",
+   "spans": [
+    {
+     "minutes": 20,
+     "start": 7,
+     "end": 16,
+     "material": true
+    },
+    {
+     "minutes": 35,
+     "start": 33,
+     "end": 39,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 20,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 20,
+     "video_quantities": [
+      20.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 35,
+     "video_quantities": [],
+     "result": 35
+    },
+    {
+     "estimate": 35,
+     "video_quantities": [
+      35.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "the video is 25 min long, give me 40 min",
+   "spans": [
+    {
+     "minutes": 25,
+     "start": 13,
+     "end": 19,
+     "material": true
+    },
+    {
+     "minutes": 40,
+     "start": 34,
+     "end": 40,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 25,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 25,
+     "video_quantities": [
+      25.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": 40
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "I need 30 min for the video",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 7,
+     "end": 13,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "watch the video, 45 min",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 17,
+     "end": 23,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "lecture: 40 min",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 9,
+     "end": 15,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "lecture (40 min)",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 9,
+     "end": 15,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "video 30 min",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 6,
+     "end": 12,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "DSA video (30 min)",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 11,
+     "end": 17,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "30 min youtube tutorial",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 6,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "the video's 30 min",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 12,
+     "end": 18,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "30 मिनट का वीडियो",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 7,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "start video 2, 30 min",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 15,
+     "end": 21,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "30 min break",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 6,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "I'm done with graphs, 40 min guess",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 22,
+     "end": 28,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": 40
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "I did CN unit 1 for about 40 min",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 26,
+     "end": 32,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": 40
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "did CN for 40 min",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 11,
+     "end": 17,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": 40
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "thought 30 min, took 45 min",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 8,
+     "end": 14,
+     "material": false
+    },
+    {
+     "minutes": 45,
+     "start": 21,
+     "end": 27,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "watched the 40 min video",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 12,
+     "end": 18,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "graph problems 40 min",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 15,
+     "end": 21,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": 40
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "DSA: solve 4 graph problems, about 2 hours",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 35,
+     "end": 42,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Handwrite code for 3 DSA problems on recursion, my guess is 45 minutes",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 60,
+     "end": 70,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Implement 2 DSA problems on linked lists in the editor, 1.5 hours",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 56,
+     "end": 65,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Watch 40 minutes of DSA lecture video on heaps, I'll need 60 min",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 6,
+     "end": 16,
+     "material": true
+    },
+    {
+     "minutes": 60,
+     "start": 58,
+     "end": 64,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Theory subject: read 12 pages of operating systems, estimate 50 minutes",
+   "spans": [
+    {
+     "minutes": 50,
+     "start": 61,
+     "end": 71,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 50,
+     "video_quantities": [],
+     "result": 50
+    },
+    {
+     "estimate": 50,
+     "video_quantities": [
+      50.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Write 5 pages of notes for the DBMS theory subject, 1 hour",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 52,
+     "end": 58,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Maths assignment, 6 items to finish, I think 3 hours",
+   "spans": [
+    {
+     "minutes": 180,
+     "start": 45,
+     "end": 52,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 180,
+     "video_quantities": [],
+     "result": 180
+    },
+    {
+     "estimate": 180,
+     "video_quantities": [
+      180.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Project coding: 3 items on the backend API, 2.5 hours",
+   "spans": [
+    {
+     "minutes": 150,
+     "start": 44,
+     "end": 53,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 150,
+     "video_quantities": [],
+     "result": 150
+    },
+    {
+     "estimate": 150,
+     "video_quantities": [
+      150.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Admin: pay the hostel fees, 15 min",
+   "spans": [
+    {
+     "minutes": 15,
+     "start": 28,
+     "end": 34,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 15,
+     "video_quantities": [],
+     "result": 15
+    },
+    {
+     "estimate": 15,
+     "video_quantities": [
+      15.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "New topic for DSA: practice 2 problems on tries, 80 min",
+   "spans": [
+    {
+     "minutes": 80,
+     "start": 49,
+     "end": 55,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 80,
+     "video_quantities": [],
+     "result": 80
+    },
+    {
+     "estimate": 80,
+     "video_quantities": [
+      80.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Familiar topic in DSA, solve 5 array problems in half an hour",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 49,
+     "end": 61,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Maybe solve 2 DSA problems tonight, 40 min",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 36,
+     "end": 42,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": 40
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "If I get time, read 8 pages of the networks theory subject, 30 minutes",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 60,
+     "end": 70,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Solve 3 DSA problems on binary search",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Finish 4 items of the physics assignment",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Admin: email the professor about attendance",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Project coding today: 2 items on the login screen",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Maybe write 3 pages of notes for the OS theory subject",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "First, solve 2 DSA problems in 40 min. Second, admin: fill the exam form in 10 min.",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 31,
+     "end": 37,
+     "material": false
+    },
+    {
+     "minutes": 10,
+     "start": 76,
+     "end": 82,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 10,
+     "video_quantities": [],
+     "result": 10
+    },
+    {
+     "estimate": 10,
+     "video_quantities": [
+      10.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": 40
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Physics assignment 3 items, 1 hour; then project coding 1 item, 45 min; and maybe admin email cleanup, 15 min",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 28,
+     "end": 34,
+     "material": false
+    },
+    {
+     "minutes": 45,
+     "start": 64,
+     "end": 70,
+     "material": false
+    },
+    {
+     "minutes": 15,
+     "start": 103,
+     "end": 109,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 15,
+     "video_quantities": [],
+     "result": 15
+    },
+    {
+     "estimate": 15,
+     "video_quantities": [
+      15.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Read 10 pages of the DBMS theory subject, and also implement 2 DSA problems. No idea how long either takes.",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "DSA ke 3 problems solve karne hain, ek ghanta lagega",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 36,
+     "end": 45,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "OS theory subject ke 15 pages padhne hain, dedh ghanta lagega",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 43,
+     "end": 54,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Maths assignment ke 5 items khatam karne hain, aadha ghanta lagega",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 47,
+     "end": 59,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Aaj DSA ke 2 problems ka code haath se likhna hai",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Shayad project coding ke 2 items karunga, 2 ghante lagenge",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 42,
+     "end": 50,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Admin ka kaam hai, library card renew karna hai",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Naya topic hai, DSA ka 20 minute ka video dekhna hai, mujhe total 35 min lagenge",
+   "spans": [
+    {
+     "minutes": 20,
+     "start": 23,
+     "end": 32,
+     "material": true
+    },
+    {
+     "minutes": 35,
+     "start": 66,
+     "end": 72,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 20,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 20,
+     "video_quantities": [
+      20.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 35,
+     "video_quantities": [],
+     "result": 35
+    },
+    {
+     "estimate": 35,
+     "video_quantities": [
+      35.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Pehle DBMS theory subject ke 4 pages notes banane hain 30 min mein, phir time mila toh DSA ke 2 problems solve karunga",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 55,
+     "end": 61,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "What can you do?",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "How does the timer work?",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Kya tum Hinglish samajhte ho?",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "purple elephant umbrella",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "asdf qwerty zxcv",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "20 min video left on graphs in DSA, I think 45 min",
+   "spans": [
+    {
+     "minutes": 20,
+     "start": 0,
+     "end": 6,
+     "material": true
+    },
+    {
+     "minutes": 45,
+     "start": 44,
+     "end": 50,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 20,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 20,
+     "video_quantities": [
+      20.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "One 50 minute DSA lecture on dynamic programming to watch, I need about 1.5 hours",
+   "spans": [
+    {
+     "minutes": 50,
+     "start": 4,
+     "end": 13,
+     "material": true
+    },
+    {
+     "minutes": 90,
+     "start": 72,
+     "end": 81,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 50,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 50,
+     "video_quantities": [
+      50.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "OS theory subject lecture, 35 min of video remaining, it will take me an hour",
+   "spans": [
+    {
+     "minutes": 35,
+     "start": 27,
+     "end": 33,
+     "material": true
+    },
+    {
+     "minutes": 60,
+     "start": 70,
+     "end": 77,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 35,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 35,
+     "video_quantities": [
+      35.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Watch 15 min of the recursion video and solve 2 DSA problems, 40 min total",
+   "spans": [
+    {
+     "minutes": 15,
+     "start": 6,
+     "end": 12,
+     "material": true
+    },
+    {
+     "minutes": 40,
+     "start": 62,
+     "end": 68,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 15,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 15,
+     "video_quantities": [
+      15.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": 40
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "25 min video on heaps for DSA, I'll need 25 min",
+   "spans": [
+    {
+     "minutes": 25,
+     "start": 0,
+     "end": 6,
+     "material": true
+    },
+    {
+     "minutes": 25,
+     "start": 41,
+     "end": 47,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 25,
+     "video_quantities": [],
+     "result": 25
+    },
+    {
+     "estimate": 25,
+     "video_quantities": [
+      25.0
+     ],
+     "result": 25
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "DBMS theory subject ki 25 minute ki video bachi hai, aadha ghanta lagega",
+   "spans": [
+    {
+     "minutes": 25,
+     "start": 23,
+     "end": 32,
+     "material": true
+    },
+    {
+     "minutes": 30,
+     "start": 53,
+     "end": 65,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 25,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 25,
+     "video_quantities": [
+      25.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "I have done DSA dynamic programming before, solve 3 more problems, 50 minutes",
+   "spans": [
+    {
+     "minutes": 50,
+     "start": 67,
+     "end": 77,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 50,
+     "video_quantities": [],
+     "result": 50
+    },
+    {
+     "estimate": 50,
+     "video_quantities": [
+      50.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "First time doing segment trees in DSA: 2 problems, 2 hours",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 51,
+     "end": 58,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Tries is a new DSA topic for me, 30 min video and I think 1 hour",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 33,
+     "end": 39,
+     "material": true
+    },
+    {
+     "minutes": 60,
+     "start": 58,
+     "end": 64,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Revising an OS theory subject topic I already know: read 10 pages, 25 min",
+   "spans": [
+    {
+     "minutes": 25,
+     "start": 67,
+     "end": 73,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 25,
+     "video_quantities": [],
+     "result": 25
+    },
+    {
+     "estimate": 25,
+     "video_quantities": [
+      25.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "DSA ke 3 array problems, pehle bhi kiye hain aise, 40 min",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 51,
+     "end": 57,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": 40
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "Graphs mere liye bilkul naya DSA topic hai, 2 problems solve karne hain",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "ek ghanta lagega",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "do ghante",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "teen ghanta",
+   "spans": [
+    {
+     "minutes": 180,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 180,
+     "video_quantities": [],
+     "result": 180
+    },
+    {
+     "estimate": 180,
+     "video_quantities": [
+      180.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "char ghante",
+   "spans": [
+    {
+     "minutes": 240,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 240,
+     "video_quantities": [],
+     "result": 240
+    },
+    {
+     "estimate": 240,
+     "video_quantities": [
+      240.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "chaar ghante",
+   "spans": [
+    {
+     "minutes": 240,
+     "start": 0,
+     "end": 12,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 240,
+     "video_quantities": [],
+     "result": 240
+    },
+    {
+     "estimate": 240,
+     "video_quantities": [
+      240.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "paanch minute",
+   "spans": [
+    {
+     "minutes": 5,
+     "start": 0,
+     "end": 13,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 5,
+     "video_quantities": [],
+     "result": 5
+    },
+    {
+     "estimate": 5,
+     "video_quantities": [
+      5.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "panch min",
+   "spans": [
+    {
+     "minutes": 5,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 5,
+     "video_quantities": [],
+     "result": 5
+    },
+    {
+     "estimate": 5,
+     "video_quantities": [
+      5.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "chhe minute",
+   "spans": [
+    {
+     "minutes": 6,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 6,
+     "video_quantities": [],
+     "result": 6
+    },
+    {
+     "estimate": 6,
+     "video_quantities": [
+      6.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "saat minute",
+   "spans": [
+    {
+     "minutes": 7,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": 7
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": 7
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "aath ghante",
+   "spans": [
+    {
+     "minutes": 480,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 480,
+     "video_quantities": [],
+     "result": 480
+    },
+    {
+     "estimate": 480,
+     "video_quantities": [
+      480.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "nau minat",
+   "spans": [
+    {
+     "minutes": 9,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 9,
+     "video_quantities": [],
+     "result": 9
+    },
+    {
+     "estimate": 9,
+     "video_quantities": [
+      9.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "das minit",
+   "spans": [
+    {
+     "minutes": 10,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 10,
+     "video_quantities": [],
+     "result": 10
+    },
+    {
+     "estimate": 10,
+     "video_quantities": [
+      10.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "gyarah minute",
+   "spans": [
+    {
+     "minutes": 11,
+     "start": 0,
+     "end": 13,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 11,
+     "video_quantities": [],
+     "result": 11
+    },
+    {
+     "estimate": 11,
+     "video_quantities": [
+      11.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "barah minute",
+   "spans": [
+    {
+     "minutes": 12,
+     "start": 0,
+     "end": 12,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 12,
+     "video_quantities": [],
+     "result": 12
+    },
+    {
+     "estimate": 12,
+     "video_quantities": [
+      12.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "pandrah minute",
+   "spans": [
+    {
+     "minutes": 15,
+     "start": 0,
+     "end": 14,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 15,
+     "video_quantities": [],
+     "result": 15
+    },
+    {
+     "estimate": 15,
+     "video_quantities": [
+      15.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "bees minute",
+   "spans": [
+    {
+     "minutes": 20,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 20,
+     "video_quantities": [],
+     "result": 20
+    },
+    {
+     "estimate": 20,
+     "video_quantities": [
+      20.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "pachees min",
+   "spans": [
+    {
+     "minutes": 25,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 25,
+     "video_quantities": [],
+     "result": 25
+    },
+    {
+     "estimate": 25,
+     "video_quantities": [
+      25.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "pachis minute",
+   "spans": [
+    {
+     "minutes": 25,
+     "start": 0,
+     "end": 13,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 25,
+     "video_quantities": [],
+     "result": 25
+    },
+    {
+     "estimate": 25,
+     "video_quantities": [
+      25.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "tees minute",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "chalis min",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 0,
+     "end": 10,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": 40
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "chaalis minute",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 0,
+     "end": 14,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": 40
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "paintalis minute",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 0,
+     "end": 16,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "pachas minute",
+   "spans": [
+    {
+     "minutes": 50,
+     "start": 0,
+     "end": 13,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 50,
+     "video_quantities": [],
+     "result": 50
+    },
+    {
+     "estimate": 50,
+     "video_quantities": [
+      50.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "derh ghanta",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "dhaai ghante",
+   "spans": [
+    {
+     "minutes": 150,
+     "start": 0,
+     "end": 12,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 150,
+     "video_quantities": [],
+     "result": 150
+    },
+    {
+     "estimate": 150,
+     "video_quantities": [
+      150.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "adhai ghante",
+   "spans": [
+    {
+     "minutes": 150,
+     "start": 0,
+     "end": 12,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 150,
+     "video_quantities": [],
+     "result": 150
+    },
+    {
+     "estimate": 150,
+     "video_quantities": [
+      150.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "aadhe ghante mein",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 12,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "adha ghanta",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "pauna ghanta",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 0,
+     "end": 12,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "sawa ghanta",
+   "spans": [
+    {
+     "minutes": 75,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 75,
+     "video_quantities": [],
+     "result": 75
+    },
+    {
+     "estimate": 75,
+     "video_quantities": [
+      75.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "saade teen ghante",
+   "spans": [
+    {
+     "minutes": 210,
+     "start": 0,
+     "end": 17,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 210,
+     "video_quantities": [],
+     "result": 210
+    },
+    {
+     "estimate": 210,
+     "video_quantities": [
+      210.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "sade char ghante",
+   "spans": [
+    {
+     "minutes": 270,
+     "start": 0,
+     "end": 16,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 270,
+     "video_quantities": [],
+     "result": 270
+    },
+    {
+     "estimate": 270,
+     "video_quantities": [
+      270.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "sadhe das minute",
+   "spans": [
+    {
+     "minutes": 10,
+     "start": 0,
+     "end": 16,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 10,
+     "video_quantities": [],
+     "result": 10
+    },
+    {
+     "estimate": 10,
+     "video_quantities": [
+      10.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "paune ghanta",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 0,
+     "end": 12,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "सवा घंटा",
+   "spans": [
+    {
+     "minutes": 75,
+     "start": 0,
+     "end": 8,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 75,
+     "video_quantities": [],
+     "result": 75
+    },
+    {
+     "estimate": 75,
+     "video_quantities": [
+      75.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "पौने दो घंटे",
+   "spans": [
+    {
+     "minutes": 105,
+     "start": 0,
+     "end": 12,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 105,
+     "video_quantities": [],
+     "result": 105
+    },
+    {
+     "estimate": 105,
+     "video_quantities": [
+      105.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "साढ़े तीन घंटे",
+   "spans": [
+    {
+     "minutes": 210,
+     "start": 0,
+     "end": 14,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 210,
+     "video_quantities": [],
+     "result": 210
+    },
+    {
+     "estimate": 210,
+     "video_quantities": [
+      210.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "ढाई घंटे",
+   "spans": [
+    {
+     "minutes": 150,
+     "start": 0,
+     "end": 8,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 150,
+     "video_quantities": [],
+     "result": 150
+    },
+    {
+     "estimate": 150,
+     "video_quantities": [
+      150.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "आधा घंटा",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 8,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "आधे घंटे में",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 8,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "एक घण्टा",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 0,
+     "end": 8,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "दो घन्टे",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 0,
+     "end": 8,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "तीन घंटों",
+   "spans": [
+    {
+     "minutes": 180,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 180,
+     "video_quantities": [],
+     "result": 180
+    },
+    {
+     "estimate": 180,
+     "video_quantities": [
+      180.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "चार घंटा",
+   "spans": [
+    {
+     "minutes": 240,
+     "start": 0,
+     "end": 8,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 240,
+     "video_quantities": [],
+     "result": 240
+    },
+    {
+     "estimate": 240,
+     "video_quantities": [
+      240.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "पाँच मिनट",
+   "spans": [
+    {
+     "minutes": 5,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 5,
+     "video_quantities": [],
+     "result": 5
+    },
+    {
+     "estimate": 5,
+     "video_quantities": [
+      5.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "पांच मिनिट",
+   "spans": [
+    {
+     "minutes": 5,
+     "start": 0,
+     "end": 10,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 5,
+     "video_quantities": [],
+     "result": 5
+    },
+    {
+     "estimate": 5,
+     "video_quantities": [
+      5.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "दस मिनटों",
+   "spans": [
+    {
+     "minutes": 10,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 10,
+     "video_quantities": [],
+     "result": 10
+    },
+    {
+     "estimate": 10,
+     "video_quantities": [
+      10.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "पंद्रह मिनट",
+   "spans": [
+    {
+     "minutes": 15,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 15,
+     "video_quantities": [],
+     "result": 15
+    },
+    {
+     "estimate": 15,
+     "video_quantities": [
+      15.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "बीस मिनट",
+   "spans": [
+    {
+     "minutes": 20,
+     "start": 0,
+     "end": 8,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 20,
+     "video_quantities": [],
+     "result": 20
+    },
+    {
+     "estimate": 20,
+     "video_quantities": [
+      20.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "तीस मिनट",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 8,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "१ घंटा ३०",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 0,
+     "end": 6,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "२ घंटे और १५ मिनट",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 0,
+     "end": 6,
+     "material": false
+    },
+    {
+     "minutes": 15,
+     "start": 10,
+     "end": 17,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 15,
+     "video_quantities": [],
+     "result": 15
+    },
+    {
+     "estimate": 15,
+     "video_quantities": [
+      15.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1 घंटा aur 20 minute",
+   "spans": [
+    {
+     "minutes": 80,
+     "start": 0,
+     "end": 20,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 80,
+     "video_quantities": [],
+     "result": 80
+    },
+    {
+     "estimate": 80,
+     "video_quantities": [
+      80.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "2 ghante aur 15 min",
+   "spans": [
+    {
+     "minutes": 135,
+     "start": 0,
+     "end": 19,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 135,
+     "video_quantities": [],
+     "result": 135
+    },
+    {
+     "estimate": 135,
+     "video_quantities": [
+      135.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1 hour & 5 mins",
+   "spans": [
+    {
+     "minutes": 65,
+     "start": 0,
+     "end": 15,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 65,
+     "video_quantities": [],
+     "result": 65
+    },
+    {
+     "estimate": 65,
+     "video_quantities": [
+      65.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1 hour and 90 minutes",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 0,
+     "end": 6,
+     "material": false
+    },
+    {
+     "minutes": 90,
+     "start": 11,
+     "end": 21,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "30 min 45 min",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 6,
+     "material": false
+    },
+    {
+     "minutes": 45,
+     "start": 7,
+     "end": 13,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1h 30",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 5,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1h30m",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 5,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "h 30",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "a m",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "one h",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "90 M",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 4,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "2H",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 0,
+     "end": 2,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "3 Hours",
+   "spans": [
+    {
+     "minutes": 180,
+     "start": 0,
+     "end": 7,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 180,
+     "video_quantities": [],
+     "result": 180
+    },
+    {
+     "estimate": 180,
+     "video_quantities": [
+      180.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1.25 h",
+   "spans": [
+    {
+     "minutes": 75,
+     "start": 0,
+     "end": 6,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 75,
+     "video_quantities": [],
+     "result": 75
+    },
+    {
+     "estimate": 75,
+     "video_quantities": [
+      75.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "0.5 hours",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "2.5 min",
+   "spans": [
+    {
+     "minutes": 2,
+     "start": 0,
+     "end": 7,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 2,
+     "video_quantities": [],
+     "result": 2
+    },
+    {
+     "estimate": 2,
+     "video_quantities": [
+      2.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1.5 min",
+   "spans": [
+    {
+     "minutes": 2,
+     "start": 0,
+     "end": 7,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 2,
+     "video_quantities": [],
+     "result": 2
+    },
+    {
+     "estimate": 2,
+     "video_quantities": [
+      2.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "0 min",
+   "spans": [
+    {
+     "minutes": 0,
+     "start": 0,
+     "end": 5,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 0,
+     "video_quantities": [],
+     "result": 0
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "99999 hours",
+   "spans": [
+    {
+     "minutes": 5999940,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 5999940,
+     "video_quantities": [],
+     "result": 5999940
+    },
+    {
+     "estimate": 5999940,
+     "video_quantities": [
+      5999940.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "3 quarters of an hour",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 14,
+     "end": 21,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "three quarters of a hour",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 0,
+     "end": 24,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": 45
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "quarter hour",
+   "spans": [
+    {
+     "minutes": 15,
+     "start": 0,
+     "end": 12,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 15,
+     "video_quantities": [],
+     "result": 15
+    },
+    {
+     "estimate": 15,
+     "video_quantities": [
+      15.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "a quarter hour",
+   "spans": [
+    {
+     "minutes": 15,
+     "start": 0,
+     "end": 14,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 15,
+     "video_quantities": [],
+     "result": 15
+    },
+    {
+     "estimate": 15,
+     "video_quantities": [
+      15.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "quarter of an hour",
+   "spans": [
+    {
+     "minutes": 15,
+     "start": 0,
+     "end": 18,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 15,
+     "video_quantities": [],
+     "result": 15
+    },
+    {
+     "estimate": 15,
+     "video_quantities": [
+      15.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "half hour",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "half a minute",
+   "spans": [
+    {
+     "minutes": 0,
+     "start": 0,
+     "end": 13,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 0,
+     "video_quantities": [],
+     "result": 0
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "couple hours",
+   "spans": [
+    {
+     "minutes": 120,
+     "start": 0,
+     "end": 12,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 120,
+     "video_quantities": [],
+     "result": 120
+    },
+    {
+     "estimate": 120,
+     "video_quantities": [
+      120.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "a couple of minutes",
+   "spans": [
+    {
+     "minutes": 2,
+     "start": 0,
+     "end": 19,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 2,
+     "video_quantities": [],
+     "result": 2
+    },
+    {
+     "estimate": 2,
+     "video_quantities": [
+      2.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "thirty-one minutes",
+   "spans": [
+    {
+     "minutes": 31,
+     "start": 0,
+     "end": 18,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 31,
+     "video_quantities": [],
+     "result": 31
+    },
+    {
+     "estimate": 31,
+     "video_quantities": [
+      31.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "fifty nine min",
+   "spans": [
+    {
+     "minutes": 59,
+     "start": 0,
+     "end": 14,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 59,
+     "video_quantities": [],
+     "result": 59
+    },
+    {
+     "estimate": 59,
+     "video_quantities": [
+      59.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "twenty nine hours",
+   "spans": [
+    {
+     "minutes": 1740,
+     "start": 0,
+     "end": 17,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 1740,
+     "video_quantities": [],
+     "result": 1740
+    },
+    {
+     "estimate": 1740,
+     "video_quantities": [
+      1740.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "an hour",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 0,
+     "end": 7,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "a minute",
+   "spans": [
+    {
+     "minutes": 1,
+     "start": 0,
+     "end": 8,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 1,
+     "video_quantities": [],
+     "result": 1
+    },
+    {
+     "estimate": 1,
+     "video_quantities": [
+      1.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "a hr",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 0,
+     "end": 4,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "hundred and twenty minutes",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "v2.5 min",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "abc30 min",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "30 minutesx",
+   "spans": [],
+   "stated_estimate": [
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "30 minute's",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1,500 min",
+   "spans": [
+    {
+     "minutes": 500,
+     "start": 2,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 500,
+     "video_quantities": [],
+     "result": 500
+    },
+    {
+     "estimate": 500,
+     "video_quantities": [
+      500.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1,5 h",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 5,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "about 40 min of video",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 6,
+     "end": 12,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "40 min long",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 0,
+     "end": 6,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "40 min-long video",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 0,
+     "end": 6,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "40 min bacha hai",
+   "spans": [
+    {
+     "minutes": 40,
+     "start": 0,
+     "end": 6,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "10 min ki recording",
+   "spans": [
+    {
+     "minutes": 10,
+     "start": 0,
+     "end": 6,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 10,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 10,
+     "video_quantities": [
+      10.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "25 min का वीडियो",
+   "spans": [
+    {
+     "minutes": 25,
+     "start": 0,
+     "end": 6,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 25,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 25,
+     "video_quantities": [
+      25.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "वीडियो 30 मिनट",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 7,
+     "end": 14,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "lecture hai 45 min",
+   "spans": [
+    {
+     "minutes": 45,
+     "start": 12,
+     "end": 18,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 45,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 45,
+     "video_quantities": [
+      45.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "lectures: around 20 min",
+   "spans": [
+    {
+     "minutes": 20,
+     "start": 17,
+     "end": 23,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 20,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 20,
+     "video_quantities": [
+      20.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "tutorial length about 15 min",
+   "spans": [
+    {
+     "minutes": 15,
+     "start": 22,
+     "end": 28,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 15,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 15,
+     "video_quantities": [
+      15.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "video, 30 min",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 7,
+     "end": 13,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "30 min to watch video",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 6,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "30 min mein video",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 6,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "recording is 1 hour 20",
+   "spans": [
+    {
+     "minutes": 80,
+     "start": 13,
+     "end": 22,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 80,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 80,
+     "video_quantities": [
+      80.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1h30, then 20 min",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 4,
+     "material": false
+    },
+    {
+     "minutes": 20,
+     "start": 11,
+     "end": 17,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 20,
+     "video_quantities": [],
+     "result": 20
+    },
+    {
+     "estimate": 20,
+     "video_quantities": [
+      20.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1h30 problems",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 0,
+     "end": 2,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1 ghanta 30 lagenge",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1 ghanta 30 lagegi",
+   "spans": [
+    {
+     "minutes": 90,
+     "start": 0,
+     "end": 11,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 90,
+     "video_quantities": [],
+     "result": 90
+    },
+    {
+     "estimate": 90,
+     "video_quantities": [
+      90.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1 hour 75",
+   "spans": [
+    {
+     "minutes": 60,
+     "start": 0,
+     "end": 6,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 60,
+     "video_quantities": [],
+     "result": 60
+    },
+    {
+     "estimate": 60,
+     "video_quantities": [
+      60.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "1 hour 05",
+   "spans": [
+    {
+     "minutes": 65,
+     "start": 0,
+     "end": 9,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 65,
+     "video_quantities": [],
+     "result": 65
+    },
+    {
+     "estimate": 65,
+     "video_quantities": [
+      65.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "2 hours 45!",
+   "spans": [
+    {
+     "minutes": 165,
+     "start": 0,
+     "end": 10,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 165,
+     "video_quantities": [],
+     "result": 165
+    },
+    {
+     "estimate": 165,
+     "video_quantities": [
+      165.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "(30 min)",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 1,
+     "end": 7,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "30min.",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 5,
+     "material": false
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
+   "text": "30 min, 40 min video",
+   "spans": [
+    {
+     "minutes": 30,
+     "start": 0,
+     "end": 6,
+     "material": false
+    },
+    {
+     "minutes": 40,
+     "start": 8,
+     "end": 14,
+     "material": true
+    }
+   ],
+   "stated_estimate": [
+    {
+     "estimate": 30,
+     "video_quantities": [],
+     "result": 30
+    },
+    {
+     "estimate": 30,
+     "video_quantities": [
+      30.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 40,
+     "video_quantities": [
+      40.0
+     ],
+     "result": null
+    },
+    {
+     "estimate": null,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [],
+     "result": null
+    },
+    {
+     "estimate": 7,
+     "video_quantities": [
+      7.0
+     ],
+     "result": null
+    }
+   ]
+  }
+ ],
+ "strip_unsaid": [
+  {
+   "title": "Graphs",
+   "text": "",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs",
+   "text": "graphs",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs",
+   "text": "graphs 90 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs",
+   "text": "graphs 25 min video",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs",
+   "text": "40 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs",
+   "text": "2 ghante",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs",
+   "text": "२० मिनट",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs",
+   "text": "half an hour of trees",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs",
+   "text": "video 25 min, I need 40 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs 90 min",
+   "text": "",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs 90 min",
+   "text": "graphs",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs 90 min",
+   "text": "graphs 90 min",
+   "result": "Graphs 90 min"
+  },
+  {
+   "title": "Graphs 90 min",
+   "text": "graphs 25 min video",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs 90 min",
+   "text": "40 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs 90 min",
+   "text": "2 ghante",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs 90 min",
+   "text": "२० मिनट",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs 90 min",
+   "text": "half an hour of trees",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs 90 min",
+   "text": "video 25 min, I need 40 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs (90 min)",
+   "text": "",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs (90 min)",
+   "text": "graphs",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs (90 min)",
+   "text": "graphs 90 min",
+   "result": "Graphs (90 min)"
+  },
+  {
+   "title": "Graphs (90 min)",
+   "text": "graphs 25 min video",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs (90 min)",
+   "text": "40 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs (90 min)",
+   "text": "2 ghante",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs (90 min)",
+   "text": "२० मिनट",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs (90 min)",
+   "text": "half an hour of trees",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs (90 min)",
+   "text": "video 25 min, I need 40 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs [about 90 min]",
+   "text": "",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs [about 90 min]",
+   "text": "graphs",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs [about 90 min]",
+   "text": "graphs 90 min",
+   "result": "Graphs [about 90 min]"
+  },
+  {
+   "title": "Graphs [about 90 min]",
+   "text": "graphs 25 min video",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs [about 90 min]",
+   "text": "40 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs [about 90 min]",
+   "text": "2 ghante",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs [about 90 min]",
+   "text": "२० मिनट",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs [about 90 min]",
+   "text": "half an hour of trees",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs [about 90 min]",
+   "text": "video 25 min, I need 40 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs for 90 min",
+   "text": "",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs for 90 min",
+   "text": "graphs",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs for 90 min",
+   "text": "graphs 90 min",
+   "result": "Graphs for 90 min"
+  },
+  {
+   "title": "Graphs for 90 min",
+   "text": "graphs 25 min video",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs for 90 min",
+   "text": "40 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs for 90 min",
+   "text": "2 ghante",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs for 90 min",
+   "text": "२० मिनट",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs for 90 min",
+   "text": "half an hour of trees",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs for 90 min",
+   "text": "video 25 min, I need 40 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs - 90 min",
+   "text": "",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs - 90 min",
+   "text": "graphs",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs - 90 min",
+   "text": "graphs 90 min",
+   "result": "Graphs - 90 min"
+  },
+  {
+   "title": "Graphs - 90 min",
+   "text": "graphs 25 min video",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs - 90 min",
+   "text": "40 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs - 90 min",
+   "text": "2 ghante",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs - 90 min",
+   "text": "२० मिनट",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs - 90 min",
+   "text": "half an hour of trees",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs - 90 min",
+   "text": "video 25 min, I need 40 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs ~90 min",
+   "text": "",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs ~90 min",
+   "text": "graphs",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs ~90 min",
+   "text": "graphs 90 min",
+   "result": "Graphs ~90 min"
+  },
+  {
+   "title": "Graphs ~90 min",
+   "text": "graphs 25 min video",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs ~90 min",
+   "text": "40 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs ~90 min",
+   "text": "2 ghante",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs ~90 min",
+   "text": "२० मिनट",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs ~90 min",
+   "text": "half an hour of trees",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs ~90 min",
+   "text": "video 25 min, I need 40 min",
+   "result": "Graphs"
+  },
+  {
+   "title": "Graphs: approx. 2 hours",
+   "text": "",
+   "result": "Graphs: approx."
+  },
+  {
+   "title": "Graphs: approx. 2 hours",
+   "text": "graphs",
+   "result": "Graphs: approx."
+  },
+  {
+   "title": "Graphs: approx. 2 hours",
+   "text": "graphs 90 min",
+   "result": "Graphs: approx."
+  },
+  {
+   "title": "Graphs: approx. 2 hours",
+   "text": "graphs 25 min video",
+   "result": "Graphs: approx."
+  },
+  {
+   "title": "Graphs: approx. 2 hours",
+   "text": "40 min",
+   "result": "Graphs: approx."
+  },
+  {
+   "title": "Graphs: approx. 2 hours",
+   "text": "2 ghante",
+   "result": "Graphs: approx. 2 hours"
+  },
+  {
+   "title": "Graphs: approx. 2 hours",
+   "text": "२० मिनट",
+   "result": "Graphs: approx."
+  },
+  {
+   "title": "Graphs: approx. 2 hours",
+   "text": "half an hour of trees",
+   "result": "Graphs: approx."
+  },
+  {
+   "title": "Graphs: approx. 2 hours",
+   "text": "video 25 min, I need 40 min",
+   "result": "Graphs: approx."
+  },
+  {
+   "title": "90 min",
+   "text": "",
+   "result": ""
+  },
+  {
+   "title": "90 min",
+   "text": "graphs",
+   "result": ""
+  },
+  {
+   "title": "90 min",
+   "text": "graphs 90 min",
+   "result": "90 min"
+  },
+  {
+   "title": "90 min",
+   "text": "graphs 25 min video",
+   "result": ""
+  },
+  {
+   "title": "90 min",
+   "text": "40 min",
+   "result": ""
+  },
+  {
+   "title": "90 min",
+   "text": "2 ghante",
+   "result": ""
+  },
+  {
+   "title": "90 min",
+   "text": "२० मिनट",
+   "result": ""
+  },
+  {
+   "title": "90 min",
+   "text": "half an hour of trees",
+   "result": ""
+  },
+  {
+   "title": "90 min",
+   "text": "video 25 min, I need 40 min",
+   "result": ""
+  },
+  {
+   "title": "(1h30)",
+   "text": "",
+   "result": ""
+  },
+  {
+   "title": "(1h30)",
+   "text": "graphs",
+   "result": ""
+  },
+  {
+   "title": "(1h30)",
+   "text": "graphs 90 min",
+   "result": "(1h30)"
+  },
+  {
+   "title": "(1h30)",
+   "text": "graphs 25 min video",
+   "result": ""
+  },
+  {
+   "title": "(1h30)",
+   "text": "40 min",
+   "result": ""
+  },
+  {
+   "title": "(1h30)",
+   "text": "2 ghante",
+   "result": ""
+  },
+  {
+   "title": "(1h30)",
+   "text": "२० मिनट",
+   "result": ""
+  },
+  {
+   "title": "(1h30)",
+   "text": "half an hour of trees",
+   "result": ""
+  },
+  {
+   "title": "(1h30)",
+   "text": "video 25 min, I need 40 min",
+   "result": ""
+  },
+  {
+   "title": "Read for 30 min in the library",
+   "text": "",
+   "result": "Read for in the library"
+  },
+  {
+   "title": "Read for 30 min in the library",
+   "text": "graphs",
+   "result": "Read for in the library"
+  },
+  {
+   "title": "Read for 30 min in the library",
+   "text": "graphs 90 min",
+   "result": "Read for in the library"
+  },
+  {
+   "title": "Read for 30 min in the library",
+   "text": "graphs 25 min video",
+   "result": "Read for in the library"
+  },
+  {
+   "title": "Read for 30 min in the library",
+   "text": "40 min",
+   "result": "Read for in the library"
+  },
+  {
+   "title": "Read for 30 min in the library",
+   "text": "2 ghante",
+   "result": "Read for in the library"
+  },
+  {
+   "title": "Read for 30 min in the library",
+   "text": "२० मिनट",
+   "result": "Read for in the library"
+  },
+  {
+   "title": "Read for 30 min in the library",
+   "text": "half an hour of trees",
+   "result": "Read for 30 min in the library"
+  },
+  {
+   "title": "Read for 30 min in the library",
+   "text": "video 25 min, I need 40 min",
+   "result": "Read for in the library"
+  },
+  {
+   "title": "30 min of graphs",
+   "text": "",
+   "result": "of graphs"
+  },
+  {
+   "title": "30 min of graphs",
+   "text": "graphs",
+   "result": "of graphs"
+  },
+  {
+   "title": "30 min of graphs",
+   "text": "graphs 90 min",
+   "result": "of graphs"
+  },
+  {
+   "title": "30 min of graphs",
+   "text": "graphs 25 min video",
+   "result": "of graphs"
+  },
+  {
+   "title": "30 min of graphs",
+   "text": "40 min",
+   "result": "of graphs"
+  },
+  {
+   "title": "30 min of graphs",
+   "text": "2 ghante",
+   "result": "of graphs"
+  },
+  {
+   "title": "30 min of graphs",
+   "text": "२० मिनट",
+   "result": "of graphs"
+  },
+  {
+   "title": "30 min of graphs",
+   "text": "half an hour of trees",
+   "result": "30 min of graphs"
+  },
+  {
+   "title": "30 min of graphs",
+   "text": "video 25 min, I need 40 min",
+   "result": "of graphs"
+  },
+  {
+   "title": "Video 25 min, notes 10 min",
+   "text": "",
+   "result": "Video , notes"
+  },
+  {
+   "title": "Video 25 min, notes 10 min",
+   "text": "graphs",
+   "result": "Video , notes"
+  },
+  {
+   "title": "Video 25 min, notes 10 min",
+   "text": "graphs 90 min",
+   "result": "Video , notes"
+  },
+  {
+   "title": "Video 25 min, notes 10 min",
+   "text": "graphs 25 min video",
+   "result": "Video 25 min, notes"
+  },
+  {
+   "title": "Video 25 min, notes 10 min",
+   "text": "40 min",
+   "result": "Video , notes"
+  },
+  {
+   "title": "Video 25 min, notes 10 min",
+   "text": "2 ghante",
+   "result": "Video , notes"
+  },
+  {
+   "title": "Video 25 min, notes 10 min",
+   "text": "२० मिनट",
+   "result": "Video , notes"
+  },
+  {
+   "title": "Video 25 min, notes 10 min",
+   "text": "half an hour of trees",
+   "result": "Video , notes"
+  },
+  {
+   "title": "Video 25 min, notes 10 min",
+   "text": "video 25 min, I need 40 min",
+   "result": "Video 25 min, notes"
+  },
+  {
+   "title": "DSA | around 45 mins",
+   "text": "",
+   "result": "DSA"
+  },
+  {
+   "title": "DSA | around 45 mins",
+   "text": "graphs",
+   "result": "DSA"
+  },
+  {
+   "title": "DSA | around 45 mins",
+   "text": "graphs 90 min",
+   "result": "DSA"
+  },
+  {
+   "title": "DSA | around 45 mins",
+   "text": "graphs 25 min video",
+   "result": "DSA"
+  },
+  {
+   "title": "DSA | around 45 mins",
+   "text": "40 min",
+   "result": "DSA"
+  },
+  {
+   "title": "DSA | around 45 mins",
+   "text": "2 ghante",
+   "result": "DSA"
+  },
+  {
+   "title": "DSA | around 45 mins",
+   "text": "२० मिनट",
+   "result": "DSA"
+  },
+  {
+   "title": "DSA | around 45 mins",
+   "text": "half an hour of trees",
+   "result": "DSA"
+  },
+  {
+   "title": "DSA | around 45 mins",
+   "text": "video 25 min, I need 40 min",
+   "result": "DSA"
+  },
+  {
+   "title": "ग्राफ़ (२० मिनट)",
+   "text": "",
+   "result": "ग्राफ़"
+  },
+  {
+   "title": "ग्राफ़ (२० मिनट)",
+   "text": "graphs",
+   "result": "ग्राफ़"
+  },
+  {
+   "title": "ग्राफ़ (२० मिनट)",
+   "text": "graphs 90 min",
+   "result": "ग्राफ़"
+  },
+  {
+   "title": "ग्राफ़ (२० मिनट)",
+   "text": "graphs 25 min video",
+   "result": "ग्राफ़"
+  },
+  {
+   "title": "ग्राफ़ (२० मिनट)",
+   "text": "40 min",
+   "result": "ग्राफ़"
+  },
+  {
+   "title": "ग्राफ़ (२० मिनट)",
+   "text": "2 ghante",
+   "result": "ग्राफ़"
+  },
+  {
+   "title": "ग्राफ़ (२० मिनट)",
+   "text": "२० मिनट",
+   "result": "ग्राफ़ (२० मिनट)"
+  },
+  {
+   "title": "ग्राफ़ (२० मिनट)",
+   "text": "half an hour of trees",
+   "result": "ग्राफ़"
+  },
+  {
+   "title": "ग्राफ़ (२० मिनट)",
+   "text": "video 25 min, I need 40 min",
+   "result": "ग्राफ़"
+  },
+  {
+   "title": "Trees, about half an hour",
+   "text": "",
+   "result": "Trees"
+  },
+  {
+   "title": "Trees, about half an hour",
+   "text": "graphs",
+   "result": "Trees"
+  },
+  {
+   "title": "Trees, about half an hour",
+   "text": "graphs 90 min",
+   "result": "Trees"
+  },
+  {
+   "title": "Trees, about half an hour",
+   "text": "graphs 25 min video",
+   "result": "Trees"
+  },
+  {
+   "title": "Trees, about half an hour",
+   "text": "40 min",
+   "result": "Trees"
+  },
+  {
+   "title": "Trees, about half an hour",
+   "text": "2 ghante",
+   "result": "Trees"
+  },
+  {
+   "title": "Trees, about half an hour",
+   "text": "२० मिनट",
+   "result": "Trees"
+  },
+  {
+   "title": "Trees, about half an hour",
+   "text": "half an hour of trees",
+   "result": "Trees, about half an hour"
+  },
+  {
+   "title": "Trees, about half an hour",
+   "text": "video 25 min, I need 40 min",
+   "result": "Trees"
+  },
+  {
+   "title": "Backtracking Video 2 + 2 problems (90 min)",
+   "text": "",
+   "result": "Backtracking Video 2 + 2 problems"
+  },
+  {
+   "title": "Backtracking Video 2 + 2 problems (90 min)",
+   "text": "graphs",
+   "result": "Backtracking Video 2 + 2 problems"
+  },
+  {
+   "title": "Backtracking Video 2 + 2 problems (90 min)",
+   "text": "graphs 90 min",
+   "result": "Backtracking Video 2 + 2 problems (90 min)"
+  },
+  {
+   "title": "Backtracking Video 2 + 2 problems (90 min)",
+   "text": "graphs 25 min video",
+   "result": "Backtracking Video 2 + 2 problems"
+  },
+  {
+   "title": "Backtracking Video 2 + 2 problems (90 min)",
+   "text": "40 min",
+   "result": "Backtracking Video 2 + 2 problems"
+  },
+  {
+   "title": "Backtracking Video 2 + 2 problems (90 min)",
+   "text": "2 ghante",
+   "result": "Backtracking Video 2 + 2 problems"
+  },
+  {
+   "title": "Backtracking Video 2 + 2 problems (90 min)",
+   "text": "२० मिनट",
+   "result": "Backtracking Video 2 + 2 problems"
+  },
+  {
+   "title": "Backtracking Video 2 + 2 problems (90 min)",
+   "text": "half an hour of trees",
+   "result": "Backtracking Video 2 + 2 problems"
+  },
+  {
+   "title": "Backtracking Video 2 + 2 problems (90 min)",
+   "text": "video 25 min, I need 40 min",
+   "result": "Backtracking Video 2 + 2 problems"
+  },
+  {
+   "title": "Watch 25 min video for 40 min",
+   "text": "",
+   "result": "Watch video"
+  },
+  {
+   "title": "Watch 25 min video for 40 min",
+   "text": "graphs",
+   "result": "Watch video"
+  },
+  {
+   "title": "Watch 25 min video for 40 min",
+   "text": "graphs 90 min",
+   "result": "Watch video"
+  },
+  {
+   "title": "Watch 25 min video for 40 min",
+   "text": "graphs 25 min video",
+   "result": "Watch 25 min video"
+  },
+  {
+   "title": "Watch 25 min video for 40 min",
+   "text": "40 min",
+   "result": "Watch video for 40 min"
+  },
+  {
+   "title": "Watch 25 min video for 40 min",
+   "text": "2 ghante",
+   "result": "Watch video"
+  },
+  {
+   "title": "Watch 25 min video for 40 min",
+   "text": "२० मिनट",
+   "result": "Watch video"
+  },
+  {
+   "title": "Watch 25 min video for 40 min",
+   "text": "half an hour of trees",
+   "result": "Watch video"
+  },
+  {
+   "title": "Watch 25 min video for 40 min",
+   "text": "video 25 min, I need 40 min",
+   "result": "Watch 25 min video for 40 min"
+  }
+ ],
+ "fastpath": [
+  {
+   "text": "start",
+   "command": "start"
+  },
+  {
+   "text": "START",
+   "command": "start"
+  },
+  {
+   "text": "Start.",
+   "command": "start"
+  },
+  {
+   "text": "shuru",
+   "command": "start"
+  },
+  {
+   "text": "शुरू",
+   "command": "start"
+  },
+  {
+   "text": "break",
+   "command": "pause"
+  },
+  {
+   "text": "Break!",
+   "command": "pause"
+  },
+  {
+   "text": "pause",
+   "command": "pause"
+  },
+  {
+   "text": "ruko",
+   "command": "pause"
+  },
+  {
+   "text": "रुको",
+   "command": "pause"
+  },
+  {
+   "text": "back",
+   "command": "resume"
+  },
+  {
+   "text": "  back. ",
+   "command": "resume"
+  },
+  {
+   "text": "resume",
+   "command": "resume"
+  },
+  {
+   "text": "done",
+   "command": "done"
+  },
+  {
+   "text": "Done!",
+   "command": "done"
+  },
+  {
+   "text": "stop",
+   "command": "done"
+  },
+  {
+   "text": "ho gaya",
+   "command": "done"
+  },
+  {
+   "text": "HO  GAYA",
+   "command": "done"
+  },
+  {
+   "text": "hogaya",
+   "command": "done"
+  },
+  {
+   "text": "हो गया",
+   "command": "done"
+  },
+  {
+   "text": "हो गया।",
+   "command": "done"
+  },
+  {
+   "text": "stuck",
+   "command": "stuck"
+  },
+  {
+   "text": "Stuck?",
+   "command": "stuck"
+  },
+  {
+   "text": "partly",
+   "command": "partly"
+  },
+  {
+   "text": "undo",
+   "command": "undo"
+  },
+  {
+   "text": "Undo,",
+   "command": "undo"
+  },
+  {
+   "text": "today",
+   "command": "today"
+  },
+  {
+   "text": "start video 2, 30 min",
+   "command": null
+  },
+  {
+   "text": "30 min break",
+   "command": null
+  },
+  {
+   "text": "I'm done with graphs, 40 min guess",
+   "command": null
+  },
+  {
+   "text": "",
+   "command": null
+  },
+  {
+   "text": "...",
+   "command": null
+  },
+  {
+   "text": "start start",
+   "command": null
+  },
+  {
+   "text": "startt",
+   "command": null
+  },
+  {
+   "text": "s.t.a.r.t",
+   "command": "start"
+  },
+  {
+   "text": "ＳＴＡＲＴ",
+   "command": null
+  },
+  {
+   "text": "start\n",
+   "command": "start"
+  },
+  {
+   "text": "done;",
+   "command": null
+  }
+ ]
+}

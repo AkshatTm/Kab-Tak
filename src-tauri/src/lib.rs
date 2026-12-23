@@ -23,7 +23,6 @@ pub fn run() {
         ])
         .build(),
     )
-    .plugin(tauri_plugin_shell::init())
     .plugin(tauri_plugin_notification::init())
     .manage(backend::Backend::new())
     .manage(idle::Threshold::default())

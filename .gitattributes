@@ -1,1 +1,5 @@
 ui/src/api/*.json text eol=lf
+backend/migrations/*.sql text eol=lf
+backend/prompts/*.md text eol=lf
+backend/tests/golden/** text eol=lf
+config/llm.toml text eol=lf

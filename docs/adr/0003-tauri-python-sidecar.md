@@ -1,6 +1,6 @@
 # ADR 0003 — Tauri 2 shell + Python FastAPI sidecar
 
-**Status:** Accepted · 2026-11-22
+**Status:** Superseded by [ADR 0006](0006-rust-backend.md) · accepted 2026-11-22
 
 ## Context
 Need a small, fast Windows desktop app with tray, notifications and an always-on-top mini window, while

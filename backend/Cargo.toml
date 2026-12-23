@@ -1,0 +1,32 @@
+[package]
+name = "kabtak-backend"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+
+[dependencies]
+axum = "0.8"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+csv = "1.4"
+dotenvy = "0.15"
+fancy-regex = "0.22"
+getrandom = "0.4"
+log = "0.4"
+rusqlite = { version = "0.44", features = ["backup", "bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+subtle = "2.6"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+toml = "1"
+ureq = { version = "3", features = ["win-system-proxy"] }
+uuid = { version = "1", features = ["v4"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Credentials"] }
+
+[dev-dependencies]
+jsonschema = { version = "0.67", default-features = false }
+proptest = "1"
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }

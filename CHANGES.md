@@ -2,6 +2,11 @@
 
 One entry per change to SPEC.md: what changed and why. Newest first.
 
+## 2026-12-23 — Rust backend
+- SPEC §2.1–§2.3: the Python sidecar is replaced by a Rust backend inside the Tauri process (ADR 0006, owner's request: Rust and TypeScript only). No handshake, restart schedule or PyInstaller bundle; a startup failure is shown in the UI.
+- SPEC §2.2: `openapi.json` is the hand-edited contract the server is tested against.
+- SPEC §2.4, §3.1, §3.2, §3.4: prompt path and library names. The HTTP API, data and model maths are unchanged.
+
 ## 2026-12-23 — S10: retro log, idle detection, export
 - SPEC §2.4: `retro_log` is handled with a card. §3.3: `POST /tasks/retro` body, `pause` takes `idle`, `GET /settings` returns the idle threshold.
 - SPEC §1.5 F16, §3.1: `idle_after_min` setting (default 10).
