@@ -137,7 +137,7 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
 2. **LLM path:** everything else goes to the parser with the system prompt in `chat/prompts/parse_task.md`,
    the list of categories and part types, and up to 10 recent correction examples (few-shot from the user's own fixes).
 3. Output is an **intent**: `create_task | update_task | stop_with_outcome | retro_log | plan_check | question | unknown`.
-S2 handles `create_task`, `question` and `unknown`; the other intents are recognised and answered "not available yet".
+`create_task`, `question`, `unknown` and `plan_check` are handled; the other intents are recognised and answered "not available yet". For `plan_check` the parser lists the tasks with the user's own guesses; nothing is saved and the list opens on the Plan screen, where the user enters the available time.
 4. Anything that creates or changes data is shown as a card and needs confirmation (except fast-path timer commands).
 
 ### 2.5 Timer state machine
@@ -160,7 +160,7 @@ stop − first start.
 | `predictions` | id, task_id, model_level (`A/B/C`), model_version, point_min, low_min, high_min, shown (bool), created_at |
 | `corrections` | id, raw_text, llm_output_json, corrected_json, created_at — used as few-shot examples |
 | `llm_calls` | id, provider, model, latency_ms, ok, error, prompt_tokens, completion_tokens, created_at |
-| `settings` | key, value_json. Keys so far: `day_starts_at` (`"04:00"`), `installed_at` (UTC ISO, written at first DB init), `last_seen_at` (heartbeat, once a minute), `activity_gap` (`{from, to}` of the gap still to be answered), and, optional with a default in code, `observation_days` (7), `observation_min_done` (5), `shrinkage_k` (3), `half_life_days` (21) |
+| `settings` | key, value_json. Keys so far: `day_starts_at` (`"04:00"`), `installed_at` (UTC ISO, written at first DB init), `last_seen_at` (heartbeat, once a minute), `activity_gap` (`{from, to}` of the gap still to be answered), and, optional with a default in code, `observation_days` (7), `observation_min_done` (5), `shrinkage_k` (3), `half_life_days` (21), `transition_buffer_min` (5) |
 | `events` | id, task_id (nullable), type, payload_json, created_at — append-only audit log. Includes `stop_requested` (`{at}`) and `stop_kept` |
 
 Seed part types: `video_watch (content_min)`, `read_theory (units|pages)`, `handwrite_code (problems)`,
@@ -215,7 +215,7 @@ Seed categories: `DSA`, `Theory subject`, `Assignment`, `Project coding`, `Admin
 | `GET /tasks/running` | current running task (for recovery + mini timer) |
 | `GET /calibration` | `{min_done, observing_until, categories[]}`; each category has `category_id, name, done_count, mode` (`observation`/`prediction`), `multiplier` (null in observation) and `recent` (its newest 5 finished tasks: `task_id, title, estimate_min, active_min`). Content rates arrive with Level B |
 | `GET /insights?range=7d|30d|all` | metrics for the insights screen |
-| `POST /plan/check` | `{tasks[], available_min}` → realistic total, P(fit), drop suggestions |
+| `POST /plan/check` | `{tasks: [{estimate_min, category_id?, tentative?, low_priority?}], available_min}` → `{median_min, p80_min, p_fit, buffer_min, face_value, drop, after}`; `face_value` and `drop` are positions in `tasks`, `after` is the totals without the dropped tasks. Saves nothing |
 | `GET /export?format=json|csv` | full export |
 | `GET/PUT /settings` | thresholds, API keys status (never return keys), categories |
 
@@ -270,6 +270,10 @@ Notation: `E` = user estimate (min), `A` = actual active minutes, `r = ln(A / E)
 - Add a transition buffer per task switch (setting, default 5 min).
 - Output: median and 80th-percentile total, `P(total ≤ available)`, and a drop suggestion ranked by
   (low priority, widest interval).
+- ε and `P` come from Level A; draws are seeded, so the same input gives the same answer. Tentative tasks are excluded. The buffer is counted n − 1 times.
+- Observation mode (§1.4): a task whose category is in observation, or that has no category, is counted at the user's own guess with no spread, and the screen says which. No calibrated number is used for it.
+- Drop suggestion: only when P(fit) < 80%. Tasks leave in rank order (equal widths: longest first) until it reaches 80% or one task is left; none is suggested if the chance does not improve.
+- Plan checks are aggregates with no task, so no `predictions` row is stored.
 
 ---
 

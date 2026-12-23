@@ -2,6 +2,11 @@
 
 One entry per change to SPEC.md: what changed and why. Newest first.
 
+## 2026-12-23 — S9: plan check
+- SPEC §2.4: `plan_check` lists the tasks and opens the Plan screen.
+- SPEC §3.3: request and response of `POST /plan/check`.
+- SPEC §3.1/§3.4: `transition_buffer_min`; observation categories count at the user's own guess so no calibrated number leaks; drop rule; plan checks are not stored.
+
 ## 2026-12-23 — S6: guess-first reveal
 - SPEC §3.3/§3.4: `POST /tasks` answers with `reveal` in prediction mode; `shown` is true only then.
 - SPEC §3.4: the range always contains the point, so `model_version` is now `levelA-v2`.
