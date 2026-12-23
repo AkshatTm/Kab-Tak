@@ -25,7 +25,6 @@ export default function IdlePrompt({ hidden }: { hidden?: boolean }) {
   const [idle, setIdle] = useState<Idle | null>(null)
   const [working, setWorking] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
-  if (hidden && idle) setIdle(null)
 
   useEffect(() => {
     if (settings) void setIdleThreshold(settings.idle_after_min)

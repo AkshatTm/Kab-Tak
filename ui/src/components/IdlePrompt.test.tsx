@@ -1,4 +1,5 @@
-import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { fakeBackend, taskOut } from '../testApi'
 import { renderWithClient } from '../testRender'
@@ -101,4 +102,24 @@ it('says so when the pause is refused', async () => {
   await screen.findByRole('button', { name: /discard/i })
   click(/discard/i)
   expect(await screen.findByRole('alert')).toHaveTextContent('answer first')
+})
+
+it('keeps the question while recovery has the screen, and asks once it is answered', async () => {
+  fakeBackend({
+    'GET /api/settings': () => Response.json({ idle_after_min: 7 }),
+    'GET /api/tasks/current': () => Response.json(taskOut()),
+  })
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  const at = (hidden: boolean) => (
+    <QueryClientProvider client={client}>
+      <IdlePrompt hidden={hidden} />
+    </QueryClientProvider>
+  )
+  const view = render(at(false))
+  await goIdle()
+  await screen.findByRole('button', { name: /keep it/i })
+  view.rerender(at(true))
+  expect(screen.queryByRole('button', { name: /keep it/i })).not.toBeInTheDocument()
+  view.rerender(at(false))
+  expect(screen.getByRole('button', { name: /keep it/i })).toBeInTheDocument()
 })

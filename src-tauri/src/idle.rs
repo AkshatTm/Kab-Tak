@@ -4,7 +4,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use tauri::{AppHandle, Emitter, Manager, State};
 
 const POLL: Duration = Duration::from_secs(5);
-const SLEPT: Duration = Duration::from_secs(60);
+const SLEPT: Duration = Duration::from_secs(300);
 
 #[derive(Default)]
 pub struct Threshold(AtomicU64);
@@ -104,6 +104,11 @@ mod tests {
     assert!(!step(&mut watch, 3605));
     assert!(!step(&mut watch, 1));
     assert!(step(&mut watch, 600));
+  }
+
+  #[test]
+  fn a_sleep_too_short_for_recovery_still_asks() {
+    assert!(Watch::default().step(LIMIT, LIMIT, Duration::from_secs(200)));
   }
 
   #[test]
