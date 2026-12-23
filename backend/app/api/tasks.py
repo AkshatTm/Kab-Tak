@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from app.api.schemas import (
     CategoryOut,
     ConflictOut,
+    CreatedTaskOut,
     ErrorOut,
     PartTypeOut,
     RecoveryOut,
@@ -39,8 +40,9 @@ ERR: dict[int | str, dict[str, Any]] = {
 
 
 @router.post("/tasks", status_code=201)
-def create_task(body: TaskCreate, svc: Svc) -> TaskOut:
-    return TaskOut.of(svc.create_task(body))
+def create_task(body: TaskCreate, svc: Svc) -> CreatedTaskOut:
+    view = svc.create_task(body)
+    return CreatedTaskOut(**TaskOut.of(view).model_dump(), reveal=view.reveal)
 
 
 @router.get("/tasks")

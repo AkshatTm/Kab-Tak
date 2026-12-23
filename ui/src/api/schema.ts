@@ -414,6 +414,51 @@ export interface components {
             /** Id */
             id: string;
         };
+        /** CreatedTaskOut */
+        CreatedTaskOut: {
+            /** Active Min */
+            active_min: number | null;
+            /** Category Id */
+            category_id: string | null;
+            /** Closed Min */
+            closed_min: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Estimate Min */
+            estimate_min: number | null;
+            /** Familiarity */
+            familiarity: string | null;
+            /** Id */
+            id: string;
+            /** Open Session Start */
+            open_session_start: string | null;
+            /** Outcome */
+            outcome: string | null;
+            /** Parts */
+            parts: components["schemas"]["PartOut"][];
+            /** Raw Text */
+            raw_text: string | null;
+            reveal: components["schemas"]["RevealOut"] | null;
+            /** Source */
+            source: string;
+            /** Started At */
+            started_at: string | null;
+            /** Status */
+            status: string;
+            /** Stop Requested At */
+            stop_requested_at: string | null;
+            /** Stopped At */
+            stopped_at: string | null;
+            /** Tentative */
+            tentative: boolean;
+            /** Title */
+            title: string;
+            /** Wall Min */
+            wall_min: number | null;
+        };
         /** ErrorOut */
         ErrorOut: {
             /** Detail */
@@ -530,6 +575,21 @@ export interface components {
              */
             suggested_at: string;
             task: components["schemas"]["TaskOut"];
+        };
+        /** RevealOut */
+        RevealOut: {
+            /** Category */
+            category: string;
+            /** Done Count */
+            done_count: number;
+            /** High Min */
+            high_min: number;
+            /** Low Min */
+            low_min: number;
+            /** Point Min */
+            point_min: number;
+            /** Recent */
+            recent: components["schemas"]["RecentOut"][];
         };
         /** StopIn */
         StopIn: {
@@ -906,7 +966,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TaskOut"];
+                    "application/json": components["schemas"]["CreatedTaskOut"];
                 };
             };
             /** @description Validation Error */

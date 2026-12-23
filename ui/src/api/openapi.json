@@ -340,6 +340,205 @@
         "title": "CorrectionOut",
         "type": "object"
       },
+      "CreatedTaskOut": {
+        "properties": {
+          "active_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Min"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "closed_min": {
+            "title": "Closed Min",
+            "type": "number"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "estimate_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate Min"
+          },
+          "familiarity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Familiarity"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "open_session_start": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Open Session Start"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/PartOut"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "raw_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Text"
+          },
+          "reveal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RevealOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "stop_requested_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop Requested At"
+          },
+          "stopped_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stopped At"
+          },
+          "tentative": {
+            "title": "Tentative",
+            "type": "boolean"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "wall_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wall Min"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "raw_text",
+          "category_id",
+          "estimate_min",
+          "status",
+          "outcome",
+          "tentative",
+          "familiarity",
+          "source",
+          "created_at",
+          "started_at",
+          "stopped_at",
+          "active_min",
+          "wall_min",
+          "parts",
+          "open_session_start",
+          "closed_min",
+          "stop_requested_at",
+          "reveal"
+        ],
+        "title": "CreatedTaskOut",
+        "type": "object"
+      },
       "ErrorOut": {
         "properties": {
           "detail": {
@@ -622,6 +821,47 @@
           "long_gap"
         ],
         "title": "RecoveryOut",
+        "type": "object"
+      },
+      "RevealOut": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "done_count": {
+            "title": "Done Count",
+            "type": "integer"
+          },
+          "high_min": {
+            "title": "High Min",
+            "type": "number"
+          },
+          "low_min": {
+            "title": "Low Min",
+            "type": "number"
+          },
+          "point_min": {
+            "title": "Point Min",
+            "type": "number"
+          },
+          "recent": {
+            "items": {
+              "$ref": "#/components/schemas/RecentOut"
+            },
+            "title": "Recent",
+            "type": "array"
+          }
+        },
+        "required": [
+          "category",
+          "point_min",
+          "low_min",
+          "high_min",
+          "done_count",
+          "recent"
+        ],
+        "title": "RevealOut",
         "type": "object"
       },
       "StopIn": {
@@ -1368,7 +1608,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TaskOut"
+                  "$ref": "#/components/schemas/CreatedTaskOut"
                 }
               }
             },

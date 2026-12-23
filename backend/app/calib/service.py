@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 from typing import Literal
 
 from pydantic import BaseModel
+from sqlalchemy import literal_column
 from sqlmodel import Session, col, select
 
 from app.calib.level_a import MODEL_VERSION, Sample, bias, forecast
@@ -20,6 +21,15 @@ class RecentOut(BaseModel):
     title: str
     estimate_min: int
     active_min: float
+
+
+class RevealOut(BaseModel):
+    category: str
+    point_min: float
+    low_min: float
+    high_min: float
+    done_count: int
+    recent: list[RecentOut]
 
 
 class CategoryProgressOut(BaseModel):
@@ -68,18 +78,38 @@ def mode(
     return "prediction"
 
 
-def calibration(s: Session, now: datetime) -> CalibrationOut:
-    days = setting(s, "observation_days", OBSERVATION_DAYS)
-    min_done = int(setting(s, "observation_min_done", MIN_DONE))
+def _rules(s: Session) -> tuple[datetime | None, float, int]:
     stored = s.get(Setting, "installed_at")
     installed = datetime.fromisoformat(stored.value_json) if stored else None
-    rows = sorted(training_tasks(s), key=lambda t: t.stopped_at or t.created_at, reverse=True)
+    days = setting(s, "observation_days", OBSERVATION_DAYS)
+    return installed, days, int(setting(s, "observation_min_done", MIN_DONE))
+
+
+def _newest_done(s: Session, category_id: str) -> list[Task]:
+    own = [t for t in training_tasks(s) if t.category_id == category_id]
+    return sorted(own, key=lambda t: t.stopped_at or t.created_at, reverse=True)
+
+
+def _recent(tasks: list[Task]) -> list[RecentOut]:
+    return [
+        RecentOut(
+            task_id=t.id,
+            title=t.title,
+            estimate_min=t.estimate_min or 0,
+            active_min=t.active_min or 0,
+        )
+        for t in tasks[:_RECENT]
+    ]
+
+
+def calibration(s: Session, now: datetime) -> CalibrationOut:
+    installed, days, min_done = _rules(s)
     train = samples(s, now)
     k = setting(s, "shrinkage_k", K)
     half_life = setting(s, "half_life_days", HALF_LIFE)
     categories = []
     for category in s.exec(select(Category).order_by(col(Category.name))).all():
-        own = [t for t in rows if t.category_id == category.id]
+        own = _newest_done(s, category.id)
         state = mode(len(own), installed, now, days, min_done)
         categories.append(
             CategoryProgressOut(
@@ -90,15 +120,7 @@ def calibration(s: Session, now: datetime) -> CalibrationOut:
                 multiplier=math.exp(bias(train, category.id, k, half_life))
                 if state == "prediction"
                 else None,
-                recent=[
-                    RecentOut(
-                        task_id=t.id,
-                        title=t.title,
-                        estimate_min=t.estimate_min or 0,
-                        active_min=t.active_min or 0,
-                    )
-                    for t in own[:_RECENT]
-                ],
+                recent=_recent(own),
             )
         )
     return CalibrationOut(
@@ -108,9 +130,39 @@ def calibration(s: Session, now: datetime) -> CalibrationOut:
     )
 
 
-def record_prediction(s: Session, task: Task, now: datetime) -> None:
+def reveal(s: Session, task_id: str) -> RevealOut | None:
+    newest = s.exec(
+        select(Prediction)
+        .where(Prediction.task_id == task_id)
+        .order_by(col(Prediction.created_at).desc(), literal_column("rowid").desc())
+    ).first()
+    task = s.get(Task, task_id)
+    if not newest or not newest.shown or not task or not task.category_id:
+        return None
+    category = s.get(Category, task.category_id)
+    own = _newest_done(s, task.category_id)
+    return RevealOut(
+        category=category.name if category else "this category",
+        point_min=newest.point_min,
+        low_min=newest.low_min,
+        high_min=newest.high_min,
+        done_count=len(own),
+        recent=_recent(own),
+    )
+
+
+def record_prediction(s: Session, task: Task, now: datetime, show: bool) -> None:
     if task.estimate_min is None or task.source == "retro":
         return
+    installed, days, min_done = _rules(s)
+    shown = (
+        show
+        and task.category_id is not None
+        and (
+            mode(len(_newest_done(s, task.category_id)), installed, now, days, min_done)
+            == "prediction"
+        )
+    )
     got = forecast(
         task.estimate_min,
         task.category_id,
@@ -126,7 +178,7 @@ def record_prediction(s: Session, task: Task, now: datetime) -> None:
             point_min=got.point_min,
             low_min=got.low_min,
             high_min=got.high_min,
-            shown=False,
+            shown=shown,
             created_at=now,
         )
     )

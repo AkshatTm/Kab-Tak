@@ -1,7 +1,7 @@
 import math
 from dataclasses import dataclass
 
-MODEL_VERSION = "levelA-v1"
+MODEL_VERSION = "levelA-v2"
 PRIOR = math.log(1.5)
 _MIN_R, _MAX_R = math.log(0.2), math.log(5)
 _POOL_BELOW = 15
@@ -88,8 +88,9 @@ def forecast(
         else (0.0, 0.0)
     )
     b = _bias(rows, category_id, k)
+    point = estimate_min * math.exp(b)
     return Forecast(
-        estimate_min * math.exp(b),
-        estimate_min * math.exp(b + low),
-        estimate_min * math.exp(b + high),
+        point,
+        min(point, estimate_min * math.exp(b + low)),
+        max(point, estimate_min * math.exp(b + high)),
     )

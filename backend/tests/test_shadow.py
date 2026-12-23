@@ -139,7 +139,7 @@ def test_a_new_task_gets_a_hidden_prediction(
     (row,) = rows(engine)[before:]
     with Session(engine) as s:
         want = forecast(30, dsa, calib.samples(s, now))
-    assert (row.task_id, row.model_level, row.model_version) == (tid, "A", "levelA-v1")
+    assert (row.task_id, row.model_level, row.model_version) == (tid, "A", "levelA-v2")
     assert row.shown is False
     assert row.created_at == now
     assert Forecast(row.point_min, row.low_min, row.high_min) == want
@@ -205,14 +205,14 @@ def test_a_retro_log_is_not_predicted(svc: TaskService, engine: Engine) -> None:
     assert rows(engine) == []
 
 
-def test_past_the_threshold_it_is_still_not_shown(
+def test_only_a_task_past_the_threshold_is_shown(
     svc: TaskService, engine: Engine, clock: FakeClock
 ) -> None:
     put(engine, "installed_at", (clock.now() - timedelta(days=30)).isoformat())
     dsa = category(engine)
     for _ in range(6):
         finished(svc, clock, dsa)
-    assert [r.shown for r in rows(engine)] == [False] * 6
+    assert [r.shown for r in rows(engine)] == [False] * 5 + [True]
 
 
 def broken(*_: Any, **__: Any) -> Forecast:
