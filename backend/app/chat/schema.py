@@ -37,6 +37,7 @@ class ParsedTask(_LlmModel):
     title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
     category: str | None = None
     estimate_min: int | None = Field(default=None, gt=0, le=MAX_ESTIMATE_MIN)
+    actual_min: int | None = Field(default=None, gt=0, le=MAX_ESTIMATE_MIN)  # retro_log only
     familiarity: Literal["new", "familiar"] | None = None
     tentative: bool = False
     parts: list[ParsedPart] = []

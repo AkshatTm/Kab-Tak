@@ -200,7 +200,7 @@ def test_question_and_unknown_reply_without_cards(engine: Engine, intent: str) -
     assert ChatService(engine, FakeCompleter(silent)).parse("hmm").reply
 
 
-@pytest.mark.parametrize("intent", ["update_task", "stop_with_outcome", "retro_log"])
+@pytest.mark.parametrize("intent", ["update_task", "stop_with_outcome"])
 def test_unsupported_intents_are_not_available_yet(engine: Engine, intent: str) -> None:
     result = ParseResult.model_validate({"intent": intent, "task": {"title": "x"}})
     response = ChatService(engine, FakeCompleter(result)).parse("something")

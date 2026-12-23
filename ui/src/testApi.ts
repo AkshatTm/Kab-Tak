@@ -47,6 +47,7 @@ export function fakeBackend(routes: Record<string, () => Response | Promise<Resp
     'GET /api/tasks/current': () => Response.json(null),
     'GET /api/tasks/recovery': () => Response.json(null),
     'GET /api/calibration': () => Response.json(calibrationOut()),
+    'GET /api/settings': () => Response.json({ idle_after_min: 10 }),
     'POST /api/tasks': () => Response.json({ id: 't1' }, { status: 201 }),
     'POST /api/corrections': () => Response.json({ id: 'c1' }, { status: 201 }),
     ...routes,

@@ -12,13 +12,13 @@ from sqlalchemy import Engine
 from sqlmodel import col, select
 
 from app.api.schemas import TaskOut
-from app.chat.durations import stated_estimate, strip_unsaid
+from app.chat.durations import find_durations, stated_estimate, strip_unsaid
 from app.chat.fastpath import Command, match
 from app.chat.schema import OutcomeParse, ParsedTask, ParseResult
 from app.db.models import Category, Correction, PartType
 from app.db.session import session_scope
 from app.timer.clock import SystemClock
-from app.timer.inputs import CompletedPart, PartIn, PauseIn, TaskCreate
+from app.timer.inputs import CompletedPart, PartIn, PauseIn, RetroCard, TaskCreate
 from app.timer.machine import InvalidTransition, Status
 from app.timer.service import AlreadyRunning, BadInput, TaskService, TaskView
 
@@ -47,6 +47,7 @@ class ChatResponse(BaseModel):
     cards: list[TaskCreate]
     parsed: bool
     parse_json: dict[str, Any] | None
+    retro_cards: list[RetroCard] = []
     # set only when intent is "command"
     command: Command | None = None
     needs: Literal["outcome", "resolve_running"] | None = None
@@ -106,17 +107,18 @@ class ChatService:
         _drop_unsaid_durations(tasks, text)
 
         intent: str = result.intent
-        if intent == "create_task" and not tasks:
+        if intent in ("create_task", "retro_log") and not tasks:
             intent = "unknown"
 
         cards: list[TaskCreate] = []
+        retro_cards: list[RetroCard] = []
         # ADR 0004: free text from the LLM must not carry a duration to the user
         question = result.clarifying_question
         if question and _TIME_UNIT.search(question):
             question = None
+        category_ids = {c.name.casefold(): c.id for c in categories}
+        part_ids = {p.key.casefold(): p.id for p in part_types}
         if intent in ("create_task", "plan_check"):
-            category_ids = {c.name.casefold(): c.id for c in categories}
-            part_ids = {p.key.casefold(): p.id for p in part_types}
             cards = [_card(t, text, category_ids, part_ids) for t in tasks]
             reply = question or "Check the card, then confirm."
             if intent == "plan_check":
@@ -125,13 +127,21 @@ class ChatService:
                     if cards
                     else "Add your tasks on the Plan tab."
                 )
+        elif intent == "retro_log":
+            retro_cards = [_retro(_card(t, text, category_ids, part_ids), t) for t in tasks]
+            reply = question or "Check what you did, then save it."
         elif intent in ("question", "unknown"):
             reply = question or "Tell me the task you want to work on."
         else:
             reply = "That isn't available yet."
 
         return ChatResponse(
-            intent=intent, reply=reply, cards=cards, parsed=True, parse_json=result.model_dump()
+            intent=intent,
+            reply=reply,
+            cards=cards,
+            retro_cards=retro_cards,
+            parsed=True,
+            parse_json=result.model_dump(),
         )
 
     def parse_outcome(self, task_id: str, text: str) -> OutcomeResponse:
@@ -251,6 +261,10 @@ def _drop_unsaid_durations(tasks: list[ParsedTask], text: str) -> None:
     # shortcut: two tasks may both claim one stated duration; split by clause if the eval shows it
     for task in tasks:
         task.estimate_min = stated_estimate(task.estimate_min, text, videos)
+        task.actual_min = stated_estimate(task.actual_min, text, videos)
+        mentions = [d for d in find_durations(text) if d.minutes == task.estimate_min]
+        if task.estimate_min == task.actual_min and len(mentions) < 2:
+            task.estimate_min = None
         task.title = strip_unsaid(task.title, text) or _title_from(text)
 
 
@@ -312,6 +326,11 @@ def _named(
         "tentative": card.get("tentative", False),
         "parts": parts,
     }
+
+
+def _retro(card: TaskCreate, task: ParsedTask) -> RetroCard:
+    shared = card.model_dump(include=set(RetroCard.model_fields))
+    return RetroCard(**shared, active_min=task.actual_min)
 
 
 def _card(

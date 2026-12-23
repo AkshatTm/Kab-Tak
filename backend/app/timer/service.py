@@ -16,7 +16,7 @@ from app.db.models import Task as TaskRow
 from app.db.session import session_scope
 from app.timer import machine
 from app.timer.clock import Clock
-from app.timer.inputs import PartIn, PauseIn, StopIn, TaskCreate, TaskPatch
+from app.timer.inputs import PartIn, PauseIn, RetroIn, StopIn, TaskCreate, TaskPatch
 from app.timer.machine import InvalidTransition, Span, Status
 from app.timer.recovery import Suggestion, suggest_stop
 from app.timer.studyday import parse_cutoff, study_day
@@ -152,6 +152,10 @@ class TaskService:
             ]
             return [self._view(s, r) for r in keep]
 
+    def idle_after_min(self) -> int:
+        with session_scope(self.engine) as s:
+            return int(self._setting(s, "idle_after_min", "10"))
+
     def categories(self) -> list[Category]:
         with session_scope(self.engine) as s:
             return list(s.exec(select(Category).order_by(col(Category.name))).all())
@@ -211,6 +215,33 @@ class TaskService:
             s.flush()
             return self._view(s, row), True
 
+    def log_retro(self, data: RetroIn) -> TaskView:
+        with _LOCK, session_scope(self.engine) as s:
+            now = self.clock.now()
+            self._check_refs(s, data.category_id, data.parts)
+            row = None
+            if data.client_key:
+                row = s.exec(select(TaskRow).where(TaskRow.client_key == data.client_key)).first()
+            if row and row.source != "retro":
+                raise InvalidTransition("this card was already used for another task")
+            fields = data.model_dump(exclude={"parts"})
+            if row:
+                for key, value in fields.items():
+                    setattr(row, key, value)
+            else:
+                row = TaskRow(
+                    **fields,
+                    status=Status.STOPPED.value,
+                    source="retro",
+                    created_at=now,
+                    stopped_at=now,
+                )
+                s.add(row)
+            s.flush()
+            self._set_parts(s, row.id, data.parts, replace=True)
+            self._event(s, row.id, "task_logged", now, {"active_min": data.active_min})
+            return self._view(s, row)
+
     def update_task(self, task_id: str, data: TaskPatch) -> TaskView:
         with _LOCK:  # a concurrent start must not interleave
             now = self.clock.now()
@@ -263,7 +294,7 @@ class TaskService:
         return self._run(task_id, "resume", None)
 
     def pause(self, task_id: str, body: PauseIn) -> TaskView:
-        return self._run(task_id, "pause", _aware_utc(body.at))
+        return self._run(task_id, "pause", _aware_utc(body.at), idle=body.idle)
 
     def stop(self, task_id: str, body: StopIn) -> TaskView:
         return self._run(task_id, "stop", _aware_utc(body.at), body)
@@ -370,13 +401,18 @@ class TaskService:
         return set(changed)
 
     def _run(
-        self, task_id: str, cmd: str, at: datetime | None, stop_body: StopIn | None = None
+        self,
+        task_id: str,
+        cmd: str,
+        at: datetime | None,
+        stop_body: StopIn | None = None,
+        idle: bool = False,
     ) -> TaskView:
         with _LOCK:  # lock covers check + write + commit (D6)
             now = self.clock.now()  # sampled under the lock so queued commands keep their order
             with session_scope(self.engine) as s:
                 self._catch_up(s, now)
-            return self._apply(task_id, cmd, at, stop_body, now)
+            return self._apply(task_id, cmd, at, stop_body, now, idle)
 
     def _apply(
         self,
@@ -385,6 +421,7 @@ class TaskService:
         at: datetime | None,
         stop_body: StopIn | None,
         now: datetime,
+        idle: bool,
     ) -> TaskView:
         with session_scope(self.engine) as s:
             row = self._row(s, task_id)
@@ -412,6 +449,8 @@ class TaskService:
                 else machine.stop(old, now, at)
             )
             self._persist(s, row, old, new, cmd, recovered)
+            if cmd == "pause" and idle:
+                self._sessions(s, row.id)[-1].end_reason = "idle"
             if cmd == "stop":
                 row.active_min = machine.active_min(new, now)
                 row.wall_min = machine.wall_min(new)

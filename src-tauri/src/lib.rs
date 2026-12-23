@@ -1,4 +1,6 @@
 mod backend;
+mod export;
+mod idle;
 mod shell;
 
 use tauri_plugin_log::{Target, TargetKind};
@@ -24,15 +26,19 @@ pub fn run() {
     .plugin(tauri_plugin_shell::init())
     .plugin(tauri_plugin_notification::init())
     .manage(backend::Backend::new())
+    .manage(idle::Threshold::default())
     .invoke_handler(tauri::generate_handler![
       backend::get_backend_info,
       shell::show_main,
-      shell::notify
+      shell::notify,
+      idle::set_idle_threshold,
+      export::save_export
     ])
     .on_window_event(shell::on_window_event)
     .setup(|app| {
       shell::setup(app.handle())?;
       backend::start(app.handle());
+      idle::start(app.handle());
       Ok(())
     })
     .build(tauri::generate_context!())

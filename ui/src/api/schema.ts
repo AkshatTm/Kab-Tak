@@ -89,6 +89,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export */
+        get: operations["export_api_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -134,6 +151,23 @@ export interface paths {
         put?: never;
         /** Plan Check */
         post: operations["plan_check_api_plan_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Settings */
+        get: operations["settings_api_settings_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -186,6 +220,23 @@ export interface paths {
         get: operations["recovery_api_tasks_recovery_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tasks/retro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Log Retro */
+        post: operations["log_retro_api_tasks_retro_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -398,6 +449,11 @@ export interface components {
             preset?: ("stuck" | "partly") | null;
             /** Reply */
             reply: string;
+            /**
+             * Retro Cards
+             * @default []
+             */
+            retro_cards: components["schemas"]["RetroCard"][];
             running_task?: components["schemas"]["TaskOut"] | null;
             /** Stop At */
             stop_at?: string | null;
@@ -570,6 +626,11 @@ export interface components {
         PauseIn: {
             /** At */
             at?: string | null;
+            /**
+             * Idle
+             * @default false
+             */
+            idle: boolean;
         };
         /** PlanIn */
         PlanIn: {
@@ -650,6 +711,56 @@ export interface components {
             suggested_at: string;
             task: components["schemas"]["TaskOut"];
         };
+        /** RetroCard */
+        RetroCard: {
+            /** Active Min */
+            active_min?: number | null;
+            /** Category Id */
+            category_id?: string | null;
+            /** Estimate Min */
+            estimate_min?: number | null;
+            /**
+             * Outcome
+             * @default done
+             * @enum {string}
+             */
+            outcome: "done" | "partly" | "stuck";
+            /**
+             * Parts
+             * @default []
+             */
+            parts: components["schemas"]["PartIn"][];
+            /** Raw Text */
+            raw_text?: string | null;
+            /** Title */
+            title: string;
+        };
+        /** RetroIn */
+        RetroIn: {
+            /** Active Min */
+            active_min: number;
+            /** Category Id */
+            category_id?: string | null;
+            /** Client Key */
+            client_key?: string | null;
+            /** Estimate Min */
+            estimate_min?: number | null;
+            /**
+             * Outcome
+             * @default done
+             * @enum {string}
+             */
+            outcome: "done" | "partly" | "stuck";
+            /**
+             * Parts
+             * @default []
+             */
+            parts: components["schemas"]["PartIn"][];
+            /** Raw Text */
+            raw_text?: string | null;
+            /** Title */
+            title: string;
+        };
         /** RevealOut */
         RevealOut: {
             /** Category */
@@ -666,6 +777,11 @@ export interface components {
             point_min: number;
             /** Recent */
             recent: components["schemas"]["RecentOut"][];
+        };
+        /** SettingsOut */
+        SettingsOut: {
+            /** Idle After Min */
+            idle_after_min: number;
         };
         /** StopIn */
         StopIn: {
@@ -961,6 +1077,35 @@ export interface operations {
             };
         };
     };
+    export_api_export_get: {
+        parameters: {
+            query?: {
+                format?: "json" | "csv";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     health_api_health_get: {
         parameters: {
             query?: never;
@@ -1030,6 +1175,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    settings_api_settings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsOut"];
                 };
             };
         };
@@ -1134,6 +1299,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RecoveryOut"] | null;
+                };
+            };
+        };
+    };
+    log_retro_api_tasks_retro_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetroIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConflictOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

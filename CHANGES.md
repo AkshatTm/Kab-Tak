@@ -2,6 +2,10 @@
 
 One entry per change to SPEC.md: what changed and why. Newest first.
 
+## 2026-12-23 — S10: retro log, idle detection, export
+- SPEC §2.4: `retro_log` is handled with a card. §3.3: `POST /tasks/retro` body, `pause` takes `idle`, `GET /settings` returns the idle threshold.
+- SPEC §1.5 F16, §3.1: `idle_after_min` setting (default 10).
+
 ## 2026-12-23 — S9: plan check
 - SPEC §2.4: `plan_check` lists the tasks and opens the Plan screen.
 - SPEC §3.3: request and response of `POST /plan/check`.

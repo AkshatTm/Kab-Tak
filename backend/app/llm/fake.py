@@ -20,6 +20,12 @@ class FakeLlm:
         stated = re.search(r"(\d+)\s*min", text)
         if schema.__name__ == OutcomeParse.__name__:
             answer = {"parts": [{"index": 0, "completed_qty": 1}]}
+        elif stated and text.startswith("I did "):
+            title = text.removeprefix("I did ").split(" for ")[0]
+            answer = {
+                "intent": "retro_log",
+                "task": {"title": title, "category": "DSA", "actual_min": int(stated[1])},
+            }
         elif text.lower().startswith("plan "):
             listed = [
                 {"title": title.strip(), "category": "DSA", "estimate_min": int(minutes)}

@@ -12,9 +12,17 @@ from app.api.schemas import (
     ErrorOut,
     PartTypeOut,
     RecoveryOut,
+    SettingsOut,
     TaskOut,
 )
-from app.timer.inputs import KeepGoingIn, PauseIn, StopIn, TaskCreate, TaskPatch
+from app.timer.inputs import (
+    KeepGoingIn,
+    PauseIn,
+    RetroIn,
+    StopIn,
+    TaskCreate,
+    TaskPatch,
+)
 from app.timer.machine import InvalidAt, InvalidTransition
 from app.timer.service import (
     AlreadyRunning,
@@ -43,6 +51,16 @@ ERR: dict[int | str, dict[str, Any]] = {
 def create_task(body: TaskCreate, svc: Svc) -> CreatedTaskOut:
     view = svc.create_task(body)
     return CreatedTaskOut(**TaskOut.of(view).model_dump(), reveal=view.reveal)
+
+
+@router.post("/tasks/retro", status_code=201, responses=ERR)
+def log_retro(body: RetroIn, svc: Svc) -> TaskOut:
+    return TaskOut.of(svc.log_retro(body))
+
+
+@router.get("/settings")
+def settings(svc: Svc) -> SettingsOut:
+    return SettingsOut(idle_after_min=svc.idle_after_min())
 
 
 @router.get("/tasks")

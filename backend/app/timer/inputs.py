@@ -36,6 +36,21 @@ class TaskCreate(BaseModel):
     client_key: Text | None = Field(default=None, min_length=1, max_length=64)
 
 
+class RetroCard(BaseModel):
+    title: Text = Field(min_length=1)
+    raw_text: Text | None = None
+    category_id: str | None = None
+    estimate_min: int | None = Field(default=None, gt=0, le=MAX_ESTIMATE_MIN)
+    active_min: int | None = Field(default=None, gt=0, le=MAX_ESTIMATE_MIN)
+    outcome: Literal["done", "partly", "stuck"] = "done"
+    parts: list[PartIn] = []
+
+
+class RetroIn(RetroCard):
+    active_min: int = Field(gt=0, le=MAX_ESTIMATE_MIN)
+    client_key: Text | None = Field(default=None, min_length=1, max_length=64)
+
+
 class TaskPatch(BaseModel):
     """Only fields that are sent change. `estimate_min` can be set but not cleared."""
 
@@ -50,6 +65,7 @@ class TaskPatch(BaseModel):
 
 class PauseIn(BaseModel):
     at: datetime | None = None
+    idle: bool = False
 
 
 class KeepGoingIn(BaseModel):
