@@ -191,3 +191,38 @@ def test_reading_a_task_never_carries_a_prediction(
     dsa = ready(client, clock, migrated_url)
     tid = create(client, category_id=dsa)["id"]
     assert client.get(f"/api/tasks/{tid}").json().get("reveal") is None
+
+
+def test_a_reveal_that_fails_still_saves_the_task(
+    client: TestClient, clock: FakeClock, migrated_url: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    dsa = ready(client, clock, migrated_url)
+
+    def broken(*_: object) -> None:
+        raise ValueError("bad stored row")
+
+    monkeypatch.setattr("app.timer.service.reveal", broken)
+    assert create(client, category_id=dsa)["reveal"] is None
+
+
+def test_an_edit_is_predicted_but_never_marked_shown(
+    client: TestClient, clock: FakeClock, migrated_url: str, migrated_engine: Engine
+) -> None:
+    dsa = ready(client, clock, migrated_url)
+    tid = create(client, category_id=dsa)["id"]
+    clock.advance(1)
+    client.patch(f"/api/tasks/{tid}", json={"estimate_min": 30})
+    assert rows(migrated_engine)[-1].shown is False
+
+
+def test_a_retry_never_reveals_numbers_for_the_old_guess(
+    client: TestClient, clock: FakeClock, migrated_url: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    dsa = ready(client, clock, migrated_url)
+    assert create(client, category_id=dsa, client_key="k")["reveal"] is not None
+
+    def broken(*_: object, **__: object) -> None:
+        raise ValueError("no new row")
+
+    monkeypatch.setattr("app.timer.service.record_prediction", broken)
+    assert create(client, category_id=dsa, client_key="k", estimate_min=30)["reveal"] is None

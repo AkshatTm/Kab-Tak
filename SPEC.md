@@ -241,7 +241,6 @@ Notation: `E` = user estimate (min), `A` = actual active minutes, `r = ln(A / E)
 - Training rows: outcome `done`, active minutes above zero, an estimate. A row without a category counts toward the global bias only.
 - The range is widened when needed so that it always contains the point.
 - Residuals are each row's `r` minus its own category's bias. A weighted quantile is the smallest value whose cumulative weight reaches that share of the total. With no rows the range is the point itself.
--
 
 **Stored predictions**
 - A row is written when a task with an estimate is created, and again when the estimate or the category changes before the first start. Rows are appended, never changed. Retro logs get none.

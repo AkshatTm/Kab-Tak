@@ -151,12 +151,17 @@ def reveal(s: Session, task_id: str) -> RevealOut | None:
     )
 
 
-def record_prediction(s: Session, task: Task, now: datetime) -> None:
+def record_prediction(s: Session, task: Task, now: datetime, show: bool) -> None:
     if task.estimate_min is None or task.source == "retro":
         return
     installed, days, min_done = _rules(s)
-    shown = task.category_id is not None and (
-        mode(len(_newest_done(s, task.category_id)), installed, now, days, min_done) == "prediction"
+    shown = (
+        show
+        and task.category_id is not None
+        and (
+            mode(len(_newest_done(s, task.category_id)), installed, now, days, min_done)
+            == "prediction"
+        )
     )
     got = forecast(
         task.estimate_min,

@@ -2,7 +2,7 @@
 
 import logging
 import threading
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
@@ -68,6 +68,7 @@ class TaskView:
     open_session_start: datetime | None
     closed_min: float  # D5: finished spans; the UI adds the open one
     stop_requested_at: datetime | None = None
+    reveal: RevealOut | None = None
 
 
 def _aware_utc(dt: datetime | None) -> datetime | None:
@@ -161,8 +162,12 @@ class TaskService:
 
     def reveal(self, task_id: str) -> RevealOut | None:
         """What may be shown for a task: only a stored row marked as shown (SPEC 1.6)."""
-        with session_scope(self.engine) as s:
-            return reveal(s, task_id)
+        try:
+            with session_scope(self.engine) as s:
+                return reveal(s, task_id)
+        except Exception:  # the task is saved: a failed reveal must not look like a failed save
+            log.exception("reveal failed for task %s", task_id)
+            return None
 
     def calibration(self) -> CalibrationOut:
         with session_scope(self.engine) as s:
@@ -173,9 +178,9 @@ class TaskService:
         with _LOCK:  # lock: two retries must not both insert
             now = self.clock.now()
             view, predict = self._create(data, now)
-            if predict:
-                self._shadow(view.task.id, now)
-            return view
+            if predict and not self._shadow(view.task.id, now, show=True):
+                return view  # an older row would describe the old guess
+            return replace(view, reveal=self.reveal(view.task.id))
 
     def _create(self, data: TaskCreate, now: datetime) -> tuple[TaskView, bool]:
         with session_scope(self.engine) as s:
@@ -209,7 +214,7 @@ class TaskService:
             now = self.clock.now()
             view, predict = self._update(task_id, data, now)
             if predict:
-                self._shadow(task_id, now)
+                self._shadow(task_id, now, show=False)
             return view
 
     def _update(self, task_id: str, data: TaskPatch, now: datetime) -> tuple[TaskView, bool]:
@@ -331,12 +336,14 @@ class TaskService:
             self._put(s, _GAP, {"from": gap_from, "to": now.isoformat()})
         self._put(s, _LAST_SEEN, now.isoformat())
 
-    def _shadow(self, task_id: str, now: datetime) -> None:
+    def _shadow(self, task_id: str, now: datetime, show: bool) -> bool:
         try:
             with session_scope(self.engine) as s:
-                record_prediction(s, self._row(s, task_id), now)
+                record_prediction(s, self._row(s, task_id), now, show)
         except Exception:
             log.exception("shadow prediction failed for task %s", task_id)
+            return False
+        return True
 
     def _retry(self, s: Session, row: TaskRow, data: TaskCreate, now: datetime) -> set[str]:
         """Same card sent again: keep what the user changed since. A started task is frozen."""

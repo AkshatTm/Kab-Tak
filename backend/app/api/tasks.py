@@ -42,7 +42,7 @@ ERR: dict[int | str, dict[str, Any]] = {
 @router.post("/tasks", status_code=201)
 def create_task(body: TaskCreate, svc: Svc) -> CreatedTaskOut:
     view = svc.create_task(body)
-    return CreatedTaskOut(**TaskOut.of(view).model_dump(), reveal=svc.reveal(view.task.id))
+    return CreatedTaskOut(**TaskOut.of(view).model_dump(), reveal=view.reveal)
 
 
 @router.get("/tasks")
