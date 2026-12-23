@@ -58,6 +58,7 @@ async function request<T>(
   body?: unknown,
   timeoutMs = TIMEOUT_MS,
   read = (res: Response) => res.json() as Promise<T>,
+  method = body === undefined ? 'GET' : 'POST',
 ): Promise<T> {
   const { base, token } = await backend()
   const headers: Record<string, string> = { 'X-KabTak-Token': token }
@@ -66,7 +67,7 @@ async function request<T>(
   const timer = setTimeout(() => abort.abort(), timeoutMs)
   try {
     const res = await fetch(`${base}${path}`, {
-      method: body === undefined ? 'GET' : 'POST',
+      method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
       signal: abort.signal,
@@ -103,6 +104,8 @@ export const pauseTask = (id: string, body: { at?: string; idle?: boolean } = {}
   request<TaskOut>(`/api/tasks/${id}/pause`, body)
 export const logRetro = (body: Schema['RetroIn']) => request<TaskOut>('/api/tasks/retro', body)
 export const getSettings = () => request<Schema['SettingsOut']>('/api/settings')
+export const saveSettings = (body: Schema['SettingsIn']) =>
+  request<Schema['SettingsOut']>('/api/settings', body, TIMEOUT_MS, undefined, 'PUT')
 export const getExport = (format: ExportFormat) =>
   request(`/api/export?format=${format}`, undefined, 60_000, (res) => res.blob())
 type StopBody = Omit<Schema['StopIn'], 'recovered'> & { recovered?: boolean }

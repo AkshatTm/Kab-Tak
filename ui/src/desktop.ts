@@ -24,6 +24,17 @@ export const setIdleThreshold = (minutes: number) => quietly('set_idle_threshold
 export const saveExport = (format: string, bytes: Uint8Array) =>
   invoke<string>('save_export', { format, bytes: Array.from(bytes) })
 
+export async function checkUpdate(): Promise<string | null> {
+  if (!inDesktop()) return null
+  try {
+    return await invoke<string | null>('check_update')
+  } catch (error) {
+    console.warn('check_update', error)
+    return null
+  }
+}
+export const installUpdate = () => invoke<void>('install_update')
+
 export function onIdle(handler: (sinceMs: number) => void): () => void {
   if (!inDesktop()) return () => {}
   const off = listen<{ idle_since: number }>('idle-detected', (event) =>

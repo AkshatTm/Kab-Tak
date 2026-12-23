@@ -5,7 +5,7 @@ import { HStack } from '@astryxdesign/core/HStack'
 import { StatusDot } from '@astryxdesign/core/StatusDot'
 import { Tab, TabList } from '@astryxdesign/core/TabList'
 import { useState } from 'react'
-import { getHealth, type TaskCreate } from './api/client'
+import { getHealth, getSettings, type TaskCreate } from './api/client'
 import ChatScreen from './components/ChatScreen'
 import IdlePrompt from './components/IdlePrompt'
 import InsightsScreen from './components/InsightsScreen'
@@ -13,7 +13,9 @@ import OverrunPrompt from './components/OverrunPrompt'
 import PlanScreen from './components/PlanScreen'
 import RecoveryPrompt from './components/RecoveryPrompt'
 import RunningBanner from './components/RunningBanner'
+import { Onboarding, SettingsScreen } from './components/Setup'
 import TodayScreen from './components/TodayScreen'
+import UpdateBanner from './components/UpdateBanner'
 import { setMode, useMode } from './theme/mode'
 
 const TABS = [
@@ -21,6 +23,7 @@ const TABS = [
   ['today', 'Today'],
   ['plan', 'Plan'],
   ['insights', 'Insights'],
+  ['settings', 'Settings'],
 ] as const
 type Screen = (typeof TABS)[number][0]
 
@@ -33,6 +36,9 @@ export default function App() {
   const [tab, setTab] = useState<Screen>('chat')
   const [recovering, setRecovering] = useState(true)
   const [plan, setPlan] = useState<{ key: number; cards: TaskCreate[] } | null>(null)
+  const [onboarding, setOnboarding] = useState<boolean | null>(null)
+  const keys = useQuery({ queryKey: ['settings'], queryFn: getSettings }).data?.keys
+  if (onboarding === null && keys) setOnboarding(!Object.values(keys).some(Boolean))
   const mode = useMode()
   const other = mode === 'dark' ? 'light' : 'dark'
   let status = 'Connected'
@@ -51,6 +57,8 @@ export default function App() {
     'aria-labelledby': `tab-${id}`,
     className: tab === id ? 'screen' : 'hidden',
   })
+
+  if (onboarding) return <Onboarding onDone={() => setOnboarding(false)} />
 
   return (
     <div className="app">
@@ -100,6 +108,7 @@ export default function App() {
           </HStack>
         </HStack>
       </header>
+      <UpdateBanner />
       <RunningBanner />
       <RecoveryPrompt onVisible={setRecovering} />
       <OverrunPrompt hidden={recovering} />
@@ -118,6 +127,7 @@ export default function App() {
         <div {...panel('today')}>{tab === 'today' && <TodayScreen />}</div>
         <div {...panel('plan')}>{plan && <PlanScreen key={plan.key} cards={plan.cards} />}</div>
         <div {...panel('insights')}>{tab === 'insights' && <InsightsScreen />}</div>
+        <div {...panel('settings')}>{tab === 'settings' && <SettingsScreen />}</div>
       </main>
     </div>
   )

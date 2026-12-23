@@ -47,6 +47,12 @@ export const insightsOut = (over: Record<string, unknown> = {}) => ({
   ...over,
 })
 
+export const settingsOut = (over: Record<string, unknown> = {}) => ({
+  idle_after_min: 10,
+  keys: { groq: true, cerebras: false, gemini: false },
+  ...over,
+})
+
 export function fakeBackend(routes: Record<string, () => Response | Promise<Response>> = {}) {
   const all: Record<string, () => Response | Promise<Response>> = {
     'GET /api/health': () => Response.json({ status: 'ok', version: '0.1.0', db: 'ok' }),
@@ -57,7 +63,7 @@ export function fakeBackend(routes: Record<string, () => Response | Promise<Resp
     'GET /api/tasks/recovery': () => Response.json(null),
     'GET /api/calibration': () => Response.json(calibrationOut()),
     'GET /api/insights': () => Response.json(insightsOut()),
-    'GET /api/settings': () => Response.json({ idle_after_min: 10 }),
+    'GET /api/settings': () => Response.json(settingsOut()),
     'POST /api/tasks': () => Response.json({ id: 't1' }, { status: 201 }),
     'POST /api/corrections': () => Response.json({ id: 'c1' }, { status: 201 }),
     ...routes,
