@@ -1,5 +1,6 @@
 @import '@astryxdesign/core/reset.css';
 @import '@astryxdesign/core/astryx.css';
+@import '@fontsource-variable/schibsted-grotesk';
 
 :root {
   font-variant-numeric: tabular-nums;

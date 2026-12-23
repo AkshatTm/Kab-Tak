@@ -71,8 +71,8 @@ export const kabtakTheme = {
     "--text-display-3-size": "var(--font-size-3xl)",
     "--text-display-3-weight": "var(--font-weight-normal)",
     "--text-display-3-leading": "1.3793",
-    "--font-family-body": "\"Segoe UI Variable Text\", \"Segoe UI\", system-ui, \"Nirmala UI\", sans-serif",
-    "--font-family-heading": "\"Segoe UI Variable Display\", \"Segoe UI\", system-ui, \"Nirmala UI\", sans-serif",
+    "--font-family-body": "\"Schibsted Grotesk Variable\", \"Segoe UI Variable Text\", \"Segoe UI\", system-ui, \"Nirmala UI\", sans-serif",
+    "--font-family-heading": "\"Schibsted Grotesk Variable\", \"Segoe UI Variable Display\", \"Segoe UI\", system-ui, \"Nirmala UI\", sans-serif",
     "--color-background-body": "light-dark(oklch(0.965 0.006 90), oklch(0.21 0.015 250))",
     "--color-background-surface": "light-dark(oklch(0.99 0.006 90), oklch(0.255 0.015 250))",
     "--color-background-card": "light-dark(oklch(0.99 0.006 90), oklch(0.255 0.015 250))",
@@ -224,12 +224,12 @@ export const kabtakTheme = {
         "ratio": 1.2
       },
       "body": {
-        "family": "Segoe UI Variable Text",
-        "fallbacks": "\"Segoe UI\", system-ui, \"Nirmala UI\", sans-serif"
+        "family": "Schibsted Grotesk Variable",
+        "fallbacks": "\"Segoe UI Variable Text\", \"Segoe UI\", system-ui, \"Nirmala UI\", sans-serif"
       },
       "heading": {
-        "family": "Segoe UI Variable Display",
-        "fallbacks": "\"Segoe UI\", system-ui, \"Nirmala UI\", sans-serif"
+        "family": "Schibsted Grotesk Variable",
+        "fallbacks": "\"Segoe UI Variable Display\", \"Segoe UI\", system-ui, \"Nirmala UI\", sans-serif"
       }
     }
   },
