@@ -2,10 +2,10 @@
 
 ## Resume block
 <!-- /resume reads this. /done rewrites it. Keep it short. -->
-- **Current work:** Rust port of the backend (`plans/RUST_PORT.md`, ADR 0006), on branch `refactor/rust-backend`; Python is removed. Not pushed or merged.
-- **Merged on `main`:** S0–S7, S9, S10. **Not started:** S8 Insights, S11 Ship for others (both directly in Rust).
+- **Current work:** S8 Insights, the Schibsted Grotesk font and `npm audit fix`, on branch `slice/S8-insights`. Not pushed or merged.
+- **Merged on `main`:** S0–S7, S9, S10, the Rust port (#13). **Not started:** S11 Ship for others.
 - **Open on the port:** installer build and install / quit / relaunch check; opening a copy of the real database.
-- **After the port:** S8, S11, then `/ponytail-audit` + `/ponytail-debt`.
+- **Next:** S11, then `/ponytail-audit` + `/ponytail-debt`.
 - **Notes:** S4 desktop checks are partly unchecked (see Known gaps from S4). Dev runs should use a tmp `KABTAK_DB_URL`.
 
 ## Slice log
@@ -23,6 +23,15 @@
 | S9 | not recorded | #11 | pytest 512 passed; UI 170 tests, 7 Playwright; screenshot `docs/screenshots/S9-plan.png` | Prompt not run against a real LLM; desktop build not checked |
 | S10 | not recorded | #10 | pytest 517 passed; vitest 182, Playwright 7, cargo test 13; screenshot `docs/screenshots/S10-retro-card.png` | Nothing run inside the Tauri window |
 | Rust port | not recorded | (not yet) | cargo test 333 passed, 1 ignored (live eval); clippy clean; UI 192 tests, typecheck, lint; 9 Playwright; behaviour frozen in `backend/tests/golden/` (`plans/RUST_PORT.md`) | No code comments (owner rule) |
+| S8 | Sonnet 5.6 | (not yet) | cargo test (326 in `it`, 1 ignored), clippy clean; UI 198 tests, typecheck, lint, build; 10 Playwright; screenshots `docs/screenshots/S8-*.png` | No separate review or design audit |
+
+## Known gaps from S8
+- Not checked: the installed app or the Tauri window (font and charts), a screen reader, hover tooltips on the charts.
+- Coverage and model against guess were only seen on seeded throwaway data.
+- The trend and figures sit below the per-category sections; the range control does not filter those sections.
+- Each insights read loads all finished tasks and predictions; fine for one person.
+- The production bundle now warns that a chunk is over 500 kB (Recharts).
+- `npm audit`: 4 high left, all `domutils` through `@astryxdesign/cli` (dev tool only; `--omit=dev` reports 0). The only offered fix downgrades the CLI to 0.7.11.
 
 ## Decisions made during build
 <!-- Small decisions. Big ones get an ADR in docs/adr/. -->
