@@ -76,7 +76,7 @@ fn every_documented_operation_is_routed_behind_the_token() {
     for (method, template) in operations() {
         let path = template.replace("{task_id}", "nope");
         let body = (method != "GET").then_some("{}");
-        let bare = send(server.port(), &method, &path, &[], body);
+        let bare = send(server.port(), &method, &path, &[], body.map(|_| ""));
         assert_eq!(bare.status, 401, "{method} {path}");
         assert_eq!(bare.json(), json!({"detail": "invalid token"}));
         let body = body.map(|_| json!({}));
