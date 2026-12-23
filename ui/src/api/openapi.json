@@ -91,6 +91,16 @@
             "title": "Name",
             "type": "string"
           },
+          "rates": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RatesOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "recent": {
             "items": {
               "$ref": "#/components/schemas/RecentOut"
@@ -105,7 +115,8 @@
           "done_count",
           "mode",
           "multiplier",
-          "recent"
+          "recent",
+          "rates"
         ],
         "title": "CategoryProgressOut",
         "type": "object"
@@ -718,6 +729,29 @@
         "title": "PartOut",
         "type": "object"
       },
+      "PartRateOut": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "min_per_unit": {
+            "title": "Min Per Unit",
+            "type": "number"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "unit",
+          "min_per_unit"
+        ],
+        "title": "PartRateOut",
+        "type": "object"
+      },
       "PartTypeOut": {
         "properties": {
           "id": {
@@ -767,6 +801,150 @@
           }
         },
         "title": "PauseIn",
+        "type": "object"
+      },
+      "PlanIn": {
+        "properties": {
+          "available_min": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 10000.0,
+            "title": "Available Min",
+            "type": "integer"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/PlanTaskIn"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Tasks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "tasks",
+          "available_min"
+        ],
+        "title": "PlanIn",
+        "type": "object"
+      },
+      "PlanOut": {
+        "properties": {
+          "after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TotalsOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "buffer_min": {
+            "title": "Buffer Min",
+            "type": "number"
+          },
+          "drop": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Drop",
+            "type": "array"
+          },
+          "face_value": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Face Value",
+            "type": "array"
+          },
+          "median_min": {
+            "title": "Median Min",
+            "type": "number"
+          },
+          "p80_min": {
+            "title": "P80 Min",
+            "type": "number"
+          },
+          "p_fit": {
+            "title": "P Fit",
+            "type": "number"
+          }
+        },
+        "required": [
+          "median_min",
+          "p80_min",
+          "p_fit",
+          "buffer_min",
+          "face_value",
+          "drop",
+          "after"
+        ],
+        "title": "PlanOut",
+        "type": "object"
+      },
+      "PlanTaskIn": {
+        "properties": {
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "estimate_min": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 10000.0,
+            "title": "Estimate Min",
+            "type": "integer"
+          },
+          "low_priority": {
+            "default": false,
+            "title": "Low Priority",
+            "type": "boolean"
+          },
+          "tentative": {
+            "default": false,
+            "title": "Tentative",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "estimate_min"
+        ],
+        "title": "PlanTaskIn",
+        "type": "object"
+      },
+      "RatesOut": {
+        "properties": {
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/PartRateOut"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "setup_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Setup Min"
+          }
+        },
+        "required": [
+          "setup_min",
+          "parts"
+        ],
+        "title": "RatesOut",
         "type": "object"
       },
       "RecentOut": {
@@ -1021,6 +1199,10 @@
             "title": "Low Min",
             "type": "number"
           },
+          "model_level": {
+            "title": "Model Level",
+            "type": "string"
+          },
           "point_min": {
             "title": "Point Min",
             "type": "number"
@@ -1039,7 +1221,8 @@
           "low_min",
           "high_min",
           "done_count",
-          "recent"
+          "recent",
+          "model_level"
         ],
         "title": "RevealOut",
         "type": "object"
@@ -1482,6 +1665,29 @@
         "title": "TaskPatch",
         "type": "object"
       },
+      "TotalsOut": {
+        "properties": {
+          "median_min": {
+            "title": "Median Min",
+            "type": "number"
+          },
+          "p80_min": {
+            "title": "P80 Min",
+            "type": "number"
+          },
+          "p_fit": {
+            "title": "P Fit",
+            "type": "number"
+          }
+        },
+        "required": [
+          "median_min",
+          "p80_min",
+          "p_fit"
+        ],
+        "title": "TotalsOut",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -1769,6 +1975,44 @@
           }
         },
         "summary": "Part Types"
+      }
+    },
+    "/api/plan/check": {
+      "post": {
+        "operationId": "plan_check_api_plan_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Plan Check"
       }
     },
     "/api/settings": {

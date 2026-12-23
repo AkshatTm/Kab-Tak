@@ -44,3 +44,32 @@ test('the likely time appears only after the guess is confirmed', async ({ page 
   await likely.last().scrollIntoViewIfNeeded()
   await page.screenshot({ path: '../docs/screenshots/S6-reveal.png' })
 })
+
+test('tasks with parts give a blended estimate and learned rates', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByText('Connected')).toBeVisible()
+  const confirm = () => page.getByRole('button', { name: 'Confirm task' }).click()
+  const said = page.getByRole('list', { name: 'Conversation' })
+  for (const [title, minutes] of [['Heap drills', 20], ['Trie drills', 30], ['DP drills', 25]]) {
+    await send(page, `${title}, ${minutes} min`)
+    await confirm()
+    await expect(said.getByText(`Saved “${title}”`)).toBeVisible()
+    await send(page, 'start')
+    await send(page, 'done')
+    await page.keyboard.press('d')
+    await expect(said.getByText(`Stopped “${title}”: done.`)).toBeVisible()
+  }
+  await send(page, 'Segment tree problems, 40 min')
+  await confirm()
+  const blended = page.getByText(
+    'Based on your past guesses in DSA and your pace on parts like these.',
+  )
+  await expect(blended.last()).toBeVisible()
+  await blended.last().scrollIntoViewIfNeeded()
+  await page.screenshot({ path: '../docs/screenshots/S7-reveal.png' })
+
+  await page.getByRole('tab', { name: 'Insights' }).click()
+  const dsa = page.getByRole('region', { name: 'DSA' })
+  await expect(dsa.getByRole('listitem').first()).toContainText(/about .+ min per (problem|task)/)
+  await page.screenshot({ path: '../docs/screenshots/S7-rates.png' })
+})

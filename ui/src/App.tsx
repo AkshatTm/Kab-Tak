@@ -5,11 +5,12 @@ import { HStack } from '@astryxdesign/core/HStack'
 import { StatusDot } from '@astryxdesign/core/StatusDot'
 import { Tab, TabList } from '@astryxdesign/core/TabList'
 import { useState } from 'react'
-import { getHealth } from './api/client'
+import { getHealth, type TaskCreate } from './api/client'
 import ChatScreen from './components/ChatScreen'
 import IdlePrompt from './components/IdlePrompt'
 import InsightsScreen from './components/InsightsScreen'
 import OverrunPrompt from './components/OverrunPrompt'
+import PlanScreen from './components/PlanScreen'
 import RecoveryPrompt from './components/RecoveryPrompt'
 import RunningBanner from './components/RunningBanner'
 import TodayScreen from './components/TodayScreen'
@@ -18,6 +19,7 @@ import { setMode, useMode } from './theme/mode'
 const TABS = [
   ['chat', 'Chat'],
   ['today', 'Today'],
+  ['plan', 'Plan'],
   ['insights', 'Insights'],
 ] as const
 type Screen = (typeof TABS)[number][0]
@@ -30,6 +32,7 @@ export default function App() {
   })
   const [tab, setTab] = useState<Screen>('chat')
   const [recovering, setRecovering] = useState(true)
+  const [plan, setPlan] = useState<{ key: number; cards: TaskCreate[] } | null>(null)
   const mode = useMode()
   const other = mode === 'dark' ? 'light' : 'dark'
   let status = 'Connected'
@@ -60,7 +63,10 @@ export default function App() {
             role="tablist"
             aria-label="Screens"
             value={tab}
-            onChange={(next) => setTab(next as Screen)}
+            onChange={(next) => {
+              if (next === 'plan') setPlan((p) => p ?? { key: 0, cards: [] })
+              setTab(next as Screen)
+            }}
           >
             {TABS.map(([id, label]) => (
               <Tab key={id} value={id} label={label} id={`tab-${id}`} panelId={`panel-${id}`} />
@@ -101,9 +107,16 @@ export default function App() {
       <main className="screen">
         {/* chat stays mounted: the conversation lives only in memory (D8) */}
         <div {...panel('chat')}>
-          <ChatScreen onToday={() => show('today')} />
+          <ChatScreen
+            onToday={() => show('today')}
+            onPlan={(cards) => {
+              setPlan((p) => ({ key: (p?.key ?? 0) + 1, cards }))
+              show('plan')
+            }}
+          />
         </div>
         <div {...panel('today')}>{tab === 'today' && <TodayScreen />}</div>
+        <div {...panel('plan')}>{plan && <PlanScreen key={plan.key} cards={plan.cards} />}</div>
         <div {...panel('insights')}>{tab === 'insights' && <InsightsScreen />}</div>
       </main>
     </div>

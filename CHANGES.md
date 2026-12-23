@@ -6,6 +6,17 @@ One entry per change to SPEC.md: what changed and why. Newest first.
 - SPEC §2.4: `retro_log` is handled with a card. §3.3: `POST /tasks/retro` body, `pause` takes `idle`, `GET /settings` returns the idle threshold.
 - SPEC §1.5 F16, §3.1: `idle_after_min` setting (default 10).
 
+## 2026-12-23 — S9: plan check
+- SPEC §2.4: `plan_check` lists the tasks and opens the Plan screen.
+- SPEC §3.3: request and response of `POST /plan/check`.
+- SPEC §3.1/§3.4: `transition_buffer_min`; observation categories count at the user's own guess so no calibrated number leaks; drop rule; plan checks are not stored.
+
+## 2026-12-23 — S7: content rates, blend and backtest
+- SPEC §3.4: defined Level B training rows, activation and clipping, the Level C weight and range fallback, and what the backtest counts as "before".
+- SPEC §3.4: one row per available level, only C (else A) shown; a change of parts predicts again.
+- SPEC §3.3: `GET /calibration` gains `rates`; `reveal` gains `model_level`.
+- SPEC §2.2: removed `statsmodels` (unused).
+
 ## 2026-12-23 — S6: guess-first reveal
 - SPEC §3.3/§3.4: `POST /tasks` answers with `reveal` in prediction mode; `shown` is true only then.
 - SPEC §3.4: the range always contains the point, so `model_version` is now `levelA-v2`.

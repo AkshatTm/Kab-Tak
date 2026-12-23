@@ -26,6 +26,12 @@ class FakeLlm:
                 "intent": "retro_log",
                 "task": {"title": title, "category": "DSA", "actual_min": int(stated[1])},
             }
+        elif text.lower().startswith("plan "):
+            listed = [
+                {"title": title.strip(), "category": "DSA", "estimate_min": int(minutes)}
+                for title, minutes in re.findall(r"([^,:]+?)\s+(\d+)\s*min", text[5:])
+            ]
+            answer = {"intent": "plan_check", "task": listed[0], "extra_tasks": listed[1:]}
         elif stated:
             answer = {
                 "intent": "create_task",

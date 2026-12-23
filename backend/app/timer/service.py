@@ -193,7 +193,9 @@ class TaskService:
                 same = s.exec(select(TaskRow).where(TaskRow.client_key == data.client_key)).first()
                 if same:
                     changed = self._retry(s, same, data, now)
-                    return self._view(s, same), bool({"estimate_min", "category_id"} & changed)
+                    return self._view(s, same), bool(
+                        {"estimate_min", "category_id", "parts"} & changed
+                    )
             row = TaskRow(
                 client_key=data.client_key,
                 title=data.title,
@@ -265,9 +267,13 @@ class TaskService:
                 # the guess is what calibration compares against (SPEC 1.6): frozen at first start
                 raise InvalidTransition("estimate and parts can only change before the first start")
             unstarted = row.status in (Status.DRAFT.value, Status.READY.value)
-            moved = unstarted and any(
-                key in sent and sent[key] != getattr(row, key)
-                for key in ("estimate_min", "category_id")
+            reparted = data.parts is not None and not self._same_parts(s, row.id, data.parts)
+            moved = unstarted and (
+                reparted
+                or any(
+                    key in sent and sent[key] != getattr(row, key)
+                    for key in ("estimate_min", "category_id")
+                )
             )
             for key, value in sent.items():
                 setattr(row, key, value)
@@ -380,12 +386,7 @@ class TaskService:
         """Same card sent again: keep what the user changed since. A started task is frozen."""
         sent = data.model_dump(exclude={"parts", "client_key", "source"})
         changed = sorted(k for k, v in sent.items() if getattr(row, k) != v)
-        old = s.exec(
-            select(TaskPart).where(TaskPart.task_id == row.id).order_by(col(TaskPart.order))
-        ).all()
-        if [(p.part_type_id, p.planned_qty) for p in old] != [
-            (p.part_type_id, p.planned_qty) for p in data.parts
-        ]:
+        if not self._same_parts(s, row.id, data.parts):
             self._set_parts(s, row.id, data.parts, replace=True)
             changed.append("parts")
         if not changed:
@@ -569,6 +570,15 @@ class TaskService:
             part = s.get(TaskPart, cp.part_id)
             if part is None or part.task_id != task_id:
                 raise BadInput(f"unknown part {cp.part_id} for this task")
+
+    @staticmethod
+    def _same_parts(s: Session, task_id: str, parts: list[PartIn]) -> bool:
+        old = s.exec(
+            select(TaskPart).where(TaskPart.task_id == task_id).order_by(col(TaskPart.order))
+        ).all()
+        return [(p.part_type_id, p.planned_qty) for p in old] == [
+            (p.part_type_id, p.planned_qty) for p in parts
+        ]
 
     @staticmethod
     def _set_parts(s: Session, task_id: str, parts: list[PartIn], replace: bool = False) -> None:

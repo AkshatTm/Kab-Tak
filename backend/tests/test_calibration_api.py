@@ -46,9 +46,14 @@ def ids(client: TestClient) -> dict[str, str]:
 
 
 def finish(
-    client: TestClient, clock: FakeClock, category_id: str, title: str, minutes: int = 20
+    client: TestClient,
+    clock: FakeClock,
+    category_id: str,
+    title: str,
+    minutes: int = 20,
+    parts: list[dict[str, Any]] | None = None,
 ) -> str:
-    body = {"title": title, "estimate_min": 10, "category_id": category_id}
+    body = {"title": title, "estimate_min": 10, "category_id": category_id, "parts": parts or []}
     tid = str(client.post("/api/tasks", json=body).json()["id"])
     client.post(f"/api/tasks/{tid}/start")
     service = cast(FastAPI, client.app).state.get_service()
@@ -159,6 +164,7 @@ def test_reveals_after_the_guess_in_prediction_mode(
     assert [t["title"] for t in reveal["recent"]] == [f"old {n}" for n in (4, 3, 2, 1, 0)]
     assert [r.shown for r in rows(migrated_engine)].count(True) == 1
     assert rows(migrated_engine)[-1].model_version == "levelA-v2"
+    assert reveal["model_level"] == "A"
 
 
 def test_stays_hidden_in_observation(
@@ -226,3 +232,40 @@ def test_a_retry_never_reveals_numbers_for_the_old_guess(
 
     monkeypatch.setattr("app.timer.service.record_prediction", broken)
     assert create(client, category_id=dsa, client_key="k", estimate_min=30)["reveal"] is None
+
+
+def part_ids(client: TestClient) -> dict[str, str]:
+    return {p["key"]: p["id"] for p in client.get("/api/part-types").json()}
+
+
+def lines(client: TestClient, clock: FakeClock, second: str | None = None) -> None:
+    dsa, types = ids(client)["DSA"], part_ids(client)
+    for i, qty in enumerate([1, 2, 3, 1, 2, 3]):
+        parts = [{"part_type_id": types["practice_problem"], "planned_qty": qty}]
+        if second:
+            parts.append({"part_type_id": types[second], "planned_qty": 1 + i % 2 * 3})
+        finish(client, clock, dsa, f"line {i}", minutes=5 + 5 * qty, parts=parts)
+
+
+def test_rates_stay_hidden_in_observation(client: TestClient, clock: FakeClock) -> None:
+    lines(client, clock)
+    assert {c["rates"] is None for c in calibration(client)["categories"]} == {True}
+
+
+def test_rates_appear_in_prediction_mode(client: TestClient, clock: FakeClock) -> None:
+    lines(client, clock)
+    clock.advance(8 * 24 * 60)
+    body = calibration(client)
+    rates = by_name(body, "DSA")["rates"]
+    assert rates["setup_min"] == pytest.approx(5)
+    assert rates["parts"] == [
+        {"label": "Practice problem", "unit": "problems", "min_per_unit": pytest.approx(5)}
+    ]
+    assert by_name(body, "Admin")["rates"] is None
+
+
+def test_a_zero_rate_is_left_out(client: TestClient, clock: FakeClock) -> None:
+    lines(client, clock, second="notes")
+    clock.advance(8 * 24 * 60)
+    rates = by_name(calibration(client), "DSA")["rates"]
+    assert [p["label"] for p in rates["parts"]] == ["Practice problem"]

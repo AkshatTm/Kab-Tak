@@ -1,10 +1,11 @@
 import { Button } from '@astryxdesign/core/Button'
 import { Heading } from '@astryxdesign/core/Heading'
+import { List, ListItem } from '@astryxdesign/core/List'
 import { ProgressBar } from '@astryxdesign/core/ProgressBar'
 import { VStack } from '@astryxdesign/core/VStack'
 import { useQuery } from '@tanstack/react-query'
 import { getCalibration, type CategoryProgress } from '../api/client'
-import { formatMinutes } from '../card/cardState'
+import { formatMinutes, unitLabel } from '../card/cardState'
 import { formatActual, formatRatio, useNow } from '../timer/time'
 import DataTable, { type Column } from './DataTable'
 import ExportButtons from './ExportButtons'
@@ -19,10 +20,20 @@ const COLUMNS: Column[] = [
   { key: 'ratio', header: 'Ratio', width: 72, end: true },
 ]
 
+const about = (value: number) => (value < 10 ? Number(value.toFixed(1)) : Math.round(value))
+
+function rateLines({ setup_min, parts }: NonNullable<CategoryProgress['rates']>) {
+  const lines = parts.map(
+    ({ label, unit, min_per_unit }) =>
+      `${label}: about ${about(min_per_unit)} min per ${unitLabel(unit).replace(/s$/, '')}`,
+  )
+  return setup_min === null ? lines : [...lines, `Setup: about ${about(setup_min)} min per task`]
+}
+
 type Props = { category: CategoryProgress; minDone: number; from: string | null }
 
 function Category({ category, minDone, from }: Props) {
-  const { name, done_count: done, mode, recent } = category
+  const { name, done_count: done, mode, recent, rates } = category
   const learning = mode === 'observation'
   const progress = `Learning ${name} (${Math.min(done, minDone)}/${minDone})`
   const wait = done >= minDone && from ? ` · from ${from}` : ''
@@ -38,6 +49,13 @@ function Category({ category, minDone, from }: Props) {
           max={minDone}
           value={Math.min(done, minDone)}
         />
+      )}
+      {rates && (
+        <List density="compact" edge="flush">
+          {rateLines(rates).map((line) => (
+            <ListItem key={line} label={line} />
+          ))}
+        </List>
       )}
       {recent.length > 0 && (
         <DataTable

@@ -118,9 +118,15 @@ class ChatService:
             question = None
         category_ids = {c.name.casefold(): c.id for c in categories}
         part_ids = {p.key.casefold(): p.id for p in part_types}
-        if intent == "create_task":
+        if intent in ("create_task", "plan_check"):
             cards = [_card(t, text, category_ids, part_ids) for t in tasks]
             reply = question or "Check the card, then confirm."
+            if intent == "plan_check":
+                reply = (
+                    "Check the list on the Plan tab."
+                    if cards
+                    else "Add your tasks on the Plan tab."
+                )
         elif intent == "retro_log":
             retro_cards = [_retro(_card(t, text, category_ids, part_ids), t) for t in tasks]
             reply = question or "Check what you did, then save it."

@@ -10,8 +10,10 @@ dependencies = [
     "alembic>=1.20.1",
     "fastapi>=0.165.0",
     "keyring>=25.7.0",
+    "numpy>=2.5.5",
     "openai>=3.59.0",
     "pydantic-settings>=2.16.3",
+    "scipy>=1.18.1",
     "sqlmodel>=0.0.50",
     "uvicorn>=0.54.0",
 ]
@@ -36,6 +38,10 @@ select = ["E", "F", "I", "UP", "B"]
 strict = true
 plugins = ["pydantic.mypy"]
 untyped_calls_exclude = ["keyring"]
+
+[[tool.mypy.overrides]]
+module = "scipy.*"
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 markers = ["live: hits real network/LLM"]

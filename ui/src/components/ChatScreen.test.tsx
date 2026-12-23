@@ -136,3 +136,19 @@ it('announces through one live region, not the whole conversation', () => {
   expect(screen.getByRole('list', { name: 'Conversation' })).not.toHaveAttribute('aria-live')
   expect(screen.getByRole('status', { name: 'Chat status' })).toBeInTheDocument()
 })
+
+it('hands a plan to the Plan tab without offering to save its tasks', async () => {
+  fakeBackend({
+    'POST /api/chat': answer({ intent: 'plan_check', reply: 'Check the list on the Plan tab.' }),
+  })
+  const onPlan = vi.fn()
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  render(
+    <QueryClientProvider client={client}>
+      <ChatScreen onPlan={onPlan} />
+    </QueryClientProvider>,
+  )
+  send('will these fit?')
+  await waitFor(() => expect(onPlan).toHaveBeenCalledWith([CARD]))
+  expect(screen.queryByRole('form', { name: 'Task card' })).not.toBeInTheDocument()
+})
