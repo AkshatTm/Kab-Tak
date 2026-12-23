@@ -5,7 +5,7 @@
 [![CI](https://github.com/AkshatTm/Kab-Tak/actions/workflows/ci.yml/badge.svg)](https://github.com/AkshatTm/Kab-Tak/actions/workflows/ci.yml)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D6)
 ![Stack](https://img.shields.io/badge/stack-Tauri%202%20·%20Rust%20·%20React%2FTS%20·%20axum%20·%20SQLite-444)
-![License](https://img.shields.io/badge/license-MIT-green)
+![License](https://img.shields.io/badge/license-AGPL--3.0-blue)
 
 **Kab Tak is a local-first desktop app that measures how wrong your time estimates are, and corrects them from your own history.**
 
@@ -278,4 +278,4 @@ plans/        implementation plan and slice plans
 | [docs/adr/](docs/adr) | ADRs 0001–0006 |
 | [PRODUCT.md](PRODUCT.md) · [DESIGN_BRIEF.md](DESIGN_BRIEF.md) | Users, voice, visual direction |
 
-License: [MIT](LICENSE)
+Copyright (C) 2026 AkshatTm. Licensed under the [GNU AGPL v3.0](LICENSE) only: if you reuse or change this code, you must keep this notice and release your source under the same license. Versions published before this change were under MIT.
