@@ -2,6 +2,10 @@
 
 One entry per change to SPEC.md: what changed and why. Newest first.
 
+## 2026-12-23 — S10: retro log, idle detection, export
+- SPEC §2.4: `retro_log` is handled with a card. §3.3: `POST /tasks/retro` body, `pause` takes `idle`, `GET /settings` returns the idle threshold.
+- SPEC §1.5 F16, §3.1: `idle_after_min` setting (default 10).
+
 ## 2026-12-23 — S6: guess-first reveal
 - SPEC §3.3/§3.4: `POST /tasks` answers with `reveal` in prediction mode; `shown` is true only then.
 - SPEC §3.4: the range always contains the point, so `model_version` is now `levelA-v2`.

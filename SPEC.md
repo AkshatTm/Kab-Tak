@@ -52,7 +52,7 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
 - **F13 Mini timer** — small always-on-top window with time used vs my guess.
 - **F14 Export** — all data as JSON and CSV.
 - **F15 Onboarding** — first-run setup for other users: API keys, category list, observation explanation.
-- **F16 Idle detection** — after N minutes of no keyboard/mouse input with a timer running: keep / discard / split.
+- **F16 Idle detection** — after N minutes of no keyboard/mouse input with a timer running: keep / discard / split (only while the app runs on Windows; a stretch that spans a sleep is left to F6).
 
 ### 1.6 Product rules (non-negotiable)
 1. **Guess first, then reveal.** Never show a prediction before the user's own estimate is captured.
@@ -137,7 +137,7 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
 2. **LLM path:** everything else goes to the parser with the system prompt in `chat/prompts/parse_task.md`,
    the list of categories and part types, and up to 10 recent correction examples (few-shot from the user's own fixes).
 3. Output is an **intent**: `create_task | update_task | stop_with_outcome | retro_log | plan_check | question | unknown`.
-S2 handles `create_task`, `question` and `unknown`; the other intents are recognised and answered "not available yet".
+S2 handles `create_task`, `question` and `unknown`, S10 adds `retro_log` (a card for finished work: time taken, and optionally the guess made beforehand, both only if the user wrote them); the other intents are recognised and answered "not available yet".
 4. Anything that creates or changes data is shown as a card and needs confirmation (except fast-path timer commands).
 
 ### 2.5 Timer state machine
@@ -160,7 +160,7 @@ stop − first start.
 | `predictions` | id, task_id, model_level (`A/B/C`), model_version, point_min, low_min, high_min, shown (bool), created_at |
 | `corrections` | id, raw_text, llm_output_json, corrected_json, created_at — used as few-shot examples |
 | `llm_calls` | id, provider, model, latency_ms, ok, error, prompt_tokens, completion_tokens, created_at |
-| `settings` | key, value_json. Keys so far: `day_starts_at` (`"04:00"`), `installed_at` (UTC ISO, written at first DB init), `last_seen_at` (heartbeat, once a minute), `activity_gap` (`{from, to}` of the gap still to be answered), and, optional with a default in code, `observation_days` (7), `observation_min_done` (5), `shrinkage_k` (3), `half_life_days` (21) |
+| `settings` | key, value_json. Keys so far: `day_starts_at` (`"04:00"`), `installed_at` (UTC ISO, written at first DB init), `last_seen_at` (heartbeat, once a minute), `activity_gap` (`{from, to}` of the gap still to be answered), and, optional with a default in code, `observation_days` (7), `observation_min_done` (5), `shrinkage_k` (3), `half_life_days` (21), `idle_after_min` (10, 0 turns idle detection off) |
 | `events` | id, task_id (nullable), type, payload_json, created_at — append-only audit log. Includes `stop_requested` (`{at}`) and `stop_kept` |
 
 Seed part types: `video_watch (content_min)`, `read_theory (units|pages)`, `handwrite_code (problems)`,
@@ -203,13 +203,13 @@ Seed categories: `DSA`, `Theory subject`, `Assignment`, `Project coding`, `Admin
 | `POST /corrections` | `{raw_text, llm_output_json, corrected_json}`, sent when a card was edited before confirm |
 | `POST /tasks` | create from confirmed card. Optional `client_key`: a retry with the same key returns the same task (updated if it has not been started) |
 | `PATCH /tasks/{id}` | edit fields / parts |
-| `POST /tasks/{id}/start` · `/pause` · `/resume` | timer control. `start`/`resume` return 409 `{detail, running_task_id}` when another task is running. `pause` takes optional `{at}` |
+| `POST /tasks/{id}/start` · `/pause` · `/resume` | timer control. `start`/`resume` return 409 `{detail, running_task_id}` when another task is running. `pause` takes optional `{at, idle}`; `idle` sets the session's end reason |
 | `POST /tasks/{id}/stop` | `{outcome, completed_parts?, at?, recovered?}` (legal from running or paused); `recovered` marks the session's end reason |
 | `POST /tasks/{id}/request-stop` | optional `{at}`: remember when the user asked to stop; the timer keeps running until the outcome is given |
 | `POST /tasks/{id}/keep-going` | `{answers_recovery}` (default true): withdraw a pending stop request and, when true, answer the recovery question with "still working". Esc on an outcome prompt sends false |
 | `GET /tasks/recovery` | `null`, or `{task, suggested_at, reason, gap_end, long_gap}` for a timer that ran across a gap. Task bodies carry `stop_requested_at` |
 | `GET /categories` · `GET /part-types` | seeded lookup lists (ids needed to create tasks) |
-| `POST /tasks/retro` | retro log |
+| `POST /tasks/retro` | log finished work: `{title, active_min, category_id?, estimate_min?, outcome, parts, client_key?}`; `source=retro`, `status=stopped`, no sessions, no prediction |
 | `GET /tasks?date=YYYY-MM-DD` | today/any day view |
 | `GET /tasks/current` | the running task, else the most recently paused one; `closed_min` + `open_session_start` give elapsed time |
 | `GET /tasks/running` | current running task (for recovery + mini timer) |
@@ -217,7 +217,8 @@ Seed categories: `DSA`, `Theory subject`, `Assignment`, `Project coding`, `Admin
 | `GET /insights?range=7d|30d|all` | metrics for the insights screen |
 | `POST /plan/check` | `{tasks[], available_min}` → realistic total, P(fit), drop suggestions |
 | `GET /export?format=json|csv` | full export |
-| `GET/PUT /settings` | thresholds, API keys status (never return keys), categories |
+| `GET /settings` | `{idle_after_min}`; API key status and editing are not built yet |
+| `PUT /settings` | thresholds, API keys status (never return keys), categories |
 
 Auth: the Tauri shell passes a random per-launch token; the backend rejects requests without it and binds to 127.0.0.1 only. The token travels in the `X-KabTak-Token` header on every `/api/*` request. CORS allows only `http://localhost:5173` (dev) and `http://tauri.localhost` (release).
 
