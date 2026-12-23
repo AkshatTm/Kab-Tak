@@ -17,6 +17,7 @@ from app import paths
 from app.api.calibration import router as calibration_router
 from app.api.chat import router as chat_router
 from app.api.health import router as health_router
+from app.api.plan import router as plan_router
 from app.api.tasks import register_errors
 from app.api.tasks import router as tasks_router
 from app.chat.service import ChatService, Completer
@@ -113,6 +114,7 @@ def create_app(
     app.include_router(tasks_router)
     app.include_router(chat_router)
     app.include_router(calibration_router)
+    app.include_router(plan_router)
     register_errors(app)
 
     @app.exception_handler(RequestValidationError)

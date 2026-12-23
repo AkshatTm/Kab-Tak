@@ -6,7 +6,15 @@ from pydantic import BaseModel
 from sqlalchemy import literal_column
 from sqlmodel import Session, col, select
 
-from app.calib.level_a import MODEL_VERSION, Sample, bias, forecast
+from app.calib.level_a import (
+    _POOL_BELOW,
+    MODEL_VERSION,
+    Sample,
+    bias,
+    forecast,
+    log_ratio,
+    weight,
+)
 from app.db.models import Category, Prediction, Setting, Task
 
 Mode = Literal["observation", "prediction"]
@@ -100,6 +108,30 @@ def _recent(tasks: list[Task]) -> list[RecentOut]:
         )
         for t in tasks[:_RECENT]
     ]
+
+
+def spread(
+    s: Session, category_id: str | None, now: datetime
+) -> tuple[float, list[tuple[float, float]]] | None:
+    installed, days, min_done = _rules(s)
+    if category_id is None:
+        return None
+    if mode(len(_newest_done(s, category_id)), installed, now, days, min_done) != "prediction":
+        return None
+    train = samples(s, now)
+    k = setting(s, "shrinkage_k", K)
+    half_life = setting(s, "half_life_days", HALF_LIFE)
+    own = [x for x in train if x.category_id == category_id]
+    chosen = own if len(own) >= _POOL_BELOW else train
+    centre = {c: bias(train, c, k, half_life) for c in {x.category_id for x in chosen}}
+    residuals = [
+        (
+            log_ratio(x.estimate_min, x.actual_min) - centre[x.category_id],
+            weight(x.age_days, x.retro, half_life),
+        )
+        for x in chosen
+    ]
+    return math.exp(bias(train, category_id, k, half_life)), [r for r in residuals if r[1] > 0]
 
 
 def calibration(s: Session, now: datetime) -> CalibrationOut:
