@@ -123,6 +123,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/plan/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Plan Check */
+        post: operations["plan_check_api_plan_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/tasks": {
         parameters: {
             query?: never;
@@ -554,6 +571,46 @@ export interface components {
             /** At */
             at?: string | null;
         };
+        /** PlanIn */
+        PlanIn: {
+            /** Available Min */
+            available_min: number;
+            /** Tasks */
+            tasks: components["schemas"]["PlanTaskIn"][];
+        };
+        /** PlanOut */
+        PlanOut: {
+            after: components["schemas"]["TotalsOut"] | null;
+            /** Buffer Min */
+            buffer_min: number;
+            /** Drop */
+            drop: number[];
+            /** Face Value */
+            face_value: number[];
+            /** Median Min */
+            median_min: number;
+            /** P80 Min */
+            p80_min: number;
+            /** P Fit */
+            p_fit: number;
+        };
+        /** PlanTaskIn */
+        PlanTaskIn: {
+            /** Category Id */
+            category_id?: string | null;
+            /** Estimate Min */
+            estimate_min: number;
+            /**
+             * Low Priority
+             * @default false
+             */
+            low_priority: boolean;
+            /**
+             * Tentative
+             * @default false
+             */
+            tentative: boolean;
+        };
         /** RatesOut */
         RatesOut: {
             /** Parts */
@@ -724,6 +781,15 @@ export interface components {
             tentative?: boolean | null;
             /** Title */
             title?: string | null;
+        };
+        /** TotalsOut */
+        TotalsOut: {
+            /** Median Min */
+            median_min: number;
+            /** P80 Min */
+            p80_min: number;
+            /** P Fit */
+            p_fit: number;
         };
         /** ValidationError */
         ValidationError: {
@@ -931,6 +997,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PartTypeOut"][];
+                };
+            };
+        };
+    };
+    plan_check_api_plan_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

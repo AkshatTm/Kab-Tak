@@ -114,11 +114,17 @@ class ChatService:
         question = result.clarifying_question
         if question and _TIME_UNIT.search(question):
             question = None
-        if intent == "create_task":
+        if intent in ("create_task", "plan_check"):
             category_ids = {c.name.casefold(): c.id for c in categories}
             part_ids = {p.key.casefold(): p.id for p in part_types}
             cards = [_card(t, text, category_ids, part_ids) for t in tasks]
             reply = question or "Check the card, then confirm."
+            if intent == "plan_check":
+                reply = (
+                    "Check the list on the Plan tab."
+                    if cards
+                    else "Add your tasks on the Plan tab."
+                )
         elif intent in ("question", "unknown"):
             reply = question or "Tell me the task you want to work on."
         else:

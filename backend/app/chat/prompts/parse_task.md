@@ -23,10 +23,10 @@ Reply with one JSON object and nothing else: no prose, no code fences.
 - update_task: the user changes a task that already exists.
 - stop_with_outcome: the user reports that the current work ended, or how it went.
 - retro_log: the user reports work already finished that was never timed.
-- plan_check: the user asks whether their plan fits the time they have.
+- plan_check: the user asks whether a list of tasks fits the time they have. List the tasks in "task" and "extra_tasks", each with its own guess. The time the user has available is not any task's estimate.
 - question: the user asks something about the app or their data.
 - unknown: anything else.
-For every intent except create_task, set "task" to null and "extra_tasks" to [].
+For every intent except create_task and plan_check, set "task" to null and "extra_tasks" to [].
 
 ## Durations
 - Never invent or suggest a duration. You do not know how long anything takes.

@@ -200,13 +200,36 @@ def test_question_and_unknown_reply_without_cards(engine: Engine, intent: str) -
     assert ChatService(engine, FakeCompleter(silent)).parse("hmm").reply
 
 
-@pytest.mark.parametrize("intent", ["update_task", "stop_with_outcome", "retro_log", "plan_check"])
+@pytest.mark.parametrize("intent", ["update_task", "stop_with_outcome", "retro_log"])
 def test_unsupported_intents_are_not_available_yet(engine: Engine, intent: str) -> None:
     result = ParseResult.model_validate({"intent": intent, "task": {"title": "x"}})
     response = ChatService(engine, FakeCompleter(result)).parse("something")
     assert response.intent == intent
     assert response.reply == "That isn't available yet."
     assert response.cards == []
+
+
+def test_a_plan_check_lists_the_tasks_without_saving(engine: Engine) -> None:
+    result = ParseResult(
+        intent="plan_check",
+        task=ParsedTask(title="Graphs", estimate_min=40),
+        extra_tasks=[ParsedTask(title="Notes", estimate_min=25, tentative=True)],
+    )
+    text = "Will graphs 40 min and maybe notes fit in 2 hours?"
+    response = ChatService(engine, FakeCompleter(result)).parse(text)
+    assert response.intent == "plan_check"
+    assert [(c.title, c.estimate_min, c.tentative) for c in response.cards] == [
+        ("Graphs", 40, False),
+        ("Notes", None, True),
+    ]
+    assert "Plan" in response.reply
+
+
+def test_a_plan_check_without_tasks_points_to_the_plan_tab(engine: Engine) -> None:
+    result = ParseResult(intent="plan_check")
+    response = ChatService(engine, FakeCompleter(result)).parse("will it fit?")
+    assert (response.intent, response.cards) == ("plan_check", [])
+    assert "Plan" in response.reply
 
 
 def test_create_task_without_a_task_is_unknown(engine: Engine) -> None:
