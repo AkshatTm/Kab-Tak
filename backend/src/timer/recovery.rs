@@ -21,5 +21,15 @@ pub fn suggest_stop(
     gap_to: DateTime<Utc>,
     stop_requested: Option<DateTime<Utc>>,
 ) -> Option<Suggestion> {
-    todo!()
+    if session_start >= gap_to {
+        return None;
+    }
+    let requested = stop_requested.filter(|at| gap_from.is_none_or(|from| *at <= from));
+    let seen = gap_from.filter(|from| session_start < *from && *from <= gap_to);
+    let (at, reason) = match (requested, seen) {
+        (Some(at), _) => (at, Reason::StopRequested),
+        (None, Some(at)) => (at, Reason::LastSeen),
+        (None, None) => (session_start, Reason::Started),
+    };
+    Some(Suggestion { at, reason })
 }
