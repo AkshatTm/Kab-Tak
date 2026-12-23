@@ -2,6 +2,7 @@ mod backend;
 mod export;
 mod idle;
 mod shell;
+mod update;
 
 use tauri_plugin_log::{Target, TargetKind};
 
@@ -24,6 +25,8 @@ pub fn run() {
         .build(),
     )
     .plugin(tauri_plugin_notification::init())
+    .plugin(tauri_plugin_updater::Builder::new().build())
+    .manage(update::Pending::default())
     .manage(backend::Backend::new())
     .manage(idle::Threshold::default())
     .invoke_handler(tauri::generate_handler![
@@ -31,7 +34,9 @@ pub fn run() {
       shell::show_main,
       shell::notify,
       idle::set_idle_threshold,
-      export::save_export
+      export::save_export,
+      update::check_update,
+      update::install_update
     ])
     .on_window_event(shell::on_window_event)
     .setup(|app| {

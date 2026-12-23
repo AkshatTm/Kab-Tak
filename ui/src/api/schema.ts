@@ -183,7 +183,8 @@ export interface paths {
         };
         /** Settings */
         get: operations["settings_api_settings_get"];
-        put?: never;
+        /** Save Settings */
+        put: operations["save_settings_api_settings_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -834,10 +835,23 @@ export interface components {
             /** Recent */
             recent: components["schemas"]["RecentOut"][];
         };
+        /** SettingsIn */
+        SettingsIn: {
+            /** Keys */
+            keys?: {
+                [key: string]: string;
+            } | null;
+            /** New Category */
+            new_category?: string | null;
+        };
         /** SettingsOut */
         SettingsOut: {
             /** Idle After Min */
             idle_after_min: number;
+            /** Keys */
+            keys: {
+                [key: string]: boolean;
+            };
         };
         /** StopIn */
         StopIn: {
@@ -1292,6 +1306,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SettingsOut"];
+                };
+            };
+        };
+    };
+    save_settings_api_settings_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettingsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

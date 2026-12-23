@@ -31,6 +31,7 @@ mod retro;
 mod server;
 mod service;
 mod service_props;
+mod settings_api;
 mod shadow;
 mod sidecar;
 mod studyday;

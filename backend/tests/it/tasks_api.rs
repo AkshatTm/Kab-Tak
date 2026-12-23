@@ -104,12 +104,12 @@ fn a_failed_prediction_is_not_an_http_error() {
 #[test]
 fn an_idle_pause_over_http_is_recorded_as_idle() {
     let server = Server::new();
-    assert_eq!(server.get("/api/settings"), json!({"idle_after_min": 10}));
+    assert_eq!(server.get("/api/settings")["idle_after_min"], 10);
     server
         .db
         .write(|tx| put_setting(tx, "idle_after_min", &3.into()))
         .unwrap();
-    assert_eq!(server.get("/api/settings"), json!({"idle_after_min": 3}));
+    assert_eq!(server.get("/api/settings")["idle_after_min"], 3);
     let id = server.task("x");
     let started = server.post(&format!("/api/tasks/{id}/start"), json!({}), 200);
     let body = json!({"at": started["open_session_start"], "idle": true});

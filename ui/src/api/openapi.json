@@ -1359,15 +1359,58 @@
         "title": "RevealOut",
         "type": "object"
       },
+      "SettingsIn": {
+        "properties": {
+          "keys": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "maxLength": 512,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Keys"
+          },
+          "new_category": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Category"
+          }
+        },
+        "title": "SettingsIn",
+        "type": "object"
+      },
       "SettingsOut": {
         "properties": {
           "idle_after_min": {
             "title": "Idle After Min",
             "type": "integer"
+          },
+          "keys": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "title": "Keys",
+            "type": "object"
           }
         },
         "required": [
-          "idle_after_min"
+          "idle_after_min",
+          "keys"
         ],
         "title": "SettingsOut",
         "type": "object"
@@ -2227,6 +2270,42 @@
           }
         },
         "summary": "Settings"
+      },
+      "put": {
+        "operationId": "save_settings_api_settings_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Settings"
       }
     },
     "/api/tasks": {

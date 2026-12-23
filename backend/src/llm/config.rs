@@ -1,8 +1,9 @@
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use serde::Deserialize;
 
-use crate::llm::vault::{CredentialStore, SystemStore, vault_key};
+use crate::llm::vault::{CredentialStore, SystemStore, save_key, vault_key};
 use crate::{Error, Result};
 
 pub const LLM_TOML: &str = include_str!("../../../config/llm.toml");
@@ -30,13 +31,15 @@ pub fn load_config() -> Result<LlmConfig> {
     parse_config(LLM_TOML)
 }
 
+#[derive(Clone)]
 pub struct ProviderKeys {
     env: HashMap<String, String>,
-    store: Box<dyn CredentialStore>,
+    store: Arc<dyn CredentialStore>,
 }
 
 impl ProviderKeys {
     pub fn new(env: HashMap<String, String>, store: Box<dyn CredentialStore>) -> Self {
+        let store = Arc::from(store);
         Self { env, store }
     }
 
@@ -50,6 +53,11 @@ impl ProviderKeys {
             })
             .collect();
         Self::new(env, Box::new(SystemStore))
+    }
+
+    pub fn save(&self, key_env: &str, key: &str) -> Result<()> {
+        save_key(self.store.as_ref(), key_env, key)
+            .map_err(|code| Error::Internal(format!("credential manager: error {code}")))
     }
 
     pub fn get(&self, key_env: &str) -> String {

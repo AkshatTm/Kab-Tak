@@ -9,6 +9,8 @@ use kabtak_backend::api::{AppState, router};
 use kabtak_backend::chat::service::ChatService;
 use kabtak_backend::db::Db;
 use kabtak_backend::db::rows::put_setting;
+use kabtak_backend::llm::config::{ProviderKeys, load_config};
+use kabtak_backend::llm::vault::MemoryStore;
 use kabtak_backend::timer::service::TaskService;
 use kabtak_backend::{TOKEN_HEADER, time::Clock};
 use serde_json::Value;
@@ -200,6 +202,8 @@ fn app(db: Arc<Db>) -> Router {
         tasks,
         chat,
         token: TOKEN.into(),
+        keys: ProviderKeys::new(Default::default(), Box::new(MemoryStore::default())),
+        providers: load_config().unwrap().providers.into(),
     })
 }
 

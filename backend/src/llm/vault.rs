@@ -1,3 +1,6 @@
+use std::collections::HashMap;
+use std::sync::{Arc, Mutex, PoisonError};
+
 pub const SERVICE: &str = "KabTak";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -8,6 +11,32 @@ pub struct Credential {
 
 pub trait CredentialStore: Send + Sync {
     fn read(&self, target: &str) -> std::result::Result<Option<Credential>, u32>;
+
+    fn write(&self, _target: &str, _user_name: &str, _blob: &[u8]) -> std::result::Result<(), u32> {
+        Err(NOT_SUPPORTED)
+    }
+}
+
+const NOT_SUPPORTED: u32 = 50;
+
+#[derive(Clone, Default)]
+pub struct MemoryStore(Arc<Mutex<HashMap<String, Credential>>>);
+
+impl CredentialStore for MemoryStore {
+    fn read(&self, target: &str) -> std::result::Result<Option<Credential>, u32> {
+        let entries = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        Ok(entries.get(target).cloned())
+    }
+
+    fn write(&self, target: &str, user_name: &str, blob: &[u8]) -> std::result::Result<(), u32> {
+        let credential = Credential {
+            user_name: user_name.to_owned(),
+            blob: blob.to_vec(),
+        };
+        let mut entries = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        entries.insert(target.to_owned(), credential);
+        Ok(())
+    }
 }
 
 pub struct SystemStore;
@@ -49,6 +78,30 @@ impl CredentialStore for SystemStore {
             Ok(Some(Credential { user_name, blob }))
         }
     }
+
+    fn write(&self, target: &str, user_name: &str, blob: &[u8]) -> std::result::Result<(), u32> {
+        use windows_sys::Win32::Foundation::GetLastError;
+        use windows_sys::Win32::Security::Credentials::{
+            CRED_PERSIST_LOCAL_MACHINE, CRED_TYPE_GENERIC, CREDENTIALW, CredWriteW,
+        };
+
+        let mut target: Vec<u16> = target.encode_utf16().chain([0]).collect();
+        let mut user_name: Vec<u16> = user_name.encode_utf16().chain([0]).collect();
+        let size = u32::try_from(blob.len()).map_err(|_| NOT_SUPPORTED)?;
+        unsafe {
+            let mut entry: CREDENTIALW = std::mem::zeroed();
+            entry.Type = CRED_TYPE_GENERIC;
+            entry.TargetName = target.as_mut_ptr();
+            entry.UserName = user_name.as_mut_ptr();
+            entry.CredentialBlob = blob.as_ptr().cast_mut();
+            entry.CredentialBlobSize = size;
+            entry.Persist = CRED_PERSIST_LOCAL_MACHINE;
+            if CredWriteW(&entry, 0) == 0 {
+                return Err(GetLastError());
+            }
+        }
+        Ok(())
+    }
 }
 
 #[cfg(not(windows))]
@@ -72,6 +125,19 @@ fn find(store: &dyn CredentialStore, name: &str) -> std::result::Result<Option<C
         Some(entry) if entry.user_name == name => Ok(Some(entry)),
         _ => store.read(&format!("{name}@{SERVICE}")),
     }
+}
+
+pub fn save_key(
+    store: &dyn CredentialStore,
+    name: &str,
+    key: &str,
+) -> std::result::Result<(), u32> {
+    let target = match store.read(SERVICE)? {
+        Some(entry) if entry.user_name == name => SERVICE.to_owned(),
+        _ => format!("{name}@{SERVICE}"),
+    };
+    let blob: Vec<u8> = key.encode_utf16().flat_map(u16::to_le_bytes).collect();
+    store.write(&target, name, &blob)
 }
 
 pub fn vault_key(store: &dyn CredentialStore, name: &str) -> String {

@@ -51,7 +51,8 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
 - **F12 Plan check** — paste a list of tasks with guesses → realistic total, chance it fits in available hours, what to drop.
 - **F13 Mini timer** — small always-on-top window with time used vs my guess.
 - **F14 Export** — all data as JSON and CSV.
-- **F15 Onboarding** — first-run setup for other users: API keys, category list, observation explanation.
+- **F15 Onboarding** — first-run setup for other users: API keys, category list, observation explanation. It opens only when no provider key is configured and needs one key to finish (the key is not checked over the network, so this works offline); if Windows refuses to store it, the user may continue without one. Keys and categories stay editable on the Settings tab.
+- **F17 Updates** — at launch the installed app asks GitHub for a newer release. A failed check is silent. Nothing is downloaded or installed until the user presses *Install and restart*; the download's signature is verified against the key built into the app.
 - **F16 Idle detection** — after N minutes of no keyboard/mouse input with a timer running: keep / discard / split (only while the app runs on Windows; a stretch that spans a sleep is left to F6).
 
 ### 1.6 Product rules (non-negotiable)
@@ -103,6 +104,7 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
 | Modelling | own Lawson–Hanson NNLS and seeded random generator |
 | Secrets | Environment (`.env` in dev), else Windows Credential Manager (service `KabTak`). The installed app reads no `.env` |
 | Tests | cargo test, proptest, Playwright; Vitest for UI units |
+| Release | Unsigned NSIS installer; a `v*` tag builds it and publishes a GitHub Release with signed updater files and `latest.json` |
 | Lint | cargo clippy (Rust); eslint, tsc (UI) |
 | CI | GitHub Actions on `windows-latest` |
 
@@ -217,8 +219,8 @@ Seed categories: `DSA`, `Theory subject`, `Assignment`, `Project coding`, `Admin
 | `GET /insights?range=7d|30d|all` | `{range, window, categories[], trend[], model}` (default `all`; the range is on the stop time). `categories`: `{category_id, name, count, median_r}`, only categories in prediction mode. `trend`: `{at, error}`, the median \|r\| of the last `window` (10) guesses up to each task, all categories, reaching back before the range. `model`: `{count, coverage, gut_error, model_error, improvement}` over evaluated tasks of prediction-mode categories that have a stored prediction: the newest A or C row saved before the first start (C wins), shown or not; all null when `count` is 0 |
 | `POST /plan/check` | `{tasks: [{estimate_min, category_id?, tentative?, low_priority?}], available_min}` → `{median_min, p80_min, p_fit, buffer_min, face_value, drop, after}`; `face_value` and `drop` are positions in `tasks`, `after` is the totals without the dropped tasks. Saves nothing |
 | `GET /export?format=json|csv` | full export |
-| `GET /settings` | `{idle_after_min}`; API key status and editing are not built yet |
-| `PUT /settings` | thresholds, API keys status (never return keys), categories |
+| `GET /settings` | `{idle_after_min, keys}`; `keys` is `{provider: configured}`, never a key |
+| `PUT /settings` | `{keys?: {provider: key}, new_category?}` → the same body as `GET`. Keys (printable ASCII, up to 512 characters) go to Windows Credential Manager and take effect without restart; a key set in the environment still wins. A category name is up to 60 characters and unique ignoring case. Thresholds are not editable yet |
 
 Auth: the Tauri shell passes a random per-launch token; the backend rejects requests without it and binds to 127.0.0.1 only. The token travels in the `X-KabTak-Token` header on every `/api/*` request. CORS allows only `http://localhost:5173` (dev) and `http://tauri.localhost` (release).
 

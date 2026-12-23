@@ -3,6 +3,8 @@ use std::time::Duration;
 
 use kabtak_backend::db::Db;
 use kabtak_backend::llm::Completer;
+use kabtak_backend::llm::config::ProviderKeys;
+use kabtak_backend::llm::vault::MemoryStore;
 use kabtak_backend::timer::service::TaskService;
 use kabtak_backend::{Config, Running, TOKEN_HEADER, start};
 use serde_json::{Value, json};
@@ -34,6 +36,7 @@ pub struct Server {
     pub db: Arc<Db>,
     pub clock: Arc<FakeClock>,
     pub svc: TaskService,
+    pub vault: MemoryStore,
     completer: Arc<dyn Completer>,
     heartbeat: Duration,
     running: Option<Running>,
@@ -99,6 +102,7 @@ impl Server {
             db,
             clock,
             svc,
+            vault: MemoryStore::default(),
             completer,
             heartbeat,
             running: None,
@@ -111,6 +115,8 @@ impl Server {
         let mut config = config(&self.url, self.clock.clone());
         config.completer = Some(self.completer.clone());
         config.heartbeat = self.heartbeat;
+        let vault = Box::new(self.vault.clone());
+        config.keys = Some(ProviderKeys::new(Default::default(), vault));
         self.running = Some(start(config).unwrap());
     }
 

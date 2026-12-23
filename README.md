@@ -70,10 +70,10 @@ Phase 1 is built in vertical slices; each one is a merged PR with tests and scre
 | S5 Observation mode | Per-category guess vs actual, "Learning DSA (3/5)", Level A predictions stored silently (shadow mode) | ✅ [#7](https://github.com/AkshatTm/Kab-Tak/pull/7) |
 | S6 Prediction mode | Type a guess → see calibrated time, range and your last 5 similar tasks | ✅ [#9](https://github.com/AkshatTm/Kab-Tak/pull/9) |
 | S7 Level B + C | Content rates via weighted NNLS, inverse-variance blend, walk-forward backtest | ✅ [#12](https://github.com/AkshatTm/Kab-Tak/pull/12) |
-| S8 Insights | Bias by category, gut-error trend, interval coverage, model vs gut | ⏳ planned |
+| S8 Insights | Bias by category, gut-error trend, interval coverage, model vs gut | ✅ [#15](https://github.com/AkshatTm/Kab-Tak/pull/15) |
 | S9 Plan check | Paste tonight's tasks + hours → realistic total, P(fit), what to drop (Monte Carlo) | ✅ [#11](https://github.com/AkshatTm/Kab-Tak/pull/11) |
 | S10 Retro log, idle, export | "I did CN unit 1 for ~40 min"; idle keep / discard / split; JSON/CSV export | ✅ [#10](https://github.com/AkshatTm/Kab-Tak/pull/10) |
-| S11 Ship for others | Onboarding, signed installer, GitHub Release, auto-update | ⏳ planned |
+| S11 Ship for others | Onboarding, installer, GitHub Release, in-app updates | 🚧 built, not yet released |
 
 The backend was ported from Python to Rust after S10 ([ADR 0006](docs/adr/0006-rust-backend.md)).
 The live parser eval set is in `backend/tests/fixtures/chat_eval.jsonl`. Full log: [PROGRESS.md](PROGRESS.md).
@@ -214,9 +214,14 @@ Built in the terminal with an AI coding assistant (Claude Code), under a written
 ## Getting started
 
 ### Install (Windows)
-Build the installer with `./scripts/build-desktop.ps1`, then run the `*-setup.exe` it prints. It installs for your
-user only, without admin rights. The installer is unsigned, so SmartScreen may warn: *More info* → *Run anyway* if
-you trust your own build.
+1. Download the `*-setup.exe` from the [latest release](https://github.com/AkshatTm/Kab-Tak/releases/latest), or
+   build it yourself with `./scripts/build-desktop.ps1`.
+2. Run it. **The installer is not code-signed, so Windows SmartScreen will warn** ("Windows protected your PC"):
+   choose *More info* → *Run anyway*. It installs for your user only, without admin rights.
+3. On first run, paste one free API key (Groq, Cerebras or Gemini). It is saved in Windows Credential Manager.
+
+When a newer release exists, Kab Tak says so at launch. Nothing is installed until you choose *Install and restart*.
+Updates are verified against a signing key built into the app.
 
 - The X button hides Kab Tak to the tray. To quit, use **Quit** in the tray menu.
 - Check-ins use Windows notifications. If they are off in Windows Settings → System → Notifications, you only see
@@ -243,16 +248,9 @@ The live parser eval calls the real providers:
 `cargo test -p kabtak-backend --test it live_chat_eval -- --ignored --nocapture`.
 
 ### API keys
-The app reads each key from the environment first, then from Windows Credential Manager. The installed app reads
-no `.env`, so store the keys once. Each command prompts for the key, so it stays out of your shell history; type or
-paste it at the prompt. Keep the name the same in both places. Skip a provider you have no key for; with no key at
-all you can still fill the task card by hand.
-```powershell
-cmdkey /generic:GROQ_API_KEY@KabTak /user:GROQ_API_KEY /pass
-cmdkey /generic:CEREBRAS_API_KEY@KabTak /user:CEREBRAS_API_KEY /pass
-cmdkey /generic:GEMINI_API_KEY@KabTak /user:GEMINI_API_KEY /pass
-```
-Restart the app afterwards. To remove one: `cmdkey /delete:GROQ_API_KEY@KabTak`.
+Add or replace keys on the **Settings** tab; a new key works at once. The app reads each key from an environment
+variable first (`GROQ_API_KEY`, `CEREBRAS_API_KEY`, `GEMINI_API_KEY`), then from Windows Credential Manager. To
+remove a saved key: `cmdkey /delete:GROQ_API_KEY@KabTak`.
 
 ---
 

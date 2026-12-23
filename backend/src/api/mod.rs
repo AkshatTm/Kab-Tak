@@ -4,6 +4,7 @@ pub mod export;
 pub mod health;
 pub mod plan;
 pub mod schemas;
+pub mod settings;
 pub mod tasks;
 
 use std::sync::Arc;
@@ -18,6 +19,7 @@ use subtle::ConstantTimeEq;
 
 use crate::chat::service::ChatService;
 use crate::db::Db;
+use crate::llm::config::{ProviderConfig, ProviderKeys};
 use crate::timer::service::TaskService;
 use crate::{Error, ORIGINS, Result, TOKEN_HEADER};
 
@@ -30,6 +32,8 @@ pub struct AppState {
     pub tasks: Arc<TaskService>,
     pub chat: Arc<ChatService>,
     pub token: Arc<str>,
+    pub keys: ProviderKeys,
+    pub providers: Arc<[ProviderConfig]>,
 }
 
 pub fn router(state: AppState) -> Router {
@@ -40,6 +44,7 @@ pub fn router(state: AppState) -> Router {
         .merge(calibration::routes())
         .merge(export::routes())
         .merge(plan::routes())
+        .merge(settings::routes())
         .fallback(|| async { detail(StatusCode::NOT_FOUND, "Not Found") })
         .method_not_allowed_fallback(|| async {
             detail(StatusCode::METHOD_NOT_ALLOWED, "Method Not Allowed")

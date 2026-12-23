@@ -2,10 +2,10 @@
 
 ## Resume block
 <!-- /resume reads this. /done rewrites it. Keep it short. -->
-- **Current work:** S8 Insights, the Schibsted Grotesk font and `npm audit fix`, on branch `slice/S8-insights`. Not pushed or merged.
-- **Merged on `main`:** S0–S7, S9, S10, the Rust port (#13). **Not started:** S11 Ship for others.
-- **Open on the port:** installer build and install / quit / relaunch check; opening a copy of the real database.
-- **Next:** S11, then `/ponytail-audit` + `/ponytail-debt`.
+- **Current work:** S11 Ship for others, on branch `slice/S11-ship`. Not pushed or merged, no tag.
+- **Merged on `main`:** S0–S10, the Rust port (#13), the relicense (#14), S8 (#15).
+- **Open for S11:** first release (tag `v0.1.0`, then publish the draft release by hand after checking it), install walkthrough on a fresh Windows profile, update `v0.1.0` → `v0.1.1`.
+- **Next:** `/ponytail-audit` + `/ponytail-debt`, then the release.
 - **Notes:** S4 desktop checks are partly unchecked (see Known gaps from S4). Dev runs should use a tmp `KABTAK_DB_URL`.
 
 ## Slice log
@@ -24,6 +24,14 @@
 | S10 | not recorded | #10 | pytest 517 passed; vitest 182, Playwright 7, cargo test 13; screenshot `docs/screenshots/S10-retro-card.png` | Nothing run inside the Tauri window |
 | Rust port | not recorded | (not yet) | cargo test 333 passed, 1 ignored (live eval); clippy clean; UI 192 tests, typecheck, lint; 9 Playwright; behaviour frozen in `backend/tests/golden/` (`plans/RUST_PORT.md`) | No code comments (owner rule) |
 | S8 | Sonnet 5.6 | (not yet) | cargo test (326 in `it`, 1 ignored), clippy clean; UI 198 tests, typecheck, lint, build; 10 Playwright; screenshots `docs/screenshots/S8-*.png` | No separate review or design audit |
+| S11 | Sonnet 5.6 | (not yet) | cargo test --workspace green (332 in `it`, 1 ignored), clippy clean; UI 206 tests, typecheck, lint, build; 11 Playwright; installer 6.31 MiB built without signing secrets; screenshots `docs/screenshots/S11-*.png` | First release, fresh-profile walkthrough and update test still open; no separate review or design audit |
+
+## Known gaps from S11
+- Never run: writing to the real Credential Manager (tests use a memory store), the release workflow, the update check and install, the installed app's onboarding.
+- The update check runs once per launch; an app left in the tray is not told about a release until it is restarted.
+- Review fixes (updater failure restart, draft release checks, onboarding banner and skip) have not run in the installed app or in CI. After a failed installer launch the app waits briefly for the toast, then restarts; with notifications off the reason is only in the log.
+- A saved key cannot be removed in the app (`cmdkey /delete`). A key set in an environment variable wins over a saved one.
+- Thresholds and existing categories cannot be edited in the app.
 
 ## Known gaps from S8
 - Flaky test on Windows: in full parallel runs an HTTP test can fail with `ConnectionAborted` (10053), seen in `golden_http::golden_session_replays`. One source (tokenless requests in `openapi.rs`) is fixed.

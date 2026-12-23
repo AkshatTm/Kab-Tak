@@ -54,3 +54,21 @@ fn install_and_uninstall_close_the_app_before_the_backend() {
     .expect("kills the backend with the system taskkill");
   assert!(app < wait && wait < backend);
 }
+
+#[test]
+fn the_updater_reads_the_latest_github_release_and_checks_signatures() {
+  let updater = &json("tauri.conf.json")["plugins"]["updater"];
+  assert_eq!(
+    updater["endpoints"],
+    serde_json::json!(["https://github.com/AkshatTm/Kab-Tak/releases/latest/download/latest.json"])
+  );
+  assert!(updater["pubkey"].as_str().unwrap().len() > 40);
+}
+
+#[test]
+fn only_the_release_build_needs_the_signing_key() {
+  for ordinary in ["tauri.conf.json", "tauri.bundle.conf.json"] {
+    assert!(json(ordinary)["bundle"]["createUpdaterArtifacts"].is_null());
+  }
+  assert_eq!(json("tauri.release.conf.json")["bundle"]["createUpdaterArtifacts"], true);
+}

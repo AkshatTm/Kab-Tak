@@ -7,9 +7,7 @@ use axum::routing::{get, post};
 use axum::{Json, Router};
 
 use crate::Result;
-use crate::api::schemas::{
-    CategoryOut, CreatedTaskOut, PartTypeOut, RecoveryOut, SettingsOut, TaskOut,
-};
+use crate::api::schemas::{CategoryOut, CreatedTaskOut, PartTypeOut, RecoveryOut, TaskOut};
 use crate::api::{AppState, blocking};
 use crate::timer::inputs::{KeepGoingIn, PauseIn, RetroIn, StopIn, TaskCreate, TaskPatch};
 use crate::timer::service::{TaskService, TaskView};
@@ -32,7 +30,6 @@ pub fn routes() -> Router<AppState> {
         .route("/api/tasks/{task_id}/stop", post(stop))
         .route("/api/tasks/{task_id}/request-stop", post(request_stop))
         .route("/api/tasks/{task_id}/keep-going", post(keep_going))
-        .route("/api/settings", get(settings))
         .route("/api/categories", get(categories))
         .route("/api/part-types", get(part_types))
 }
@@ -126,15 +123,6 @@ async fn keep_going(State(state): State<AppState>, Path(id): Path<String>, body:
     let data: KeepGoingIn = parse_optional_body(&body)?.unwrap_or_default();
     task(state, move |tasks| {
         tasks.keep_going(&id, data.answers_recovery)
-    })
-    .await
-}
-
-async fn settings(State(state): State<AppState>) -> Result<Json<SettingsOut>> {
-    blocking(move || {
-        Ok(SettingsOut {
-            idle_after_min: state.tasks.idle_after_min()?,
-        })
     })
     .await
 }

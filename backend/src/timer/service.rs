@@ -189,6 +189,23 @@ impl TaskService {
         self.db.read(|c| Category::select(c, "ORDER BY name", []))
     }
 
+    pub fn add_category(&self, name: &str) -> Result<()> {
+        let folded = name.to_lowercase();
+        self.db.write(|tx| {
+            let found = Category::select(tx, "", [])?;
+            if found.iter().any(|c| c.name.to_lowercase() == folded) {
+                return Err(Error::BadInput("that category already exists".into()));
+            }
+            Category {
+                id: new_id(),
+                name: name.to_owned(),
+                parent_id: None,
+                created_at: self.clock.now(),
+            }
+            .insert(tx)
+        })
+    }
+
     pub fn part_types(&self) -> Result<Vec<PartType>> {
         self.db
             .read(|c| PartType::select(c, "ORDER BY \"key\"", []))

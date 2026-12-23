@@ -1,3 +1,5 @@
+use std::collections::BTreeMap;
+
 use chrono::{DateTime, Utc};
 use serde::Serialize;
 use serde_json::{Map, Value};
@@ -112,6 +114,51 @@ pub struct RecoveryOut {
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct SettingsOut {
     pub idle_after_min: i64,
+    pub keys: BTreeMap<String, bool>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct SettingsIn {
+    pub keys: Vec<(String, String)>,
+    pub new_category: Option<String>,
+}
+
+pub const KEY_MAX: usize = 512;
+pub const CATEGORY_MAX: usize = 60;
+
+fn api_key(cx: &mut Cx, value: &Value) -> Option<String> {
+    let key = cx.text_in(value, 1, KEY_MAX, true)?;
+    if key.bytes().all(|b| b.is_ascii_graphic()) {
+        Some(key)
+    } else {
+        cx.fail("value_error", "Value error, not an API key")
+    }
+}
+
+impl Validate for SettingsIn {
+    const NAME: &'static str = "SettingsIn";
+
+    fn validate(cx: &mut Cx, value: &Value) -> Option<Self> {
+        let map = cx.object(value)?;
+        let keys = cx.optional(map, "keys", |cx, v| {
+            let given = cx.dict(v)?;
+            let read: Vec<Option<(String, String)>> = given
+                .keys()
+                .map(|name| {
+                    let key = cx.required(&given, name, api_key)?;
+                    Some((name.clone(), key))
+                })
+                .collect();
+            read.into_iter().collect::<Option<Vec<_>>>()
+        });
+        let new_category = cx.optional(map, "new_category", |cx, v| {
+            cx.text_in(v, 1, CATEGORY_MAX, true)
+        });
+        Some(Self {
+            keys: keys?.unwrap_or_default(),
+            new_category: new_category?,
+        })
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]

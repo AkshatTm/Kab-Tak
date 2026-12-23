@@ -337,7 +337,12 @@
     "vary": "Origin"
    },
    "response": {
-    "idle_after_min": 10
+    "idle_after_min": 10,
+    "keys": {
+     "cerebras": false,
+     "gemini": false,
+     "groq": false
+    }
    }
   },
   {
@@ -5719,7 +5724,12 @@
     "vary": "Origin"
    },
    "response": {
-    "idle_after_min": 3
+    "idle_after_min": 3,
+    "keys": {
+     "cerebras": false,
+     "gemini": false,
+     "groq": false
+    }
    }
   },
   {
@@ -6239,6 +6249,33 @@
       "msg": "Input should be 'json' or 'csv'"
      }
     ]
+   }
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "PUT",
+    "path": "/api/settings",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "keys": {
+      "groq": "gsk_golden"
+     }
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "idle_after_min": 3,
+    "keys": {
+     "cerebras": false,
+     "gemini": false,
+     "groq": true
+    }
    }
   }
  ]
