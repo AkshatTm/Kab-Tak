@@ -88,6 +88,23 @@ body {
   font-size: var(--text-heading-2-size);
   font-weight: var(--font-weight-semibold);
 }
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-6);
+}
+.figures > * {
+  flex: 1;
+  min-width: 12rem;
+}
+.chart {
+  --chart-ink: var(--color-text-accent);
+  font-size: var(--text-supporting-size);
+}
+.chart .recharts-cartesian-axis-tick-value,
+.chart .recharts-label {
+  fill: var(--color-text-secondary);
+}
 .clip {
   overflow: hidden;
   text-overflow: ellipsis;

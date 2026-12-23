@@ -38,6 +38,15 @@ export const calibrationOut = (over: Record<string, unknown> = {}) => ({
   ...over,
 })
 
+export const insightsOut = (over: Record<string, unknown> = {}) => ({
+  range: 'all',
+  window: 10,
+  categories: [],
+  trend: [],
+  model: { count: 0, coverage: null, gut_error: null, model_error: null, improvement: null },
+  ...over,
+})
+
 export function fakeBackend(routes: Record<string, () => Response | Promise<Response>> = {}) {
   const all: Record<string, () => Response | Promise<Response>> = {
     'GET /api/health': () => Response.json({ status: 'ok', version: '0.1.0', db: 'ok' }),
@@ -47,6 +56,7 @@ export function fakeBackend(routes: Record<string, () => Response | Promise<Resp
     'GET /api/tasks/current': () => Response.json(null),
     'GET /api/tasks/recovery': () => Response.json(null),
     'GET /api/calibration': () => Response.json(calibrationOut()),
+    'GET /api/insights': () => Response.json(insightsOut()),
     'GET /api/settings': () => Response.json({ idle_after_min: 10 }),
     'POST /api/tasks': () => Response.json({ id: 't1' }, { status: 201 }),
     'POST /api/corrections': () => Response.json({ id: 'c1' }, { status: 201 }),
