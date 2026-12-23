@@ -24,7 +24,7 @@ backend/tests/it/main.rs (one test binary, a module per old test file)  backend/
 One `Mutex<Connection>` replaces engine + `_LOCK` (recover from poisoning; never held during an LLM call; handlers use `spawn_blocking`). WAL, `foreign_keys=ON`, `busy_timeout=5000`, writes `IMMEDIATE`.
 
 ## Dependencies
-axum 0.8, tokio, tower-http (CORS outermost, then token, then routes, so 401s carry CORS); rusqlite (`bundled`, `backup`);
+axum 0.8, tokio, own CORS middleware matching Starlette (outermost, then token, then routes, so 401s carry CORS); rusqlite (`bundled`, `backup`);
 own ~80-line migrator on the existing `alembic_version` table (not rusqlite_migration); ureq 3 behind a `Transport` trait;
 windows-sys `CredReadW` (not the `keyring` crate: different target naming); own Lawson–Hanson NNLS; own seeded SplitMix64;
 chrono; fancy-regex; serde, serde_json (preserve_order), toml, uuid, zip (deflate), csv, getrandom, log, subtle;

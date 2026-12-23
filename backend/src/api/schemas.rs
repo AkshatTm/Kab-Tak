@@ -115,17 +115,6 @@ pub struct SettingsOut {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
-pub struct ErrorOut {
-    pub detail: String,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize)]
-pub struct ConflictOut {
-    pub detail: String,
-    pub running_task_id: Option<String>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct CategoryOut {
     pub id: String,
     pub name: String,

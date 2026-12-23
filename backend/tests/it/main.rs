@@ -1,6 +1,5 @@
 mod backtest;
 mod calibration_api;
-mod chat_api;
 mod chat_commands;
 mod chat_eval;
 mod chat_eval_fixtures;
@@ -25,10 +24,10 @@ mod machine_props;
 mod migrations;
 mod monte_carlo;
 mod openapi;
-mod paths;
 mod plan_api;
 mod recovery;
 mod retro;
+mod server;
 mod service;
 mod service_props;
 mod shadow;
