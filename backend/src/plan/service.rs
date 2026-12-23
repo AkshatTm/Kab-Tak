@@ -3,8 +3,9 @@ use serde::Serialize;
 use serde_json::Value;
 
 use crate::Result;
+use crate::calib::service::{setting, spread};
 use crate::db::Db;
-use crate::plan::monte_carlo::Totals;
+use crate::plan::monte_carlo::{Item, SEED, Totals, simulate};
 use crate::timer::inputs::MAX_ESTIMATE_MIN;
 use crate::validate::{Cx, Validate};
 
@@ -75,5 +76,36 @@ impl Validate for PlanIn {
 }
 
 pub fn check_plan(db: &Db, now: DateTime<Utc>, plan: &PlanIn) -> Result<PlanOut> {
-    todo!()
+    let counted: Vec<usize> = (0..plan.tasks.len())
+        .filter(|&i| !plan.tasks[i].tentative)
+        .collect();
+    let mut items = Vec::new();
+    let mut face_value = Vec::new();
+    let buffer = db.read(|conn| {
+        let buffer = setting(conn, "transition_buffer_min", BUFFER_MIN)?.max(0.0);
+        for &i in &counted {
+            let task = &plan.tasks[i];
+            let known = spread(conn, task.category_id.as_deref(), now)?;
+            if known.is_none() {
+                face_value.push(i);
+            }
+            let (multiplier, residuals) = known.unwrap_or((1.0, Vec::new()));
+            items.push(Item {
+                point_min: task.estimate_min as f64 * multiplier,
+                residuals,
+                low_priority: task.low_priority,
+            });
+        }
+        Ok(buffer)
+    })?;
+    let got = simulate(&items, plan.available_min as f64, buffer, SEED);
+    Ok(PlanOut {
+        median_min: got.check.median_min,
+        p80_min: got.check.p80_min,
+        p_fit: got.check.p_fit,
+        buffer_min: buffer * items.len().saturating_sub(1) as f64,
+        face_value,
+        drop: got.drop.iter().map(|&i| counted[i]).collect(),
+        after: got.after,
+    })
 }
