@@ -2,7 +2,8 @@
 @import '@astryxdesign/core/astryx.css';
 @import '@fontsource-variable/schibsted-grotesk';
 
-:root {
+td,
+.figure {
   font-variant-numeric: tabular-nums;
 }
 body {
