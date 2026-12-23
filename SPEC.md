@@ -102,7 +102,7 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
 | Backend | Python 3.12+, uv, FastAPI, Pydantic v2, SQLModel, Alembic |
 | DB | SQLite (WAL mode), Postgres-safe schema (UUID text keys, UTC ISO-8601 timestamps, no SQLite-only types) |
 | LLM | OpenAI-compatible client; Groq → Cerebras → Gemini (AI Studio) fallback chain |
-| Modelling | numpy, scipy (NNLS), statsmodels; MAPIE later |
+| Modelling | numpy, scipy (NNLS); MAPIE later |
 | Secrets | Environment (`.env` in dev), else Windows Credential Manager via `keyring` (service `KabTak`). The installed app reads no `.env` |
 | Tests | pytest, Hypothesis, Playwright; Vitest for UI units |
 | Lint | ruff, mypy (backend); eslint, tsc (UI); cargo clippy (Rust) |
@@ -213,7 +213,7 @@ Seed categories: `DSA`, `Theory subject`, `Assignment`, `Project coding`, `Admin
 | `GET /tasks?date=YYYY-MM-DD` | today/any day view |
 | `GET /tasks/current` | the running task, else the most recently paused one; `closed_min` + `open_session_start` give elapsed time |
 | `GET /tasks/running` | current running task (for recovery + mini timer) |
-| `GET /calibration` | `{min_done, observing_until, categories[]}`; each category has `category_id, name, done_count, mode` (`observation`/`prediction`), `multiplier` (null in observation) and `recent` (its newest 5 finished tasks: `task_id, title, estimate_min, active_min`). Content rates arrive with Level B |
+| `GET /calibration` | `{min_done, observing_until, categories[]}`; each category has `category_id, name, done_count, mode` (`observation`/`prediction`), `multiplier` (null in observation) `recent` (its newest 5 finished tasks: `task_id, title, estimate_min, active_min`) and `rates` (`{setup_min, parts: [{label, unit, min_per_unit}]}`, parts sorted by label; null in observation or when Level B is inactive; a rate or setup under 0.05 min is omitted, `setup_min` becoming null) |
 | `GET /insights?range=7d|30d|all` | metrics for the insights screen |
 | `POST /plan/check` | `{tasks[], available_min}` → realistic total, P(fit), drop suggestions |
 | `GET /export?format=json|csv` | full export |
@@ -243,9 +243,10 @@ Notation: `E` = user estimate (min), `A` = actual active minutes, `r = ln(A / E)
 - Residuals are each row's `r` minus its own category's bias. A weighted quantile is the smallest value whose cumulative weight reaches that share of the total. With no rows the range is the point itself.
 
 **Stored predictions**
-- A row is written when a task with an estimate is created, and again when the estimate or the category changes before the first start. Rows are appended, never changed. Retro logs get none.
-- `model_version` names the formula that made the row; Level A is `levelA-v2`. A changed formula gets a new value.
-- `shown` is true only when the row is returned to the screen: the task has a category that is in prediction mode. `POST /tasks` then answers with `reveal` (point, range, finished-task count, last 5 similar tasks); it is null otherwise and no other route carries a prediction.
+- A prediction is made when a task with an estimate is created, and again when the estimate, the category or the parts change before the first start. Rows are appended, never changed. Retro logs get none.
+- Each save writes one row per available level with the same `created_at`, in one transaction: always A; B and C only when B can predict the task.
+- `model_version` names the formula that made the row: `levelA-v2`, `levelB-v1`, `levelC-v1`. A changed formula gets a new value; changing A or B also changes C.
+- `shown` is true only when the row is returned to the screen: the task has a category that is in prediction mode. At most one row of a save is shown, C if it exists, else A; B never is. `POST /tasks` then answers with `reveal` (point, range, `model_level`, finished-task count, last 5 similar tasks); it is null otherwise and no other route carries a prediction.
 - Prediction runs after the task is saved. If it fails, the error is logged, no row is written and the save stands.
 
 **Level B — content rates (activates when tasks-with-parts ≥ 3 × number of active part types in a category)**
@@ -253,14 +254,22 @@ Notation: `E` = user estimate (min), `A` = actual active minutes, `r = ln(A / E)
   on √w-scaled rows). `c₀` = per-task setup overhead.
 - Uses `completed_qty` when present, otherwise `planned_qty` for `done` tasks.
 - Output example: "1 content-min of lecture ≈ 1.8 min; handwrite 1 problem ≈ 15 min".
+- Training rows: same category, total quantity above zero, active minutes above zero, an estimate. `partly` counts only if every part has `completed_qty`. Parts of one type are summed.
+- The target is `E·exp(clipped r)` for `done` and the raw active minutes for `partly`, whose guess covered more work than was done.
+- Active when rows ≥ 3 × distinct part types in those rows. It predicts a task only if the task has parts, every type was seen in those rows and the sum is above zero. The point is clipped to `[E/5, 5E]`.
+- A new task is predicted from planned quantities. If the solver gives up, Level B is unavailable and Level A is still stored.
 
 **Level C — blend + range**
 - Blend in log space: `ln P = α·ln P_A + (1−α)·ln P_B`, with `α` set by inverse variance of each level's
   walk-forward log error over the last 30 eligible tasks.
 - Range from the empirical quantiles of the blended model's walk-forward residuals.
+- Pairs are evaluated tasks of the same category for which both A and B had a forecast, newest 30 by stop time. With `v = (Σe² + 5·ln(1.5)²) / (n + 5)` for each level, `α = v_B / (v_A + v_B)`, so it starts at 0.5. Errors are `r` against the prediction, clipped like `r`.
+- The ranges of B and C are the 10th and 90th percentiles of that level's own pair errors with equal weights; under 10 pairs they borrow A's `low/point` and `high/point`. Every range contains its point.
+- Without Level B, C equals A and no C row is stored. The app walks the category's last 60 evaluated tasks that have parts, with the same code as the backtest.
 
 **Evaluation (walk-forward, no leakage)**
-- For each task in time order, predict using only tasks completed before it.
+- For each task in time order, predict using only tasks completed before it: stopped at or before the moment the task was created, with ages measured from that moment.
+- Evaluated tasks are `done`, not retro, with a guess and active minutes above zero. Retro logs still train at half weight.
 - Metrics: median |r| of the user's raw guess (gut error), median |ln(A/P)| of the model, bias (median r),
   80%-interval coverage, model-vs-gut improvement %.
 - `predictions` table is the record of what was actually predicted at the time; backtests recompute separately.
