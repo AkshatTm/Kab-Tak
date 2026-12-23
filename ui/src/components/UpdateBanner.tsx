@@ -26,14 +26,20 @@ export default function UpdateBanner() {
   if (!version) return null
   return (
     <HStack gap={2} vAlign="center" wrap="wrap" paddingBlock={2} paddingInline={4}>
-      <span role="status">Kab Tak {version} is available.</span>
+      <span role="status">{busy ? 'Downloading…' : `Kab Tak ${version} is available.`}</span>
       <Button
         label="Install and restart"
         size="sm"
         isDisabled={busy}
         onClick={() => void install()}
       />
-      <Button label="Later" variant="ghost" size="sm" onClick={() => setVersion(null)} />
+      <Button
+        label="Later"
+        variant="ghost"
+        size="sm"
+        isDisabled={busy}
+        onClick={() => setVersion(null)}
+      />
       {problem && (
         <span role="alert" className="problem">
           {problem}

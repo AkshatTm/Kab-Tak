@@ -32,7 +32,7 @@ fn toggle(app: &AppHandle, label: &str) {
   }
 }
 
-fn send(app: &AppHandle, title: &str, body: &str) -> Result<(), String> {
+pub(crate) fn send(app: &AppHandle, title: &str, body: &str) -> Result<(), String> {
   let toast = app.notification().builder().title(title).body(body);
   toast.show().map_err(|error| error.to_string())
 }

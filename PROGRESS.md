@@ -4,7 +4,7 @@
 <!-- /resume reads this. /done rewrites it. Keep it short. -->
 - **Current work:** S11 Ship for others, on branch `slice/S11-ship`. Not pushed or merged, no tag.
 - **Merged on `main`:** S0–S10, the Rust port (#13), the relicense (#14), S8 (#15).
-- **Open for S11:** first release (tag `v0.1.0`), install walkthrough on a fresh Windows profile, update `v0.1.0` → `v0.1.1`.
+- **Open for S11:** first release (tag `v0.1.0`, then publish the draft release by hand after checking it), install walkthrough on a fresh Windows profile, update `v0.1.0` → `v0.1.1`.
 - **Next:** `/ponytail-audit` + `/ponytail-debt`, then the release.
 - **Notes:** S4 desktop checks are partly unchecked (see Known gaps from S4). Dev runs should use a tmp `KABTAK_DB_URL`.
 
@@ -29,6 +29,7 @@
 ## Known gaps from S11
 - Never run: writing to the real Credential Manager (tests use a memory store), the release workflow, the update check and install, the installed app's onboarding.
 - The update check runs once per launch; an app left in the tray is not told about a release until it is restarted.
+- Review fixes (updater failure restart, draft release checks, onboarding banner and skip) have not run in the installed app or in CI. After a failed installer launch the app waits briefly for the toast, then restarts; with notifications off the reason is only in the log.
 - A saved key cannot be removed in the app (`cmdkey /delete`). A key set in an environment variable wins over a saved one.
 - Thresholds and existing categories cannot be edited in the app.
 

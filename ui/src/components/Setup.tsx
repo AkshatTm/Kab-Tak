@@ -8,6 +8,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
 import { ApiError, getCalibration, getCategories, getSettings, saveSettings } from '../api/client'
 
+export const SKIPPED_KEY = 'kabtak-skip-key'
+
 const PROVIDERS = [
   ['groq', 'Groq', 'console.groq.com/keys'],
   ['cerebras', 'Cerebras', 'cloud.cerebras.ai'],
@@ -182,10 +184,9 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   const [storeFailed, setStoreFailed] = useState(false)
   const ready = Object.values(settings?.keys ?? {}).some(Boolean)
   return (
-    <div className="app">
-      <main className="scroll">
-        <div className="column">
-          <VStack gap={3}>
+    <main className="scroll">
+      <div className="column">
+        <VStack gap={3}>
             <Heading level={1} type="display-3">
               Welcome to Kab Tak
             </Heading>
@@ -201,13 +202,19 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
               />
               {!ready && <span className="dim">Save one API key to continue.</span>}
               {!ready && storeFailed && (
-                <Button label="Continue without a key" variant="ghost" onClick={onDone} />
+                <Button
+                  label="Continue without a key"
+                  variant="ghost"
+                  onClick={() => {
+                    localStorage.setItem(SKIPPED_KEY, '1')
+                    onDone()
+                  }}
+                />
               )}
             </HStack>
-          </VStack>
-        </div>
-      </main>
-    </div>
+        </VStack>
+      </div>
+    </main>
   )
 }
 

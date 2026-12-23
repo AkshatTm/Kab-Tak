@@ -4,8 +4,15 @@ import App from '../App'
 import { fakeBackend, settingsOut } from '../testApi'
 import { renderWithClient } from '../testRender'
 
+const core = vi.hoisted(() => ({ invoke: vi.fn(), isTauri: vi.fn(() => false) }))
+vi.mock('@tauri-apps/api/core', () => core)
+vi.mock('@tauri-apps/api/event', () => ({ listen: vi.fn(async () => () => {}) }))
+
 afterEach(() => {
   cleanup()
+  localStorage.clear()
+  core.invoke.mockReset()
+  core.isTauri.mockReset().mockReturnValue(false)
   vi.unstubAllGlobals()
 })
 
@@ -59,6 +66,32 @@ it('lets the user go on without a key only when the key cannot be stored', async
   expect(await screen.findByRole('alert')).toHaveTextContent('Could not save')
   fireEvent.click(screen.getByRole('button', { name: skip }))
   expect(screen.getByRole('textbox', { name: 'Message' })).toBeInTheDocument()
+
+  cleanup()
+  renderWithClient(<App />)
+  await screen.findByText('Connected')
+  expect(screen.queryByRole('heading', { name: 'Welcome to Kab Tak' })).not.toBeInTheDocument()
+})
+
+it('offers an update during onboarding and keeps it across the switch to the app', async () => {
+  core.isTauri.mockReturnValue(true)
+  core.invoke.mockImplementation(async (name) => {
+    if (name === 'check_update') return '0.1.1'
+    if (name === 'get_backend_info') return { state: 'external' }
+  })
+  fakeBackend({
+    'GET /api/settings': none,
+    'PUT /api/settings': () => Response.json(settingsOut({ keys: ONE })),
+  })
+  renderWithClient(<App />)
+  await screen.findByRole('heading', { name: 'Welcome to Kab Tak' })
+  expect(await screen.findByText('Kab Tak 0.1.1 is available.')).toBeInTheDocument()
+  fireEvent.change(screen.getByLabelText('Groq API key'), { target: { value: 'gsk_secret' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Save Groq key' }))
+  await waitFor(() => expect(start()).not.toHaveAttribute('aria-disabled', 'true'))
+  fireEvent.click(start())
+  expect(screen.getByText('Kab Tak 0.1.1 is available.')).toBeInTheDocument()
+  expect(core.invoke.mock.calls.filter(([name]) => name === 'check_update')).toHaveLength(1)
 })
 
 it('shows the key status and adds a category from Settings', async () => {

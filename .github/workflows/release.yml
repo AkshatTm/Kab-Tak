@@ -14,11 +14,22 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: The tagged commit must be on main
+        shell: pwsh
+        run: |
+          git merge-base --is-ancestor $env:GITHUB_SHA origin/main
+          if ($LASTEXITCODE -ne 0) { throw "$env:GITHUB_REF_NAME is not on origin/main" }
       - name: The tag must match the app version
         shell: pwsh
         run: |
           $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
           if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "tag $env:GITHUB_REF_NAME is not v$version" }
+          $packages = (cargo metadata --no-deps --locked --format-version 1 | ConvertFrom-Json).packages
+          foreach ($name in 'app', 'kabtak-backend') {
+            $found = ($packages | Where-Object name -eq $name).version
+            if ($found -ne $version) { throw "$name is $found, not $version" }
+          }
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: lts/*
@@ -32,7 +43,16 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           releaseName: Kab Tak ${{ github.ref_name }}
+          releaseDraft: true
           releaseBody: |
             Windows installer for Kab Tak. It is not code-signed, so SmartScreen will warn: choose More info, then Run anyway.
           tauriScript: npx --yes @tauri-apps/cli@2.12.6
           args: --config src-tauri/tauri.bundle.conf.json --config src-tauri/tauri.release.conf.json
+      - name: The draft release must carry the updater files
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $assets = (gh release view $env:GITHUB_REF_NAME --json assets | ConvertFrom-Json).assets.name
+          if ($assets -notcontains 'latest.json') { throw 'the draft release has no latest.json' }
+          if (-not ($assets -like '*.exe.sig')) { throw 'the draft release has no .exe.sig' }

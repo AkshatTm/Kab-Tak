@@ -35,6 +35,18 @@ it('goes away on Later without installing', async () => {
   expect(commands()).toEqual(['check_update'])
 })
 
+it('cannot be dismissed while the download runs, since that would not stop it', async () => {
+  core.invoke.mockImplementation((name) =>
+    name === 'check_update' ? Promise.resolve('0.1.1') : new Promise(() => {}),
+  )
+  render(<UpdateBanner />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Install and restart' }))
+  const later = screen.getByRole('button', { name: 'Later' })
+  expect(later).toHaveAttribute('aria-disabled', 'true')
+  fireEvent.click(later)
+  expect(screen.getByText('Downloading…')).toBeInTheDocument()
+})
+
 it('says why an install the user asked for failed', async () => {
   core.invoke.mockImplementation(async (name) => {
     if (name === 'check_update') return '0.1.1'
