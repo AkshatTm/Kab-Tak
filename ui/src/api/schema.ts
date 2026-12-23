@@ -123,6 +123,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/insights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Insights */
+        get: operations["insights_api_insights_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/part-types": {
         parameters: {
             query?: never;
@@ -396,6 +413,17 @@ export interface components {
              */
             observing_until: string;
         };
+        /** CategoryBiasOut */
+        CategoryBiasOut: {
+            /** Category Id */
+            category_id: string;
+            /** Name */
+            name: string;
+            /** Count */
+            count: number;
+            /** Median R */
+            median_r: number;
+        };
         /** CategoryOut */
         CategoryOut: {
             /** Id */
@@ -558,6 +586,21 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** InsightsOut */
+        InsightsOut: {
+            /**
+             * Range
+             * @enum {string}
+             */
+            range: "7d" | "30d" | "all";
+            /** Window */
+            window: number;
+            /** Categories */
+            categories: components["schemas"]["CategoryBiasOut"][];
+            /** Trend */
+            trend: components["schemas"]["TrendPointOut"][];
+            model: components["schemas"]["ModelOut"];
+        };
         /** KeepGoingIn */
         KeepGoingIn: {
             /**
@@ -565,6 +608,19 @@ export interface components {
              * @default true
              */
             answers_recovery: boolean;
+        };
+        /** ModelOut */
+        ModelOut: {
+            /** Count */
+            count: number;
+            /** Coverage */
+            coverage: number | null;
+            /** Gut Error */
+            gut_error: number | null;
+            /** Model Error */
+            model_error: number | null;
+            /** Improvement */
+            improvement: number | null;
         };
         /** OutcomeIn */
         OutcomeIn: {
@@ -907,6 +963,16 @@ export interface components {
             /** P Fit */
             p_fit: number;
         };
+        /** TrendPointOut */
+        TrendPointOut: {
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Error */
+            error: number;
+        };
         /** ValidationError */
         ValidationError: {
             /** Context */
@@ -1122,6 +1188,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Health"];
+                };
+            };
+        };
+    };
+    insights_api_insights_get: {
+        parameters: {
+            query?: {
+                range?: "7d" | "30d" | "all";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InsightsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

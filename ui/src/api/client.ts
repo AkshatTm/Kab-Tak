@@ -15,6 +15,8 @@ export type TaskOut = Schema['TaskOut']
 export type Recovery = Schema['RecoveryOut']
 export type Calibration = Schema['CalibrationOut']
 export type CategoryProgress = Schema['CategoryProgressOut']
+export type Insights = Schema['InsightsOut']
+export type InsightsRange = Insights['range']
 export type RetroCard = Schema['RetroCard']
 export type ExportFormat = 'json' | 'csv'
 
@@ -92,6 +94,8 @@ export const postCorrection = (correction: Schema['CorrectionIn']) =>
 export const postPlanCheck = (plan: Schema['PlanIn']) =>
   request<PlanResult>('/api/plan/check', plan)
 export const getCalibration = () => request<Calibration>('/api/calibration')
+export const getInsights = (range: InsightsRange) =>
+  request<Insights>(`/api/insights?range=${range}`)
 export const getCurrent = () => request<TaskOut | null>('/api/tasks/current')
 export const getToday = () => request<TaskOut[]>('/api/tasks')
 export const startTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/start`, {})

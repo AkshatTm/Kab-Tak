@@ -98,7 +98,7 @@ fn span(days: f64) -> TimeDelta {
     TimeDelta::microseconds((days * 86_400e6).round() as i64)
 }
 
-fn finished_at(task: &Task) -> DateTime<Utc> {
+pub(crate) fn finished_at(task: &Task) -> DateTime<Utc> {
     task.stopped_at.unwrap_or(task.created_at)
 }
 
@@ -198,14 +198,14 @@ pub fn mode(
     }
 }
 
-struct Rules {
+pub(crate) struct Rules {
     installed: Option<DateTime<Utc>>,
     days: f64,
     min_done: f64,
 }
 
 impl Rules {
-    fn read(conn: &Connection) -> Result<Self> {
+    pub(crate) fn read(conn: &Connection) -> Result<Self> {
         let installed = get_setting(conn, "installed_at")?
             .map(|stored| {
                 stored
@@ -221,7 +221,7 @@ impl Rules {
         })
     }
 
-    fn mode(&self, done: usize, now: DateTime<Utc>) -> Mode {
+    pub(crate) fn mode(&self, done: usize, now: DateTime<Utc>) -> Mode {
         mode(done, self.installed, now, self.days, self.min_done)
     }
 }

@@ -88,7 +88,7 @@ pub fn evaluate(rows: &[History], k: f64, half_life: f64) -> Vec<(&History, Step
         .collect()
 }
 
-fn median(mut values: Vec<f64>) -> f64 {
+pub(crate) fn median(mut values: Vec<f64>) -> f64 {
     values.sort_by(f64::total_cmp);
     let n = values.len();
     (values[(n - 1) / 2] + values[n / 2]) / 2.0

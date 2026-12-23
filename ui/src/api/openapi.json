@@ -28,6 +28,34 @@
         "title": "CalibrationOut",
         "type": "object"
       },
+      "CategoryBiasOut": {
+        "properties": {
+          "category_id": {
+            "title": "Category Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "median_r": {
+            "title": "Median R",
+            "type": "number"
+          }
+        },
+        "required": [
+          "category_id",
+          "name",
+          "count",
+          "median_r"
+        ],
+        "title": "CategoryBiasOut",
+        "type": "object"
+      },
       "CategoryOut": {
         "properties": {
           "id": {
@@ -612,6 +640,49 @@
         "title": "Health",
         "type": "object"
       },
+      "InsightsOut": {
+        "properties": {
+          "range": {
+            "enum": [
+              "7d",
+              "30d",
+              "all"
+            ],
+            "title": "Range",
+            "type": "string"
+          },
+          "window": {
+            "title": "Window",
+            "type": "integer"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryBiasOut"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "trend": {
+            "items": {
+              "$ref": "#/components/schemas/TrendPointOut"
+            },
+            "title": "Trend",
+            "type": "array"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelOut"
+          }
+        },
+        "required": [
+          "range",
+          "window",
+          "categories",
+          "trend",
+          "model"
+        ],
+        "title": "InsightsOut",
+        "type": "object"
+      },
       "KeepGoingIn": {
         "properties": {
           "answers_recovery": {
@@ -621,6 +692,67 @@
           }
         },
         "title": "KeepGoingIn",
+        "type": "object"
+      },
+      "ModelOut": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "coverage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coverage"
+          },
+          "gut_error": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gut Error"
+          },
+          "model_error": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Error"
+          },
+          "improvement": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Improvement"
+          }
+        },
+        "required": [
+          "count",
+          "coverage",
+          "gut_error",
+          "model_error",
+          "improvement"
+        ],
+        "title": "ModelOut",
         "type": "object"
       },
       "OutcomeIn": {
@@ -1688,6 +1820,25 @@
         "title": "TotalsOut",
         "type": "object"
       },
+      "TrendPointOut": {
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "error": {
+            "title": "Error",
+            "type": "number"
+          }
+        },
+        "required": [
+          "at",
+          "error"
+        ],
+        "title": "TrendPointOut",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -1953,6 +2104,51 @@
           }
         },
         "summary": "Health"
+      }
+    },
+    "/api/insights": {
+      "get": {
+        "operationId": "insights_api_insights_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "range",
+            "required": false,
+            "schema": {
+              "enum": [
+                "7d",
+                "30d",
+                "all"
+              ],
+              "title": "Range",
+              "type": "string",
+              "default": "all"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsightsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Insights"
       }
     },
     "/api/part-types": {
