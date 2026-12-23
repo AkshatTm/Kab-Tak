@@ -1,0 +1,6245 @@
+{
+ "token": "t0k",
+ "clock_start": "2026-01-01T12:00:00+00:00",
+ "utc_offset": "+05:30",
+ "steps": [
+  {
+   "action": "set_setting",
+   "key": "installed_at",
+   "value": "2026-01-01T12:00:00+00:00"
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "OPTIONS",
+    "path": "/api/tasks",
+    "token": null,
+    "headers": {
+     "Origin": "http://localhost:5173",
+     "Access-Control-Request-Method": "POST",
+     "Access-Control-Request-Headers": "content-type,x-kabtak-token"
+    },
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network",
+    "access-control-allow-methods": "DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT, QUERY",
+    "access-control-max-age": "600",
+    "access-control-allow-origin": "http://localhost:5173",
+    "access-control-allow-headers": "content-type,x-kabtak-token",
+    "content-type": "text/plain; charset=utf-8"
+   },
+   "response": "OK"
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "OPTIONS",
+    "path": "/api/tasks",
+    "token": null,
+    "headers": {
+     "Origin": "http://tauri.localhost",
+     "Access-Control-Request-Method": "PATCH"
+    },
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network",
+    "access-control-allow-methods": "DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT, QUERY",
+    "access-control-max-age": "600",
+    "access-control-allow-origin": "http://tauri.localhost",
+    "content-type": "text/plain; charset=utf-8"
+   },
+   "response": "OK"
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "OPTIONS",
+    "path": "/api/tasks",
+    "token": null,
+    "headers": {
+     "Origin": "http://evil.example",
+     "Access-Control-Request-Method": "GET"
+    },
+    "body": null
+   },
+   "status": 400,
+   "headers": {
+    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network",
+    "access-control-allow-methods": "DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT, QUERY",
+    "access-control-max-age": "600",
+    "content-type": "text/plain; charset=utf-8"
+   },
+   "response": "Disallowed CORS origin"
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/health",
+    "token": "t0k",
+    "headers": {
+     "Origin": "http://localhost:5173"
+    },
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "access-control-allow-origin": "http://localhost:5173",
+    "vary": "Origin"
+   },
+   "response": {
+    "status": "ok",
+    "version": "0.1.0",
+    "db": "ok"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/health",
+    "token": null,
+    "headers": {
+     "Origin": "http://localhost:5173"
+    },
+    "body": null
+   },
+   "status": 401,
+   "headers": {
+    "content-type": "application/json",
+    "access-control-allow-origin": "http://localhost:5173",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "invalid token"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/health",
+    "token": "wrong",
+    "headers": {},
+    "body": null
+   },
+   "status": 401,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "invalid token"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/nope",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 404,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "Not Found"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/nope",
+    "token": null,
+    "headers": {},
+    "body": null
+   },
+   "status": 401,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "invalid token"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/nope",
+    "token": null,
+    "headers": {},
+    "body": null
+   },
+   "status": 404,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "Not Found"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "DELETE",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 405,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "Method Not Allowed"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/categories",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": [
+    {
+     "id": "<id:1>",
+     "name": "Admin",
+     "parent_id": null
+    },
+    {
+     "id": "<id:2>",
+     "name": "Assignment",
+     "parent_id": null
+    },
+    {
+     "id": "<id:3>",
+     "name": "DSA",
+     "parent_id": null
+    },
+    {
+     "id": "<id:4>",
+     "name": "Project coding",
+     "parent_id": null
+    },
+    {
+     "id": "<id:5>",
+     "name": "Theory subject",
+     "parent_id": null
+    }
+   ]
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/part-types",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": [
+    {
+     "id": "<id:6>",
+     "key": "assignment",
+     "unit": "items",
+     "label": "Assignment"
+    },
+    {
+     "id": "<id:7>",
+     "key": "handwrite_code",
+     "unit": "problems",
+     "label": "Handwrite code"
+    },
+    {
+     "id": "<id:8>",
+     "key": "implement_code",
+     "unit": "problems",
+     "label": "Implement code"
+    },
+    {
+     "id": "<id:9>",
+     "key": "notes",
+     "unit": "pages",
+     "label": "Notes"
+    },
+    {
+     "id": "<id:10>",
+     "key": "other",
+     "unit": "items",
+     "label": "Other"
+    },
+    {
+     "id": "<id:11>",
+     "key": "practice_problem",
+     "unit": "problems",
+     "label": "Practice problem"
+    },
+    {
+     "id": "<id:12>",
+     "key": "project_coding",
+     "unit": "items",
+     "label": "Project coding"
+    },
+    {
+     "id": "<id:13>",
+     "key": "read_theory",
+     "unit": "units",
+     "label": "Read theory"
+    },
+    {
+     "id": "<id:14>",
+     "key": "video_watch",
+     "unit": "content_min",
+     "label": "Video watch"
+    }
+   ]
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/settings",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "idle_after_min": 10
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/calibration",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "min_done": 5,
+    "observing_until": "2026-01-08T12:00:00Z",
+    "categories": [
+     {
+      "category_id": "<id:1>",
+      "name": "Admin",
+      "done_count": 0,
+      "mode": "observation",
+      "multiplier": null,
+      "recent": [],
+      "rates": null
+     },
+     {
+      "category_id": "<id:2>",
+      "name": "Assignment",
+      "done_count": 0,
+      "mode": "observation",
+      "multiplier": null,
+      "recent": [],
+      "rates": null
+     },
+     {
+      "category_id": "<id:3>",
+      "name": "DSA",
+      "done_count": 0,
+      "mode": "observation",
+      "multiplier": null,
+      "recent": [],
+      "rates": null
+     },
+     {
+      "category_id": "<id:4>",
+      "name": "Project coding",
+      "done_count": 0,
+      "mode": "observation",
+      "multiplier": null,
+      "recent": [],
+      "rates": null
+     },
+     {
+      "category_id": "<id:5>",
+      "name": "Theory subject",
+      "done_count": 0,
+      "mode": "observation",
+      "multiplier": null,
+      "recent": [],
+      "rates": null
+     }
+    ]
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": []
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/running",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": null
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/current",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": null
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/recovery",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": null
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "Graphs ग्राफ़",
+     "raw_text": "Graphs 90 min",
+     "estimate_min": 90,
+     "category_id": "<id:3>",
+     "source": "chat",
+     "client_key": "card-1",
+     "parts": [
+      {
+       "part_type_id": "<id:11>",
+       "planned_qty": 2
+      }
+     ]
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs ग्राफ़",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "Graphs ग्राफ़",
+     "raw_text": "Graphs 90 min",
+     "estimate_min": 90,
+     "category_id": "<id:3>",
+     "source": "chat",
+     "client_key": "card-1",
+     "parts": [
+      {
+       "part_type_id": "<id:11>",
+       "planned_qty": 2
+      }
+     ]
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs ग्राफ़",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "no guess"
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:17>",
+    "title": "no guess",
+    "raw_text": null,
+    "category_id": null,
+    "estimate_min": null,
+    "status": "draft",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:17>/start",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 409,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "cannot start a draft task"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "PATCH",
+    "path": "/api/tasks/<id:17>",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "estimate_min": 25,
+     "title": "guessed",
+     "category_id": "<id:1>",
+     "tentative": true
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:17>",
+    "title": "guessed",
+    "raw_text": null,
+    "category_id": "<id:1>",
+    "estimate_min": 25,
+    "status": "ready",
+    "outcome": null,
+    "tentative": true,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "PATCH",
+    "path": "/api/tasks/<id:17>",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "estimate_min": null,
+     "category_id": null
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:17>",
+    "title": "guessed",
+    "raw_text": null,
+    "category_id": null,
+    "estimate_min": 25,
+    "status": "ready",
+    "outcome": null,
+    "tentative": true,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "PATCH",
+    "path": "/api/tasks/<id:17>",
+    "token": "t0k",
+    "headers": {},
+    "body": {}
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:17>",
+    "title": "guessed",
+    "raw_text": null,
+    "category_id": null,
+    "estimate_min": 25,
+    "status": "ready",
+    "outcome": null,
+    "tentative": true,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "PATCH",
+    "path": "/api/tasks/<id:17>",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": null
+    }
+   },
+   "status": 422,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "title cannot be null"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "PATCH",
+    "path": "/api/tasks/<id:17>",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "category_id": "nope"
+    }
+   },
+   "status": 422,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "unknown category nope"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/<id:15>",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs ग्राफ़",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/nope",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 404,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "nope"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/nope/start",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 404,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "nope"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:00:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:15>/pause",
+    "token": "t0k",
+    "headers": {},
+    "body": {}
+   },
+   "status": 409,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "cannot pause a ready task"
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T12:01:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:15>/start",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs ग्राफ़",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": "2026-01-01T12:01:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T12:01:00Z",
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T12:01:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:17>/start",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 409,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "task <id:15> is already running",
+    "running_task_id": "<id:15>"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:01:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/running",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs ग्राफ़",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": "2026-01-01T12:01:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T12:01:00Z",
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T12:01:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/current",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs ग्राफ़",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": "2026-01-01T12:01:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T12:01:00Z",
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "work",
+   "minutes": 10
+  },
+  {
+   "clock": "2026-01-01T12:11:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:15>/pause",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "idle": true
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs ग्राफ़",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "paused",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": "2026-01-01T12:01:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 10.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 5
+  },
+  {
+   "clock": "2026-01-01T12:16:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/current",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs ग्राफ़",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "paused",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": "2026-01-01T12:01:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 10.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T12:16:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:15>/resume",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs ग्राफ़",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": "2026-01-01T12:01:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T12:16:00Z",
+    "closed_min": 10.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "work",
+   "minutes": 10
+  },
+  {
+   "clock": "2026-01-01T12:26:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:15>/pause",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "at": "2026-01-01T12:05:00"
+    }
+   },
+   "status": 422,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "`at` must include a timezone"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:26:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:15>/pause",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "at": "2026-01-01T12:27:00+00:00"
+    }
+   },
+   "status": 422,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "at is in the future"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:26:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:15>/pause",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "at": "2026-01-01T12:00:00+00:00"
+    }
+   },
+   "status": 422,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "at is before the current span start / last span end"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:26:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:15>/request-stop",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs ग्राफ़",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": "2026-01-01T12:01:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T12:16:00Z",
+    "closed_min": 10.0,
+    "stop_requested_at": "2026-01-01T12:26:00Z"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:26:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:15>/keep-going",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs ग्राफ़",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": "2026-01-01T12:01:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T12:16:00Z",
+    "closed_min": 10.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T12:26:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:15>/request-stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "at": "2026-01-01T12:24:00+00:00"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs ग्राफ़",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": "2026-01-01T12:01:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T12:16:00Z",
+    "closed_min": 10.0,
+    "stop_requested_at": "2026-01-01T12:24:00Z"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:26:00+00:00",
+   "request": {
+    "method": "PATCH",
+    "path": "/api/tasks/<id:15>",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "estimate_min": 5
+    }
+   },
+   "status": 409,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "estimate and parts can only change before the first start"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:26:00+00:00",
+   "request": {
+    "method": "PATCH",
+    "path": "/api/tasks/<id:15>",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "Graphs renamed"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs renamed",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": "2026-01-01T12:01:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T12:16:00Z",
+    "closed_min": 10.0,
+    "stop_requested_at": "2026-01-01T12:24:00Z"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:26:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/<id:15>",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs renamed",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": "2026-01-01T12:01:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T12:16:00Z",
+    "closed_min": 10.0,
+    "stop_requested_at": "2026-01-01T12:24:00Z"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:26:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:15>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "partly",
+     "completed_parts": [
+      {
+       "part_id": "nope",
+       "completed_qty": 1
+      }
+     ]
+    }
+   },
+   "status": 422,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "unknown part nope for this task"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:26:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:15>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "partly",
+     "completed_parts": [
+      {
+       "part_id": "<id:16>",
+       "completed_qty": 1.5
+      }
+     ]
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:15>",
+    "title": "Graphs renamed",
+    "raw_text": "Graphs 90 min",
+    "category_id": "<id:3>",
+    "estimate_min": 90,
+    "status": "stopped",
+    "outcome": "partly",
+    "tentative": false,
+    "familiarity": null,
+    "source": "chat",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": "2026-01-01T12:01:00Z",
+    "stopped_at": "2026-01-01T12:26:00Z",
+    "active_min": 20.0,
+    "wall_min": 25.0,
+    "parts": [
+     {
+      "id": "<id:16>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": 1.5,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 20.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T12:26:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:15>/keep-going",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 409,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "nothing to keep timing on a stopped task"
+   }
+  },
+  {
+   "clock": "2026-01-01T12:26:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:15>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "done"
+    }
+   },
+   "status": 409,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "cannot stop a stopped task"
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T12:27:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "Sleepy",
+     "estimate_min": 30,
+     "category_id": "<id:3>"
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:18>",
+    "title": "Sleepy",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 30,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T12:27:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "clock": "2026-01-01T12:27:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:18>/start",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:18>",
+    "title": "Sleepy",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 30,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T12:27:00Z",
+    "started_at": "2026-01-01T12:27:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": "2026-01-01T12:27:00Z",
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "work",
+   "minutes": 3
+  },
+  {
+   "action": "advance",
+   "minutes": 120
+  },
+  {
+   "clock": "2026-01-01T14:30:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/recovery",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": null
+  },
+  {
+   "clock": "2026-01-01T14:30:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:18>/pause",
+    "token": "t0k",
+    "headers": {},
+    "body": {}
+   },
+   "status": 422,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "answer \"Were you still working?\" first"
+   }
+  },
+  {
+   "clock": "2026-01-01T14:30:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/recovery",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "task": {
+     "id": "<id:18>",
+     "title": "Sleepy",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 30,
+     "status": "running",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T12:27:00Z",
+     "started_at": "2026-01-01T12:27:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": "2026-01-01T12:27:00Z",
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    "suggested_at": "2026-01-01T12:30:00Z",
+    "reason": "last_seen",
+    "gap_end": "2026-01-01T14:30:00Z",
+    "long_gap": true
+   }
+  },
+  {
+   "clock": "2026-01-01T14:30:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:18>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "done"
+    }
+   },
+   "status": 422,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "answer \"Were you still working?\" first"
+   }
+  },
+  {
+   "clock": "2026-01-01T14:30:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/recovery",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "task": {
+     "id": "<id:18>",
+     "title": "Sleepy",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 30,
+     "status": "running",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T12:27:00Z",
+     "started_at": "2026-01-01T12:27:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": "2026-01-01T12:27:00Z",
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    "suggested_at": "2026-01-01T12:30:00Z",
+    "reason": "last_seen",
+    "gap_end": "2026-01-01T14:30:00Z",
+    "long_gap": true
+   }
+  },
+  {
+   "clock": "2026-01-01T14:30:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:18>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "done",
+     "at": "2026-01-01T12:30:00Z",
+     "recovered": true
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:18>",
+    "title": "Sleepy",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 30,
+    "status": "stopped",
+    "outcome": "done",
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T12:27:00Z",
+    "started_at": "2026-01-01T12:27:00Z",
+    "stopped_at": "2026-01-01T12:30:00Z",
+    "active_min": 3.0,
+    "wall_min": 3.0,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 3.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T14:30:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/recovery",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": null
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:31:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "Across restart",
+     "estimate_min": 30
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:19>",
+    "title": "Across restart",
+    "raw_text": null,
+    "category_id": null,
+    "estimate_min": 30,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T14:31:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "clock": "2026-01-01T14:31:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:19>/start",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:19>",
+    "title": "Across restart",
+    "raw_text": null,
+    "category_id": null,
+    "estimate_min": 30,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T14:31:00Z",
+    "started_at": "2026-01-01T14:31:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": "2026-01-01T14:31:00Z",
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 2
+  },
+  {
+   "action": "restart"
+  },
+  {
+   "clock": "2026-01-01T14:33:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/running",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:19>",
+    "title": "Across restart",
+    "raw_text": null,
+    "category_id": null,
+    "estimate_min": 30,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T14:31:00Z",
+    "started_at": "2026-01-01T14:31:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": "2026-01-01T14:31:00Z",
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T14:33:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/recovery",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "task": {
+     "id": "<id:19>",
+     "title": "Across restart",
+     "raw_text": null,
+     "category_id": null,
+     "estimate_min": 30,
+     "status": "running",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:31:00Z",
+     "started_at": "2026-01-01T14:31:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": "2026-01-01T14:31:00Z",
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    "suggested_at": "2026-01-01T14:33:00Z",
+    "reason": "last_seen",
+    "gap_end": "2026-01-01T14:33:00Z",
+    "long_gap": false
+   }
+  },
+  {
+   "clock": "2026-01-01T14:33:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:19>/keep-going",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:19>",
+    "title": "Across restart",
+    "raw_text": null,
+    "category_id": null,
+    "estimate_min": 30,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T14:31:00Z",
+    "started_at": "2026-01-01T14:31:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": "2026-01-01T14:31:00Z",
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T14:33:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks/recovery",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": null
+  },
+  {
+   "action": "work",
+   "minutes": 2
+  },
+  {
+   "clock": "2026-01-01T14:35:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:19>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "stuck"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:19>",
+    "title": "Across restart",
+    "raw_text": null,
+    "category_id": null,
+    "estimate_min": 30,
+    "status": "stopped",
+    "outcome": "stuck",
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T14:31:00Z",
+    "started_at": "2026-01-01T14:31:00Z",
+    "stopped_at": "2026-01-01T14:35:00Z",
+    "active_min": 4.0,
+    "wall_min": 4.0,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 4.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T14:35:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/retro",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "CN unit 1",
+     "active_min": 40,
+     "category_id": "<id:5>",
+     "client_key": "retro-1"
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:20>",
+    "title": "CN unit 1",
+    "raw_text": null,
+    "category_id": "<id:5>",
+    "estimate_min": null,
+    "status": "stopped",
+    "outcome": "done",
+    "tentative": false,
+    "familiarity": null,
+    "source": "retro",
+    "created_at": "2026-01-01T14:35:00Z",
+    "started_at": null,
+    "stopped_at": "2026-01-01T14:35:00Z",
+    "active_min": 40.0,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T14:35:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/retro",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "CN unit 1 (fixed)",
+     "active_min": 45,
+     "category_id": "<id:5>",
+     "client_key": "retro-1"
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:20>",
+    "title": "CN unit 1 (fixed)",
+    "raw_text": null,
+    "category_id": "<id:5>",
+    "estimate_min": null,
+    "status": "stopped",
+    "outcome": "done",
+    "tentative": false,
+    "familiarity": null,
+    "source": "retro",
+    "created_at": "2026-01-01T14:35:00Z",
+    "started_at": null,
+    "stopped_at": "2026-01-01T14:35:00Z",
+    "active_min": 45.0,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T14:35:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/retro",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "x",
+     "active_min": 5,
+     "client_key": "card-1"
+    }
+   },
+   "status": 409,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "this card was already used for another task"
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:36:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "today"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Here's today.",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "today",
+    "needs": null,
+    "preset": null,
+    "task": null,
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:37:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "undo"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Nothing to undo.",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "undo",
+    "needs": null,
+    "preset": null,
+    "task": null,
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:38:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "break"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Nothing is running.",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "pause",
+    "needs": null,
+    "preset": null,
+    "task": null,
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:39:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "back"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Nothing is paused.",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "resume",
+    "needs": null,
+    "preset": null,
+    "task": null,
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:40:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "done"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Nothing is running.",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "done",
+    "needs": null,
+    "preset": null,
+    "task": null,
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:41:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "start"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Started: guessed",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "start",
+    "needs": null,
+    "preset": null,
+    "task": {
+     "id": "<id:17>",
+     "title": "guessed",
+     "raw_text": null,
+     "category_id": null,
+     "estimate_min": 25,
+     "status": "running",
+     "outcome": null,
+     "tentative": true,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T12:00:00Z",
+     "started_at": "2026-01-01T14:41:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": "2026-01-01T14:41:00Z",
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:42:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "Backtracking video 2, I think 90 min"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "create_task",
+    "reply": "Check the card, then confirm.",
+    "cards": [
+     {
+      "title": "Backtracking video 2",
+      "raw_text": "Backtracking video 2, I think 90 min",
+      "category_id": "<id:3>",
+      "estimate_min": 90,
+      "tentative": false,
+      "familiarity": null,
+      "source": "chat",
+      "parts": [
+       {
+        "part_type_id": "<id:11>",
+        "planned_qty": 2.0
+       }
+      ],
+      "client_key": null
+     }
+    ],
+    "parsed": true,
+    "parse_json": {
+     "intent": "create_task",
+     "task": {
+      "title": "Backtracking video 2",
+      "category": "DSA",
+      "estimate_min": 90,
+      "actual_min": null,
+      "familiarity": null,
+      "tentative": false,
+      "parts": [
+       {
+        "type": "practice_problem",
+        "quantity": 2.0,
+        "unit": null
+       }
+      ]
+     },
+     "extra_tasks": [],
+     "confidence": 0.0,
+     "clarifying_question": null
+    },
+    "retro_cards": [],
+    "command": null,
+    "needs": null,
+    "preset": null,
+    "task": null,
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:43:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "I did OS notes for 25 min"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "retro_log",
+    "reply": "Check what you did, then save it.",
+    "cards": [],
+    "parsed": true,
+    "parse_json": {
+     "intent": "retro_log",
+     "task": {
+      "title": "OS notes",
+      "category": "DSA",
+      "estimate_min": null,
+      "actual_min": 25,
+      "familiarity": null,
+      "tentative": false,
+      "parts": []
+     },
+     "extra_tasks": [],
+     "confidence": 0.0,
+     "clarifying_question": null
+    },
+    "retro_cards": [
+     {
+      "title": "OS notes",
+      "raw_text": "I did OS notes for 25 min",
+      "category_id": "<id:3>",
+      "estimate_min": null,
+      "active_min": 25,
+      "outcome": "done",
+      "parts": []
+     }
+    ],
+    "command": null,
+    "needs": null,
+    "preset": null,
+    "task": null,
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:44:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "plan DSA sheet 40 min, lab record 30 min"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "plan_check",
+    "reply": "Check the list on the Plan tab.",
+    "cards": [
+     {
+      "title": "DSA sheet",
+      "raw_text": "plan DSA sheet 40 min, lab record 30 min",
+      "category_id": "<id:3>",
+      "estimate_min": 40,
+      "tentative": false,
+      "familiarity": null,
+      "source": "chat",
+      "parts": [],
+      "client_key": null
+     },
+     {
+      "title": "lab record",
+      "raw_text": "plan DSA sheet 40 min, lab record 30 min",
+      "category_id": "<id:3>",
+      "estimate_min": 30,
+      "tentative": false,
+      "familiarity": null,
+      "source": "chat",
+      "parts": [],
+      "client_key": null
+     }
+    ],
+    "parsed": true,
+    "parse_json": {
+     "intent": "plan_check",
+     "task": {
+      "title": "DSA sheet",
+      "category": "DSA",
+      "estimate_min": 40,
+      "actual_min": null,
+      "familiarity": null,
+      "tentative": false,
+      "parts": []
+     },
+     "extra_tasks": [
+      {
+       "title": "lab record",
+       "category": "DSA",
+       "estimate_min": 30,
+       "actual_min": null,
+       "familiarity": null,
+       "tentative": false,
+       "parts": []
+      }
+     ],
+     "confidence": 0.0,
+     "clarifying_question": null
+    },
+    "retro_cards": [],
+    "command": null,
+    "needs": null,
+    "preset": null,
+    "task": null,
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:45:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "what is this"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "unknown",
+    "reply": "Tell me the task you want to work on.",
+    "cards": [],
+    "parsed": true,
+    "parse_json": {
+     "intent": "unknown",
+     "task": null,
+     "extra_tasks": [],
+     "confidence": 0.0,
+     "clarifying_question": null
+    },
+    "retro_cards": [],
+    "command": null,
+    "needs": null,
+    "preset": null,
+    "task": null,
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T14:45:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "Ready one",
+     "estimate_min": 15,
+     "category_id": "<id:3>"
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:21>",
+    "title": "Ready one",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 15,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T14:45:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:46:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "start"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Still running: guessed",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "start",
+    "needs": "resolve_running",
+    "preset": null,
+    "task": {
+     "id": "<id:21>",
+     "title": "Ready one",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 15,
+     "status": "ready",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:45:00Z",
+     "started_at": null,
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": null,
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    "running_task": {
+     "id": "<id:17>",
+     "title": "guessed",
+     "raw_text": null,
+     "category_id": null,
+     "estimate_min": 25,
+     "status": "running",
+     "outcome": null,
+     "tentative": true,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T12:00:00Z",
+     "started_at": "2026-01-01T14:41:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": "2026-01-01T14:41:00Z",
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    "stop_at": "2026-01-01T14:46:00Z"
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:47:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "start"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Still running: guessed",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "start",
+    "needs": "resolve_running",
+    "preset": null,
+    "task": {
+     "id": "<id:21>",
+     "title": "Ready one",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 15,
+     "status": "ready",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:45:00Z",
+     "started_at": null,
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": null,
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    "running_task": {
+     "id": "<id:17>",
+     "title": "guessed",
+     "raw_text": null,
+     "category_id": null,
+     "estimate_min": 25,
+     "status": "running",
+     "outcome": null,
+     "tentative": true,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T12:00:00Z",
+     "started_at": "2026-01-01T14:41:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": "2026-01-01T14:41:00Z",
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    "stop_at": "2026-01-01T14:47:00Z"
+   }
+  },
+  {
+   "clock": "2026-01-01T14:47:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:17>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "done"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:17>",
+    "title": "guessed",
+    "raw_text": null,
+    "category_id": null,
+    "estimate_min": 25,
+    "status": "stopped",
+    "outcome": "done",
+    "tentative": true,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T12:00:00Z",
+    "started_at": "2026-01-01T14:41:00Z",
+    "stopped_at": "2026-01-01T14:47:00Z",
+    "active_min": 6.0,
+    "wall_min": 6.0,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 6.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:48:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "start"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Started: Ready one",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "start",
+    "needs": null,
+    "preset": null,
+    "task": {
+     "id": "<id:21>",
+     "title": "Ready one",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 15,
+     "status": "running",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:45:00Z",
+     "started_at": "2026-01-01T14:48:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": "2026-01-01T14:48:00Z",
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:49:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "break"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Paused: Ready one",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "pause",
+    "needs": null,
+    "preset": null,
+    "task": {
+     "id": "<id:21>",
+     "title": "Ready one",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 15,
+     "status": "paused",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:45:00Z",
+     "started_at": "2026-01-01T14:48:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": null,
+     "closed_min": 1.0,
+     "stop_requested_at": null
+    },
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:50:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "break"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Already paused: Ready one",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "pause",
+    "needs": null,
+    "preset": null,
+    "task": {
+     "id": "<id:21>",
+     "title": "Ready one",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 15,
+     "status": "paused",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:45:00Z",
+     "started_at": "2026-01-01T14:48:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": null,
+     "closed_min": 1.0,
+     "stop_requested_at": null
+    },
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:51:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "undo"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Undone: Ready one",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "undo",
+    "needs": null,
+    "preset": null,
+    "task": {
+     "id": "<id:21>",
+     "title": "Ready one",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 15,
+     "status": "running",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:45:00Z",
+     "started_at": "2026-01-01T14:48:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": "2026-01-01T14:48:00Z",
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:52:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "undo"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Nothing to undo.",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "undo",
+    "needs": null,
+    "preset": null,
+    "task": null,
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:53:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "break"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Paused: Ready one",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "pause",
+    "needs": null,
+    "preset": null,
+    "task": {
+     "id": "<id:21>",
+     "title": "Ready one",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 15,
+     "status": "paused",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:45:00Z",
+     "started_at": "2026-01-01T14:48:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": null,
+     "closed_min": 5.0,
+     "stop_requested_at": null
+    },
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:54:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "back"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Resumed: Ready one",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "resume",
+    "needs": null,
+    "preset": null,
+    "task": {
+     "id": "<id:21>",
+     "title": "Ready one",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 15,
+     "status": "running",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:45:00Z",
+     "started_at": "2026-01-01T14:48:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": "2026-01-01T14:54:00Z",
+     "closed_min": 5.0,
+     "stop_requested_at": null
+    },
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:55:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "back"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Already running: Ready one",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "resume",
+    "needs": null,
+    "preset": null,
+    "task": {
+     "id": "<id:21>",
+     "title": "Ready one",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 15,
+     "status": "running",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:45:00Z",
+     "started_at": "2026-01-01T14:48:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": "2026-01-01T14:54:00Z",
+     "closed_min": 5.0,
+     "stop_requested_at": null
+    },
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T14:55:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "Other",
+     "estimate_min": 15
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:22>",
+    "title": "Other",
+    "raw_text": null,
+    "category_id": null,
+    "estimate_min": 15,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T14:55:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:56:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "start"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "Still running: Ready one",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "start",
+    "needs": "resolve_running",
+    "preset": null,
+    "task": {
+     "id": "<id:22>",
+     "title": "Other",
+     "raw_text": null,
+     "category_id": null,
+     "estimate_min": 15,
+     "status": "ready",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:55:00Z",
+     "started_at": null,
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": null,
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    "running_task": {
+     "id": "<id:21>",
+     "title": "Ready one",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 15,
+     "status": "running",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:45:00Z",
+     "started_at": "2026-01-01T14:48:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": "2026-01-01T14:54:00Z",
+     "closed_min": 5.0,
+     "stop_requested_at": null
+    },
+    "stop_at": "2026-01-01T14:56:00Z"
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:57:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "stuck"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "How did it go: Ready one",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "stuck",
+    "needs": "outcome",
+    "preset": "stuck",
+    "task": {
+     "id": "<id:21>",
+     "title": "Ready one",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 15,
+     "status": "running",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:45:00Z",
+     "started_at": "2026-01-01T14:48:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": "2026-01-01T14:54:00Z",
+     "closed_min": 5.0,
+     "stop_requested_at": "2026-01-01T14:57:00Z"
+    },
+    "running_task": null,
+    "stop_at": "2026-01-01T14:57:00Z"
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:58:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "partly"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "How did it go: Ready one",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "partly",
+    "needs": "outcome",
+    "preset": "partly",
+    "task": {
+     "id": "<id:21>",
+     "title": "Ready one",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 15,
+     "status": "running",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:45:00Z",
+     "started_at": "2026-01-01T14:48:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": "2026-01-01T14:54:00Z",
+     "closed_min": 5.0,
+     "stop_requested_at": "2026-01-01T14:58:00Z"
+    },
+    "running_task": null,
+    "stop_at": "2026-01-01T14:58:00Z"
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T14:59:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "done"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "command",
+    "reply": "How did it go: Ready one",
+    "cards": [],
+    "parsed": true,
+    "parse_json": null,
+    "retro_cards": [],
+    "command": "done",
+    "needs": "outcome",
+    "preset": null,
+    "task": {
+     "id": "<id:21>",
+     "title": "Ready one",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 15,
+     "status": "running",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:45:00Z",
+     "started_at": "2026-01-01T14:48:00Z",
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": "2026-01-01T14:54:00Z",
+     "closed_min": 5.0,
+     "stop_requested_at": "2026-01-01T14:59:00Z"
+    },
+    "running_task": null,
+    "stop_at": "2026-01-01T14:59:00Z"
+   }
+  },
+  {
+   "clock": "2026-01-01T14:59:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:21>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "done"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:21>",
+    "title": "Ready one",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 15,
+    "status": "stopped",
+    "outcome": "done",
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T14:45:00Z",
+    "started_at": "2026-01-01T14:48:00Z",
+    "stopped_at": "2026-01-01T14:59:00Z",
+    "active_min": 10.0,
+    "wall_min": 11.0,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 10.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T14:59:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "Parts",
+     "estimate_min": 20,
+     "category_id": "<id:3>",
+     "parts": [
+      {
+       "part_type_id": "<id:9>",
+       "planned_qty": 3
+      }
+     ]
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:23>",
+    "title": "Parts",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 20,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T14:59:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:24>",
+      "part_type_id": "<id:9>",
+      "planned_qty": 3.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "clock": "2026-01-01T14:59:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat/outcome",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "task_id": "<id:23>",
+     "text": "did one"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "reply": "Check what got done, then save.",
+    "parsed": true,
+    "parts": [
+     {
+      "part_id": "<id:24>",
+      "completed_qty": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "clock": "2026-01-01T14:59:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat/outcome",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "task_id": "<id:22>",
+     "text": "did one"
+    }
+   },
+   "status": 422,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "this task has no parts"
+   }
+  },
+  {
+   "clock": "2026-01-01T14:59:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat/outcome",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "task_id": "nope",
+     "text": "did one"
+    }
+   },
+   "status": 404,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": "nope"
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 1
+  },
+  {
+   "clock": "2026-01-01T15:00:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "text": "Trees, I think 30 min"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "intent": "create_task",
+    "reply": "Check the card, then confirm.",
+    "cards": [
+     {
+      "title": "Trees",
+      "raw_text": "Trees, I think 30 min",
+      "category_id": "<id:3>",
+      "estimate_min": 30,
+      "tentative": false,
+      "familiarity": null,
+      "source": "chat",
+      "parts": [
+       {
+        "part_type_id": "<id:11>",
+        "planned_qty": 2.0
+       }
+      ],
+      "client_key": null
+     }
+    ],
+    "parsed": true,
+    "parse_json": {
+     "intent": "create_task",
+     "task": {
+      "title": "Trees",
+      "category": "DSA",
+      "estimate_min": 30,
+      "actual_min": null,
+      "familiarity": null,
+      "tentative": false,
+      "parts": [
+       {
+        "type": "practice_problem",
+        "quantity": 2.0,
+        "unit": null
+       }
+      ]
+     },
+     "extra_tasks": [],
+     "confidence": 0.0,
+     "clarifying_question": null
+    },
+    "retro_cards": [],
+    "command": null,
+    "needs": null,
+    "preset": null,
+    "task": null,
+    "running_task": null,
+    "stop_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T15:00:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/corrections",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "raw_text": "Trees, I think 30 min",
+     "llm_output_json": {
+      "intent": "create_task",
+      "task": {
+       "title": "Trees",
+       "category": "DSA",
+       "estimate_min": 30,
+       "actual_min": null,
+       "familiarity": null,
+       "tentative": false,
+       "parts": [
+        {
+         "type": "practice_problem",
+         "quantity": 2.0,
+         "unit": null
+        }
+       ]
+      },
+      "extra_tasks": [],
+      "confidence": 0.0,
+      "clarifying_question": null
+     },
+     "corrected_json": {
+      "title": "=Trees fixed",
+      "raw_text": "Trees, I think 30 min",
+      "category_id": "<id:3>",
+      "estimate_min": 30,
+      "tentative": false,
+      "familiarity": null,
+      "source": "chat",
+      "parts": [
+       {
+        "part_type_id": "<id:11>",
+        "planned_qty": 2.0
+       }
+      ],
+      "client_key": null
+     }
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:25>"
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 60
+  },
+  {
+   "clock": "2026-01-01T16:00:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "history 0",
+     "estimate_min": 10,
+     "category_id": "<id:3>",
+     "parts": [
+      {
+       "part_type_id": "<id:11>",
+       "planned_qty": 1
+      }
+     ]
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:26>",
+    "title": "history 0",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T16:00:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:27>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 1.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "clock": "2026-01-01T16:00:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:26>/start",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:26>",
+    "title": "history 0",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T16:00:00Z",
+    "started_at": "2026-01-01T16:00:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:27>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 1.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T16:00:00Z",
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "work",
+   "minutes": 12
+  },
+  {
+   "clock": "2026-01-01T16:12:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:26>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "done"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:26>",
+    "title": "history 0",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "stopped",
+    "outcome": "done",
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T16:00:00Z",
+    "started_at": "2026-01-01T16:00:00Z",
+    "stopped_at": "2026-01-01T16:12:00Z",
+    "active_min": 12.0,
+    "wall_min": 12.0,
+    "parts": [
+     {
+      "id": "<id:27>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 1.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 12.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 60
+  },
+  {
+   "clock": "2026-01-01T17:12:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "history 1",
+     "estimate_min": 10,
+     "category_id": "<id:3>",
+     "parts": [
+      {
+       "part_type_id": "<id:11>",
+       "planned_qty": 2
+      }
+     ]
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:28>",
+    "title": "history 1",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T17:12:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:29>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "clock": "2026-01-01T17:12:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:28>/start",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:28>",
+    "title": "history 1",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T17:12:00Z",
+    "started_at": "2026-01-01T17:12:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:29>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T17:12:00Z",
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "work",
+   "minutes": 16
+  },
+  {
+   "clock": "2026-01-01T17:28:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:28>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "done"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:28>",
+    "title": "history 1",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "stopped",
+    "outcome": "done",
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T17:12:00Z",
+    "started_at": "2026-01-01T17:12:00Z",
+    "stopped_at": "2026-01-01T17:28:00Z",
+    "active_min": 16.0,
+    "wall_min": 16.0,
+    "parts": [
+     {
+      "id": "<id:29>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 16.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 60
+  },
+  {
+   "clock": "2026-01-01T18:28:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "history 2",
+     "estimate_min": 10,
+     "category_id": "<id:3>",
+     "parts": [
+      {
+       "part_type_id": "<id:11>",
+       "planned_qty": 3
+      }
+     ]
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:30>",
+    "title": "history 2",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T18:28:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:31>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 3.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "clock": "2026-01-01T18:28:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:30>/start",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:30>",
+    "title": "history 2",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T18:28:00Z",
+    "started_at": "2026-01-01T18:28:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:31>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 3.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T18:28:00Z",
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "work",
+   "minutes": 20
+  },
+  {
+   "clock": "2026-01-01T18:48:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:30>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "done"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:30>",
+    "title": "history 2",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "stopped",
+    "outcome": "done",
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T18:28:00Z",
+    "started_at": "2026-01-01T18:28:00Z",
+    "stopped_at": "2026-01-01T18:48:00Z",
+    "active_min": 20.0,
+    "wall_min": 20.0,
+    "parts": [
+     {
+      "id": "<id:31>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 3.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 20.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 60
+  },
+  {
+   "clock": "2026-01-01T19:48:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "history 3",
+     "estimate_min": 10,
+     "category_id": "<id:3>",
+     "parts": [
+      {
+       "part_type_id": "<id:11>",
+       "planned_qty": 1
+      }
+     ]
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:32>",
+    "title": "history 3",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T19:48:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:33>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 1.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "clock": "2026-01-01T19:48:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:32>/start",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:32>",
+    "title": "history 3",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T19:48:00Z",
+    "started_at": "2026-01-01T19:48:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:33>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 1.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T19:48:00Z",
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "work",
+   "minutes": 12
+  },
+  {
+   "clock": "2026-01-01T20:00:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:32>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "done"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:32>",
+    "title": "history 3",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "stopped",
+    "outcome": "done",
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T19:48:00Z",
+    "started_at": "2026-01-01T19:48:00Z",
+    "stopped_at": "2026-01-01T20:00:00Z",
+    "active_min": 12.0,
+    "wall_min": 12.0,
+    "parts": [
+     {
+      "id": "<id:33>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 1.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 12.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 60
+  },
+  {
+   "clock": "2026-01-01T21:00:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "history 4",
+     "estimate_min": 10,
+     "category_id": "<id:3>",
+     "parts": [
+      {
+       "part_type_id": "<id:11>",
+       "planned_qty": 2
+      }
+     ]
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:34>",
+    "title": "history 4",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T21:00:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:35>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "clock": "2026-01-01T21:00:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:34>/start",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:34>",
+    "title": "history 4",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T21:00:00Z",
+    "started_at": "2026-01-01T21:00:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:35>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T21:00:00Z",
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "work",
+   "minutes": 16
+  },
+  {
+   "clock": "2026-01-01T21:16:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:34>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "done"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:34>",
+    "title": "history 4",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "stopped",
+    "outcome": "done",
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T21:00:00Z",
+    "started_at": "2026-01-01T21:00:00Z",
+    "stopped_at": "2026-01-01T21:16:00Z",
+    "active_min": 16.0,
+    "wall_min": 16.0,
+    "parts": [
+     {
+      "id": "<id:35>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 16.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 60
+  },
+  {
+   "clock": "2026-01-01T22:16:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "history 5",
+     "estimate_min": 10,
+     "category_id": "<id:3>",
+     "parts": [
+      {
+       "part_type_id": "<id:11>",
+       "planned_qty": 3
+      }
+     ]
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:36>",
+    "title": "history 5",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T22:16:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:37>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 3.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "clock": "2026-01-01T22:16:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:36>/start",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:36>",
+    "title": "history 5",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T22:16:00Z",
+    "started_at": "2026-01-01T22:16:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:37>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 3.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T22:16:00Z",
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "work",
+   "minutes": 20
+  },
+  {
+   "clock": "2026-01-01T22:36:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:36>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "done"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:36>",
+    "title": "history 5",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "stopped",
+    "outcome": "done",
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T22:16:00Z",
+    "started_at": "2026-01-01T22:16:00Z",
+    "stopped_at": "2026-01-01T22:36:00Z",
+    "active_min": 20.0,
+    "wall_min": 20.0,
+    "parts": [
+     {
+      "id": "<id:37>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 3.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 20.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 60
+  },
+  {
+   "clock": "2026-01-01T23:36:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "history 6",
+     "estimate_min": 10,
+     "category_id": "<id:3>",
+     "parts": [
+      {
+       "part_type_id": "<id:11>",
+       "planned_qty": 1
+      }
+     ]
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:38>",
+    "title": "history 6",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T23:36:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:39>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 1.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": null
+   }
+  },
+  {
+   "clock": "2026-01-01T23:36:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:38>/start",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:38>",
+    "title": "history 6",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "running",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T23:36:00Z",
+    "started_at": "2026-01-01T23:36:00Z",
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:39>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 1.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": "2026-01-01T23:36:00Z",
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "action": "work",
+   "minutes": 12
+  },
+  {
+   "clock": "2026-01-01T23:48:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks/<id:38>/stop",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "outcome": "done"
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:38>",
+    "title": "history 6",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 10,
+    "status": "stopped",
+    "outcome": "done",
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-01T23:36:00Z",
+    "started_at": "2026-01-01T23:36:00Z",
+    "stopped_at": "2026-01-01T23:48:00Z",
+    "active_min": 12.0,
+    "wall_min": 12.0,
+    "parts": [
+     {
+      "id": "<id:39>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 1.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 12.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-01T23:48:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/calibration",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "min_done": 5,
+    "observing_until": "2026-01-08T12:00:00Z",
+    "categories": [
+     {
+      "category_id": "<id:1>",
+      "name": "Admin",
+      "done_count": 0,
+      "mode": "observation",
+      "multiplier": null,
+      "recent": [],
+      "rates": null
+     },
+     {
+      "category_id": "<id:2>",
+      "name": "Assignment",
+      "done_count": 0,
+      "mode": "observation",
+      "multiplier": null,
+      "recent": [],
+      "rates": null
+     },
+     {
+      "category_id": "<id:3>",
+      "name": "DSA",
+      "done_count": 9,
+      "mode": "observation",
+      "multiplier": null,
+      "recent": [
+       {
+        "task_id": "<id:38>",
+        "title": "history 6",
+        "estimate_min": 10,
+        "active_min": 12.0
+       },
+       {
+        "task_id": "<id:36>",
+        "title": "history 5",
+        "estimate_min": 10,
+        "active_min": 20.0
+       },
+       {
+        "task_id": "<id:34>",
+        "title": "history 4",
+        "estimate_min": 10,
+        "active_min": 16.0
+       },
+       {
+        "task_id": "<id:32>",
+        "title": "history 3",
+        "estimate_min": 10,
+        "active_min": 12.0
+       },
+       {
+        "task_id": "<id:30>",
+        "title": "history 2",
+        "estimate_min": 10,
+        "active_min": 20.0
+       }
+      ],
+      "rates": null
+     },
+     {
+      "category_id": "<id:4>",
+      "name": "Project coding",
+      "done_count": 0,
+      "mode": "observation",
+      "multiplier": null,
+      "recent": [],
+      "rates": null
+     },
+     {
+      "category_id": "<id:5>",
+      "name": "Theory subject",
+      "done_count": 0,
+      "mode": "observation",
+      "multiplier": null,
+      "recent": [],
+      "rates": null
+     }
+    ]
+   }
+  },
+  {
+   "action": "advance",
+   "minutes": 11520
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/calibration",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "min_done": 5,
+    "observing_until": "2026-01-08T12:00:00Z",
+    "categories": [
+     {
+      "category_id": "<id:1>",
+      "name": "Admin",
+      "done_count": 0,
+      "mode": "observation",
+      "multiplier": null,
+      "recent": [],
+      "rates": null
+     },
+     {
+      "category_id": "<id:2>",
+      "name": "Assignment",
+      "done_count": 0,
+      "mode": "observation",
+      "multiplier": null,
+      "recent": [],
+      "rates": null
+     },
+     {
+      "category_id": "<id:3>",
+      "name": "DSA",
+      "done_count": 9,
+      "mode": "prediction",
+      "multiplier": 1.0529514849987693,
+      "recent": [
+       {
+        "task_id": "<id:38>",
+        "title": "history 6",
+        "estimate_min": 10,
+        "active_min": 12.0
+       },
+       {
+        "task_id": "<id:36>",
+        "title": "history 5",
+        "estimate_min": 10,
+        "active_min": 20.0
+       },
+       {
+        "task_id": "<id:34>",
+        "title": "history 4",
+        "estimate_min": 10,
+        "active_min": 16.0
+       },
+       {
+        "task_id": "<id:32>",
+        "title": "history 3",
+        "estimate_min": 10,
+        "active_min": 12.0
+       },
+       {
+        "task_id": "<id:30>",
+        "title": "history 2",
+        "estimate_min": 10,
+        "active_min": 20.0
+       }
+      ],
+      "rates": {
+       "setup_min": 9.421478154836953,
+       "parts": [
+        {
+         "label": "Practice problem",
+         "unit": "problems",
+         "min_per_unit": 3.6258984493571567
+        }
+       ]
+      }
+     },
+     {
+      "category_id": "<id:4>",
+      "name": "Project coding",
+      "done_count": 0,
+      "mode": "observation",
+      "multiplier": null,
+      "recent": [],
+      "rates": null
+     },
+     {
+      "category_id": "<id:5>",
+      "name": "Theory subject",
+      "done_count": 0,
+      "mode": "observation",
+      "multiplier": null,
+      "recent": [],
+      "rates": null
+     }
+    ]
+   }
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "predicted",
+     "estimate_min": 20,
+     "category_id": "<id:3>",
+     "client_key": "p1",
+     "parts": [
+      {
+       "part_type_id": "<id:11>",
+       "planned_qty": 2
+      }
+     ]
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:40>",
+    "title": "predicted",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 20,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-09T23:48:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:41>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": {
+     "category": "DSA",
+     "point_min": 17.535673701336876,
+     "low_min": 4.44207967234225,
+     "high_min": 33.3076574774143,
+     "done_count": 9,
+     "recent": [
+      {
+       "task_id": "<id:38>",
+       "title": "history 6",
+       "estimate_min": 10,
+       "active_min": 12.0
+      },
+      {
+       "task_id": "<id:36>",
+       "title": "history 5",
+       "estimate_min": 10,
+       "active_min": 20.0
+      },
+      {
+       "task_id": "<id:34>",
+       "title": "history 4",
+       "estimate_min": 10,
+       "active_min": 16.0
+      },
+      {
+       "task_id": "<id:32>",
+       "title": "history 3",
+       "estimate_min": 10,
+       "active_min": 12.0
+      },
+      {
+       "task_id": "<id:30>",
+       "title": "history 2",
+       "estimate_min": 10,
+       "active_min": 20.0
+      }
+     ],
+     "model_level": "C"
+    }
+   }
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "predicted",
+     "estimate_min": 20,
+     "category_id": "<id:3>",
+     "client_key": "p1",
+     "parts": [
+      {
+       "part_type_id": "<id:11>",
+       "planned_qty": 2
+      }
+     ]
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:40>",
+    "title": "predicted",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 20,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-09T23:48:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:41>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": {
+     "category": "DSA",
+     "point_min": 17.535673701336876,
+     "low_min": 4.44207967234225,
+     "high_min": 33.3076574774143,
+     "done_count": 9,
+     "recent": [
+      {
+       "task_id": "<id:38>",
+       "title": "history 6",
+       "estimate_min": 10,
+       "active_min": 12.0
+      },
+      {
+       "task_id": "<id:36>",
+       "title": "history 5",
+       "estimate_min": 10,
+       "active_min": 20.0
+      },
+      {
+       "task_id": "<id:34>",
+       "title": "history 4",
+       "estimate_min": 10,
+       "active_min": 16.0
+      },
+      {
+       "task_id": "<id:32>",
+       "title": "history 3",
+       "estimate_min": 10,
+       "active_min": 12.0
+      },
+      {
+       "task_id": "<id:30>",
+       "title": "history 2",
+       "estimate_min": 10,
+       "active_min": 20.0
+      }
+     ],
+     "model_level": "C"
+    }
+   }
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "PATCH",
+    "path": "/api/tasks/<id:40>",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "estimate_min": 40
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:40>",
+    "title": "predicted",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 40,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-09T23:48:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [
+     {
+      "id": "<id:41>",
+      "part_type_id": "<id:11>",
+      "planned_qty": 2.0,
+      "completed_qty": null,
+      "order": 0
+     }
+    ],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null
+   }
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "title": "predicted no parts",
+     "estimate_min": 20,
+     "category_id": "<id:3>"
+    }
+   },
+   "status": 201,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "id": "<id:42>",
+    "title": "predicted no parts",
+    "raw_text": null,
+    "category_id": "<id:3>",
+    "estimate_min": 20,
+    "status": "ready",
+    "outcome": null,
+    "tentative": false,
+    "familiarity": null,
+    "source": "manual",
+    "created_at": "2026-01-09T23:48:00Z",
+    "started_at": null,
+    "stopped_at": null,
+    "active_min": null,
+    "wall_min": null,
+    "parts": [],
+    "open_session_start": null,
+    "closed_min": 0.0,
+    "stop_requested_at": null,
+    "reveal": {
+     "category": "DSA",
+     "point_min": 21.059029699975387,
+     "low_min": 5.334604723078343,
+     "high_min": 40.0,
+     "done_count": 9,
+     "recent": [
+      {
+       "task_id": "<id:38>",
+       "title": "history 6",
+       "estimate_min": 10,
+       "active_min": 12.0
+      },
+      {
+       "task_id": "<id:36>",
+       "title": "history 5",
+       "estimate_min": 10,
+       "active_min": 20.0
+      },
+      {
+       "task_id": "<id:34>",
+       "title": "history 4",
+       "estimate_min": 10,
+       "active_min": 16.0
+      },
+      {
+       "task_id": "<id:32>",
+       "title": "history 3",
+       "estimate_min": 10,
+       "active_min": 12.0
+      },
+      {
+       "task_id": "<id:30>",
+       "title": "history 2",
+       "estimate_min": 10,
+       "active_min": 20.0
+      }
+     ],
+     "model_level": "A"
+    }
+   }
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/plan/check",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "tasks": [
+      {
+       "estimate_min": 20
+      },
+      {
+       "estimate_min": 30
+      },
+      {
+       "estimate_min": 90,
+       "tentative": true
+      },
+      {
+       "estimate_min": 40,
+       "low_priority": true
+      }
+     ],
+     "available_min": 60
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "median_min": 100.0,
+    "p80_min": 100.0,
+    "p_fit": 0.0,
+    "buffer_min": 10.0,
+    "face_value": [
+     0,
+     1,
+     3
+    ],
+    "drop": [
+     3
+    ],
+    "after": {
+     "median_min": 55.0,
+     "p80_min": 55.0,
+     "p_fit": 1.0
+    }
+   }
+  },
+  {
+   "action": "note",
+   "text": "next plan/check uses residual sampling: numbers depend on the Python RNG"
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/plan/check",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "tasks": [
+      {
+       "estimate_min": 20,
+       "category_id": "<id:3>"
+      },
+      {
+       "estimate_min": 30
+      }
+     ],
+     "available_min": 100
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "median_min": 59.0,
+    "p80_min": 67.0,
+    "p_fit": 1.0,
+    "buffer_min": 5.0,
+    "face_value": [
+     1
+    ],
+    "drop": [],
+    "after": null
+   },
+   "rng_dependent": true
+  },
+  {
+   "action": "set_setting",
+   "key": "transition_buffer_min",
+   "value": 0
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "POST",
+    "path": "/api/plan/check",
+    "token": "t0k",
+    "headers": {},
+    "body": {
+     "tasks": [
+      {
+       "estimate_min": 20
+      },
+      {
+       "estimate_min": 30
+      }
+     ],
+     "available_min": 50
+    }
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "median_min": 50.0,
+    "p80_min": 50.0,
+    "p_fit": 1.0,
+    "buffer_min": 0.0,
+    "face_value": [
+     0,
+     1
+    ],
+    "drop": [],
+    "after": null
+   }
+  },
+  {
+   "action": "set_setting",
+   "key": "idle_after_min",
+   "value": 3
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/settings",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "idle_after_min": 3
+   }
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks?date=2026-01-01",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": [
+    {
+     "id": "<id:15>",
+     "title": "Graphs renamed",
+     "raw_text": "Graphs 90 min",
+     "category_id": "<id:3>",
+     "estimate_min": 90,
+     "status": "stopped",
+     "outcome": "partly",
+     "tentative": false,
+     "familiarity": null,
+     "source": "chat",
+     "created_at": "2026-01-01T12:00:00Z",
+     "started_at": "2026-01-01T12:01:00Z",
+     "stopped_at": "2026-01-01T12:26:00Z",
+     "active_min": 20.0,
+     "wall_min": 25.0,
+     "parts": [
+      {
+       "id": "<id:16>",
+       "part_type_id": "<id:11>",
+       "planned_qty": 2.0,
+       "completed_qty": 1.5,
+       "order": 0
+      }
+     ],
+     "open_session_start": null,
+     "closed_min": 20.0,
+     "stop_requested_at": null
+    },
+    {
+     "id": "<id:17>",
+     "title": "guessed",
+     "raw_text": null,
+     "category_id": null,
+     "estimate_min": 25,
+     "status": "stopped",
+     "outcome": "done",
+     "tentative": true,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T12:00:00Z",
+     "started_at": "2026-01-01T14:41:00Z",
+     "stopped_at": "2026-01-01T14:47:00Z",
+     "active_min": 6.0,
+     "wall_min": 6.0,
+     "parts": [],
+     "open_session_start": null,
+     "closed_min": 6.0,
+     "stop_requested_at": null
+    },
+    {
+     "id": "<id:18>",
+     "title": "Sleepy",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 30,
+     "status": "stopped",
+     "outcome": "done",
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T12:27:00Z",
+     "started_at": "2026-01-01T12:27:00Z",
+     "stopped_at": "2026-01-01T12:30:00Z",
+     "active_min": 3.0,
+     "wall_min": 3.0,
+     "parts": [],
+     "open_session_start": null,
+     "closed_min": 3.0,
+     "stop_requested_at": null
+    },
+    {
+     "id": "<id:19>",
+     "title": "Across restart",
+     "raw_text": null,
+     "category_id": null,
+     "estimate_min": 30,
+     "status": "stopped",
+     "outcome": "stuck",
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:31:00Z",
+     "started_at": "2026-01-01T14:31:00Z",
+     "stopped_at": "2026-01-01T14:35:00Z",
+     "active_min": 4.0,
+     "wall_min": 4.0,
+     "parts": [],
+     "open_session_start": null,
+     "closed_min": 4.0,
+     "stop_requested_at": null
+    },
+    {
+     "id": "<id:20>",
+     "title": "CN unit 1 (fixed)",
+     "raw_text": null,
+     "category_id": "<id:5>",
+     "estimate_min": null,
+     "status": "stopped",
+     "outcome": "done",
+     "tentative": false,
+     "familiarity": null,
+     "source": "retro",
+     "created_at": "2026-01-01T14:35:00Z",
+     "started_at": null,
+     "stopped_at": "2026-01-01T14:35:00Z",
+     "active_min": 45.0,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": null,
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    {
+     "id": "<id:21>",
+     "title": "Ready one",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 15,
+     "status": "stopped",
+     "outcome": "done",
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:45:00Z",
+     "started_at": "2026-01-01T14:48:00Z",
+     "stopped_at": "2026-01-01T14:59:00Z",
+     "active_min": 10.0,
+     "wall_min": 11.0,
+     "parts": [],
+     "open_session_start": null,
+     "closed_min": 10.0,
+     "stop_requested_at": null
+    },
+    {
+     "id": "<id:22>",
+     "title": "Other",
+     "raw_text": null,
+     "category_id": null,
+     "estimate_min": 15,
+     "status": "ready",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:55:00Z",
+     "started_at": null,
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": null,
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    {
+     "id": "<id:23>",
+     "title": "Parts",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 20,
+     "status": "ready",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T14:59:00Z",
+     "started_at": null,
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [
+      {
+       "id": "<id:24>",
+       "part_type_id": "<id:9>",
+       "planned_qty": 3.0,
+       "completed_qty": null,
+       "order": 0
+      }
+     ],
+     "open_session_start": null,
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    {
+     "id": "<id:26>",
+     "title": "history 0",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 10,
+     "status": "stopped",
+     "outcome": "done",
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T16:00:00Z",
+     "started_at": "2026-01-01T16:00:00Z",
+     "stopped_at": "2026-01-01T16:12:00Z",
+     "active_min": 12.0,
+     "wall_min": 12.0,
+     "parts": [
+      {
+       "id": "<id:27>",
+       "part_type_id": "<id:11>",
+       "planned_qty": 1.0,
+       "completed_qty": null,
+       "order": 0
+      }
+     ],
+     "open_session_start": null,
+     "closed_min": 12.0,
+     "stop_requested_at": null
+    },
+    {
+     "id": "<id:28>",
+     "title": "history 1",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 10,
+     "status": "stopped",
+     "outcome": "done",
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T17:12:00Z",
+     "started_at": "2026-01-01T17:12:00Z",
+     "stopped_at": "2026-01-01T17:28:00Z",
+     "active_min": 16.0,
+     "wall_min": 16.0,
+     "parts": [
+      {
+       "id": "<id:29>",
+       "part_type_id": "<id:11>",
+       "planned_qty": 2.0,
+       "completed_qty": null,
+       "order": 0
+      }
+     ],
+     "open_session_start": null,
+     "closed_min": 16.0,
+     "stop_requested_at": null
+    },
+    {
+     "id": "<id:30>",
+     "title": "history 2",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 10,
+     "status": "stopped",
+     "outcome": "done",
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T18:28:00Z",
+     "started_at": "2026-01-01T18:28:00Z",
+     "stopped_at": "2026-01-01T18:48:00Z",
+     "active_min": 20.0,
+     "wall_min": 20.0,
+     "parts": [
+      {
+       "id": "<id:31>",
+       "part_type_id": "<id:11>",
+       "planned_qty": 3.0,
+       "completed_qty": null,
+       "order": 0
+      }
+     ],
+     "open_session_start": null,
+     "closed_min": 20.0,
+     "stop_requested_at": null
+    },
+    {
+     "id": "<id:32>",
+     "title": "history 3",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 10,
+     "status": "stopped",
+     "outcome": "done",
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T19:48:00Z",
+     "started_at": "2026-01-01T19:48:00Z",
+     "stopped_at": "2026-01-01T20:00:00Z",
+     "active_min": 12.0,
+     "wall_min": 12.0,
+     "parts": [
+      {
+       "id": "<id:33>",
+       "part_type_id": "<id:11>",
+       "planned_qty": 1.0,
+       "completed_qty": null,
+       "order": 0
+      }
+     ],
+     "open_session_start": null,
+     "closed_min": 12.0,
+     "stop_requested_at": null
+    },
+    {
+     "id": "<id:34>",
+     "title": "history 4",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 10,
+     "status": "stopped",
+     "outcome": "done",
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T21:00:00Z",
+     "started_at": "2026-01-01T21:00:00Z",
+     "stopped_at": "2026-01-01T21:16:00Z",
+     "active_min": 16.0,
+     "wall_min": 16.0,
+     "parts": [
+      {
+       "id": "<id:35>",
+       "part_type_id": "<id:11>",
+       "planned_qty": 2.0,
+       "completed_qty": null,
+       "order": 0
+      }
+     ],
+     "open_session_start": null,
+     "closed_min": 16.0,
+     "stop_requested_at": null
+    },
+    {
+     "id": "<id:36>",
+     "title": "history 5",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 10,
+     "status": "stopped",
+     "outcome": "done",
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-01T22:16:00Z",
+     "started_at": "2026-01-01T22:16:00Z",
+     "stopped_at": "2026-01-01T22:36:00Z",
+     "active_min": 20.0,
+     "wall_min": 20.0,
+     "parts": [
+      {
+       "id": "<id:37>",
+       "part_type_id": "<id:11>",
+       "planned_qty": 3.0,
+       "completed_qty": null,
+       "order": 0
+      }
+     ],
+     "open_session_start": null,
+     "closed_min": 20.0,
+     "stop_requested_at": null
+    }
+   ]
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks?date=2025-01-01",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": []
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/tasks",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": [
+    {
+     "id": "<id:40>",
+     "title": "predicted",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 40,
+     "status": "ready",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-09T23:48:00Z",
+     "started_at": null,
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [
+      {
+       "id": "<id:41>",
+       "part_type_id": "<id:11>",
+       "planned_qty": 2.0,
+       "completed_qty": null,
+       "order": 0
+      }
+     ],
+     "open_session_start": null,
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    },
+    {
+     "id": "<id:42>",
+     "title": "predicted no parts",
+     "raw_text": null,
+     "category_id": "<id:3>",
+     "estimate_min": 20,
+     "status": "ready",
+     "outcome": null,
+     "tentative": false,
+     "familiarity": null,
+     "source": "manual",
+     "created_at": "2026-01-09T23:48:00Z",
+     "started_at": null,
+     "stopped_at": null,
+     "active_min": null,
+     "wall_min": null,
+     "parts": [],
+     "open_session_start": null,
+     "closed_min": 0.0,
+     "stop_requested_at": null
+    }
+   ]
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/export",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-disposition": "attachment; filename=\"kabtak-export.json\"",
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": "<binary>"
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/export?format=csv",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 200,
+   "headers": {
+    "content-disposition": "attachment; filename=\"kabtak-export-csv.zip\"",
+    "content-type": "application/zip",
+    "vary": "Origin"
+   },
+   "response": "<binary>"
+  },
+  {
+   "clock": "2026-01-09T23:48:00+00:00",
+   "request": {
+    "method": "GET",
+    "path": "/api/export?format=xml",
+    "token": "t0k",
+    "headers": {},
+    "body": null
+   },
+   "status": 422,
+   "headers": {
+    "content-type": "application/json",
+    "vary": "Origin"
+   },
+   "response": {
+    "detail": [
+     {
+      "type": "literal_error",
+      "loc": [
+       "query",
+       "format"
+      ],
+      "msg": "Input should be 'json' or 'csv'"
+     }
+    ]
+   }
+  }
+ ]
+}
