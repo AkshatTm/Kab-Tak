@@ -14,5 +14,21 @@ pub enum Command {
 }
 
 pub fn match_command(text: &str) -> Option<Command> {
-    todo!()
+    let cleaned: String = text.chars().filter(|c| !".,!?।".contains(*c)).collect();
+    let words = cleaned
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_lowercase();
+    Some(match words.as_str() {
+        "start" | "shuru" | "शुरू" => Command::Start,
+        "pause" | "break" | "ruko" | "रुको" => Command::Pause,
+        "resume" | "back" => Command::Resume,
+        "done" | "stop" | "ho gaya" | "hogaya" | "हो गया" => Command::Done,
+        "stuck" => Command::Stuck,
+        "partly" => Command::Partly,
+        "undo" => Command::Undo,
+        "today" => Command::Today,
+        _ => return None,
+    })
 }

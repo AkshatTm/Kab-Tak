@@ -2,8 +2,8 @@ use std::collections::HashMap;
 
 use serde::Deserialize;
 
-use crate::Result;
-use crate::llm::vault::CredentialStore;
+use crate::llm::vault::{CredentialStore, SystemStore, vault_key};
+use crate::{Error, Result};
 
 pub const LLM_TOML: &str = include_str!("../../../config/llm.toml");
 
@@ -23,7 +23,7 @@ pub struct LlmConfig {
 }
 
 pub fn parse_config(text: &str) -> Result<LlmConfig> {
-    todo!()
+    toml::from_str(text).map_err(|error| Error::Internal(format!("llm.toml: {error}")))
 }
 
 pub fn load_config() -> Result<LlmConfig> {
@@ -41,10 +41,21 @@ impl ProviderKeys {
     }
 
     pub fn from_env() -> Self {
-        todo!()
+        let env = std::env::vars_os()
+            .filter_map(|(name, value)| {
+                Some((
+                    name.into_string().ok()?.to_ascii_uppercase(),
+                    value.into_string().ok()?,
+                ))
+            })
+            .collect();
+        Self::new(env, Box::new(SystemStore))
     }
 
     pub fn get(&self, key_env: &str) -> String {
-        todo!()
+        match self.env.get(key_env).map(|value| value.trim()) {
+            Some(value) if !value.is_empty() => value.to_owned(),
+            _ => vault_key(self.store.as_ref(), key_env),
+        }
     }
 }
