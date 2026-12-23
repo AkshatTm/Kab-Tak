@@ -17,6 +17,7 @@ it('lists guess, actual, ratio and outcome per task', async () => {
         taskOut({ ...idle, id: 'a', title: 'Finished', status: 'stopped', outcome: 'done', active_min: 56 }),
         taskOut({ ...idle, id: 'b', title: 'Waiting', status: 'ready', started_at: null }),
         taskOut({ ...idle, id: 'c', title: 'Draft', status: 'draft', started_at: null, estimate_min: null, category_id: null }),
+        taskOut({ ...idle, id: 'r', title: 'Logged', source: 'retro', status: 'stopped', outcome: 'done', started_at: null, estimate_min: null, active_min: 40 }),
       ]),
   })
   renderWithClient(<TodayScreen />)
@@ -30,6 +31,7 @@ it('lists guess, actual, ratio and outcome per task', async () => {
   expect(await row('Finished')).toEqual(['DSA', '40 min', '56 min', '1.4×', 'Done'])
   expect(await row('Waiting')).toEqual(['DSA', '40 min', '–', '–', 'Not started'])
   expect(await row('Draft')).toEqual(['–', '–', '–', '–', 'Needs a guess'])
+  expect(await row('Logged')).toEqual(['DSA', '–', '40 min', '–', 'Done'])
 })
 
 it('says so when the day is empty', async () => {

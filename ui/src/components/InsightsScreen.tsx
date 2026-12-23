@@ -7,6 +7,7 @@ import { getCalibration, type CategoryProgress } from '../api/client'
 import { formatMinutes } from '../card/cardState'
 import { formatActual, formatRatio, useNow } from '../timer/time'
 import DataTable, { type Column } from './DataTable'
+import ExportButtons from './ExportButtons'
 
 const shortDate = (iso: string) =>
   new Date(iso).toLocaleDateString([], { day: 'numeric', month: 'short' })
@@ -95,7 +96,10 @@ export default function InsightsScreen() {
 
   return (
     <div className="scroll">
-      <div className="column">{body}</div>
+      <div className="column">
+        {body}
+        <ExportButtons />
+      </div>
     </div>
   )
 }

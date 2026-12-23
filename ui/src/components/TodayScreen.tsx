@@ -25,7 +25,8 @@ const COLUMNS: Column[] = [
 ]
 
 function row(task: TaskOut, category: string, now: number) {
-  const actual = task.started_at ? elapsedMin(task, now) : null
+  const logged = task.started_at !== null || task.active_min !== null
+  const actual = logged ? elapsedMin(task, now) : null
   return {
     id: task.id,
     title: task.title,

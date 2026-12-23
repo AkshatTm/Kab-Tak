@@ -7,6 +7,7 @@ import { Tab, TabList } from '@astryxdesign/core/TabList'
 import { useState } from 'react'
 import { getHealth } from './api/client'
 import ChatScreen from './components/ChatScreen'
+import IdlePrompt from './components/IdlePrompt'
 import InsightsScreen from './components/InsightsScreen'
 import OverrunPrompt from './components/OverrunPrompt'
 import RecoveryPrompt from './components/RecoveryPrompt'
@@ -96,6 +97,7 @@ export default function App() {
       <RunningBanner />
       <RecoveryPrompt onVisible={setRecovering} />
       <OverrunPrompt hidden={recovering} />
+      <IdlePrompt hidden={recovering} />
       <main className="screen">
         {/* chat stays mounted: the conversation lives only in memory (D8) */}
         <div {...panel('chat')}>

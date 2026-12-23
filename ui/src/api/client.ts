@@ -14,6 +14,8 @@ export type TaskOut = Schema['TaskOut']
 export type Recovery = Schema['RecoveryOut']
 export type Calibration = Schema['CalibrationOut']
 export type CategoryProgress = Schema['CategoryProgressOut']
+export type RetroCard = Schema['RetroCard']
+export type ExportFormat = 'json' | 'csv'
 
 export class ApiError extends Error {
   status: number
@@ -48,7 +50,12 @@ async function backend(): Promise<{ base: string; token: string }> {
   return { base: BASE, token: TOKEN }
 }
 
-async function request<T>(path: string, body?: unknown, timeoutMs = TIMEOUT_MS): Promise<T> {
+async function request<T>(
+  path: string,
+  body?: unknown,
+  timeoutMs = TIMEOUT_MS,
+  read = (res: Response) => res.json() as Promise<T>,
+): Promise<T> {
   const { base, token } = await backend()
   const headers: Record<string, string> = { 'X-KabTak-Token': token }
   if (body !== undefined) headers['Content-Type'] = 'application/json'
@@ -62,7 +69,7 @@ async function request<T>(path: string, body?: unknown, timeoutMs = TIMEOUT_MS):
       signal: abort.signal,
     })
     if (!res.ok) throw new ApiError(res.status, await errorText(res))
-    return (await res.json()) as T
+    return await read(res)
   } catch (error) {
     if (abort.signal.aborted) throw new ApiError(0, 'the backend took too long to answer')
     throw error
@@ -85,7 +92,12 @@ export const getCalibration = () => request<Calibration>('/api/calibration')
 export const getCurrent = () => request<TaskOut | null>('/api/tasks/current')
 export const getToday = () => request<TaskOut[]>('/api/tasks')
 export const startTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/start`, {})
-export const pauseTask = (id: string) => request<TaskOut>(`/api/tasks/${id}/pause`, {})
+export const pauseTask = (id: string, body: { at?: string; idle?: boolean } = {}) =>
+  request<TaskOut>(`/api/tasks/${id}/pause`, body)
+export const logRetro = (body: Schema['RetroIn']) => request<TaskOut>('/api/tasks/retro', body)
+export const getSettings = () => request<Schema['SettingsOut']>('/api/settings')
+export const getExport = (format: ExportFormat) =>
+  request(`/api/export?format=${format}`, undefined, 60_000, (res) => res.blob())
 type StopBody = Omit<Schema['StopIn'], 'recovered'> & { recovered?: boolean }
 export const stopTask = (id: string, body: StopBody) =>
   request<TaskOut>(`/api/tasks/${id}/stop`, body)

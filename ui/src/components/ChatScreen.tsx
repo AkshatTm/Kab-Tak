@@ -13,6 +13,7 @@ import {
 } from '../api/client'
 import OutcomePrompt from './OutcomePrompt'
 import ResolveRunning from './ResolveRunning'
+import RetroCard from './RetroCard'
 import TaskCard from './TaskCard'
 
 type Entry = { id: number } & ({ text: string } | { response: ChatResponse } | { note: string })
@@ -167,6 +168,17 @@ export default function ChatScreen({ onToday }: { onToday?: () => void }) {
                       ))
                     : entry.response.cards.length > 0 &&
                       !listsFailed && <p className="dim">Loading the card…</p>}
+                  {categories.data &&
+                    partTypes.data &&
+                    entry.response.retro_cards?.map((card, i) => (
+                      <RetroCard
+                        key={i}
+                        card={card}
+                        categories={categories.data}
+                        partTypes={partTypes.data}
+                        onSaved={afterSave}
+                      />
+                    ))}
                 </VStack>
               ),
             )}

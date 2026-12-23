@@ -109,3 +109,22 @@ it('a slow answer to an old prompt does not close the newer one', async () => {
   await screen.findAllByText('Stopped “Graph problems”: done.')
   expect(doneButton()).toBeInTheDocument()
 })
+
+it('shows a card to log finished work', async () => {
+  fakeBackend({
+    'POST /api/chat': () =>
+      Response.json({
+        intent: 'retro_log',
+        reply: 'Check what you did, then save it.',
+        cards: [],
+        retro_cards: [{ title: 'CN unit 1', category_id: null, active_min: 40, parts: [] }],
+        parsed: true,
+        parse_json: null,
+      }),
+  })
+  renderWithClient(<ChatScreen />)
+  const box = screen.getByRole('textbox', { name: 'Message' })
+  fireEvent.change(box, { target: { value: 'did CN unit 1 for 40 min' } })
+  fireEvent.keyDown(box, { key: 'Enter' })
+  expect(await screen.findByRole('form', { name: 'Finished work card' })).toBeInTheDocument()
+})
