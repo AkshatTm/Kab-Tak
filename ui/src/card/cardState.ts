@@ -37,3 +37,5 @@ export function formatMinutes(minutes: number): string {
   if (!h) return `${m} min`
   return m ? `${h} h ${m} min` : `${h} h`
 }
+
+export const unitLabel = (unit: string) => unit.replace('content_min', 'video min')

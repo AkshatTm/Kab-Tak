@@ -14,6 +14,7 @@ const REVEAL = {
   low_min: 120,
   high_min: 170,
   done_count: 7,
+  model_level: 'A',
   recent: [{ task_id: 'r1', title: 'Two graph problems', estimate_min: 40, active_min: 56 }],
 }
 
@@ -50,4 +51,13 @@ it('stays a plain confirmation while still learning', async () => {
   submit()
   expect(await screen.findByText(/^Saved/)).toBeInTheDocument()
   expect(screen.queryByText(/likely/i)).not.toBeInTheDocument()
+})
+
+it('says so when the pace on parts went into the estimate', async () => {
+  save({ ...REVEAL, model_level: 'C' })
+  submit()
+  expect(
+    await screen.findByText('Based on your past guesses in DSA and your pace on parts like these.'),
+  ).toBeInTheDocument()
+  expect(screen.queryByText(/your guess ×/i)).not.toBeInTheDocument()
 })

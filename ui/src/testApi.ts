@@ -27,6 +27,7 @@ export const progressOut = (over: Record<string, unknown> = {}) => ({
   mode: 'observation',
   multiplier: null,
   recent: [],
+  rates: null,
   ...over,
 })
 

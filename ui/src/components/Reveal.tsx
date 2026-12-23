@@ -23,8 +23,9 @@ export default function Reveal({ prediction, guess }: { prediction: Prediction; 
         Likely {minutes(point_min)} ({minutes(low_min)} – {minutes(high_min)})
       </Heading>
       <p className="dim">
-        Your guess × {(point_min / guess).toFixed(1)}, learned from {done_count} finished {category}{' '}
-        tasks. The range is where your past misses mostly fell.
+        {prediction.model_level === 'C'
+          ? `Based on your past guesses in ${category} and your pace on parts like these.`
+          : `Your guess × ${(point_min / guess).toFixed(1)}, learned from ${done_count} finished ${category} tasks. The range is where your past misses mostly fell.`}
       </p>
       <DataTable
         label={`Last finished ${category} tasks`}
