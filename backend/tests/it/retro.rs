@@ -88,3 +88,59 @@ fn an_idle_pause_is_recorded_as_idle() {
     assert_eq!(env.svc.pause(&id, &body).unwrap().task.status, "paused");
     assert_eq!(env.sessions()[0].end_reason.as_deref(), Some("idle"));
 }
+
+fn parsed(text: &str, task: serde_json::Value) -> kabtak_backend::chat::service::ChatResponse {
+    let mut full = serde_json::json!({"title": "CN"});
+    full.as_object_mut()
+        .unwrap()
+        .extend(task.as_object().unwrap().clone());
+    crate::chat_service::Chat::new().parse(
+        serde_json::json!({"intent": "retro_log", "task": full}),
+        text,
+    )
+}
+
+#[test]
+fn a_retro_message_gives_a_retro_card() {
+    let got = parsed(
+        "I did CN unit 1 for about 40 min",
+        serde_json::json!({"actual_min": 40}),
+    );
+    assert!(got.cards.is_empty());
+    assert_eq!(got.reply, "Check what you did, then save it.");
+    let card = &got.retro_cards[0];
+    assert_eq!(
+        (card.title.as_str(), card.active_min, card.estimate_min),
+        ("CN", Some(40), None)
+    );
+}
+
+#[test]
+fn retro_durations_must_be_written() {
+    for (text, actual, estimate, expected) in [
+        ("I did CN unit 1", 40, None, (None, None)),
+        ("did CN for 40 min", 40, Some(40), (Some(40), None)),
+        (
+            "thought 30 min, took 45 min",
+            45,
+            Some(30),
+            (Some(45), Some(30)),
+        ),
+        ("watched the 40 min video", 40, None, (None, None)),
+    ] {
+        let got = parsed(
+            text,
+            serde_json::json!({"actual_min": actual, "estimate_min": estimate}),
+        );
+        let card = &got.retro_cards[0];
+        assert_eq!((card.active_min, card.estimate_min), expected, "{text}");
+    }
+}
+
+#[test]
+fn a_retro_intent_without_a_task_is_unknown() {
+    let got = crate::chat_service::Chat::new()
+        .parse(serde_json::json!({"intent": "retro_log"}), "did stuff");
+    assert_eq!(got.intent, "unknown");
+    assert!(got.retro_cards.is_empty());
+}
