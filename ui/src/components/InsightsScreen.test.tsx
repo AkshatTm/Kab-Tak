@@ -24,8 +24,8 @@ it('shows how far a category is, with a labelled meter', async () => {
   show(one({ done_count: 3 }))
   expect(await screen.findByText('Learning DSA (3/5)')).toBeInTheDocument()
   const meter = screen.getByRole('progressbar', { name: 'Finished DSA tasks' })
-  expect(meter).toHaveAttribute('value', '3')
-  expect(meter).toHaveAttribute('max', '5')
+  expect(meter).toHaveAttribute('aria-valuenow', '3')
+  expect(meter).toHaveAttribute('aria-valuemax', '5')
   expect(screen.queryByRole('table')).not.toBeInTheDocument()
 })
 

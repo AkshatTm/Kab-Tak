@@ -1,6 +1,14 @@
-import { useEffect, useId, useRef, useState, type FormEvent, type WheelEvent } from 'react'
+import { Button } from '@astryxdesign/core/Button'
+import { Card as Panel } from '@astryxdesign/core/Card'
+import { CheckboxInput } from '@astryxdesign/core/CheckboxInput'
+import { HStack } from '@astryxdesign/core/HStack'
+import { Selector } from '@astryxdesign/core/Selector'
+import { TextInput } from '@astryxdesign/core/TextInput'
+import { VStack } from '@astryxdesign/core/VStack'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { createTask, postCorrection, type Category, type PartType } from '../api/client'
 import { blocker, formatMinutes, fromCard, isEdited, toTaskCreate, type Card } from '../card/cardState'
+import NumberText from './NumberText'
 
 type Props = {
   card: Card
@@ -11,8 +19,7 @@ type Props = {
   onSaved: (message: string) => void
 }
 
-// a focused number box steps its value on mouse wheel: scrolling must not rewrite a number
-const letGo = (e: WheelEvent<HTMLInputElement>) => e.currentTarget.blur()
+const NO_CATEGORY = 'none'
 
 export default function TaskCard(props: Props) {
   const { card, parseJson, categories, partTypes, autoFocus = true, onSaved } = props
@@ -79,158 +86,134 @@ export default function TaskCard(props: Props) {
 
   if (phase === 'saved') {
     return (
-      <p className="rounded-lg border border-line px-4 py-3">
-        Saved “{draft.title.trim()}”. Your guess: <strong>{savedGuess}</strong>.{lost}
-      </p>
+      <Panel padding={3}>
+        <p>
+          Saved “{draft.title.trim()}”. Your guess: <strong>{savedGuess}</strong>.{lost}
+        </p>
+      </Panel>
     )
   }
 
   return (
-    <form
-      aria-label="Task card"
-      noValidate
-      onSubmit={confirm}
-      className="grid gap-2.5 rounded-lg border border-line bg-surface p-3"
-    >
-      <fieldset disabled={phase === 'saving'} className="contents">
-      <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
-        <label className="grid flex-1 basis-56 gap-1 text-sm text-dim">
-          Title
-          <input
-            className="field text-base font-semibold text-ink"
-            value={draft.title}
-            onChange={(e) => change({ title: e.target.value })}
-          />
-        </label>
-        <label className="grid gap-1 text-sm text-dim">
-          Category
-          <select
-            className="field h-[2.4rem] text-base text-ink"
-            value={draft.category_id ?? ''}
-            onChange={(e) => change({ category_id: e.target.value || null })}
-          >
-            <option value="">No category</option>
-            {categories.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex items-center gap-2 py-2">
-          <input
-            type="checkbox"
-            className="size-4 accent-accent"
-            checked={draft.tentative}
-            onChange={(e) => change({ tentative: e.target.checked })}
-          />
-          Maybe (tentative)
-        </label>
-      </div>
-
-      <fieldset className="grid gap-1.5">
-        <legend className="mb-1 text-sm text-dim">Parts</legend>
-        {draft.parts.map((part, i) => {
-          const label = typeOf(part.part_type_id)?.label ?? 'part'
-          return (
-            // rows have no id of their own; every field is controlled, so index keys are safe
-            <div
-              key={i}
-              className="grid grid-cols-[minmax(0,15rem)_4.5rem_4.5rem_auto] items-center gap-2 text-sm"
-            >
-              <select
-                aria-label={`Part type ${i + 1}`}
-                className="field py-1"
-                value={part.part_type_id}
-                onChange={(e) => changePart(i, { part_type_id: e.target.value })}
-              >
-                {partTypes.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.label}
-                  </option>
-                ))}
-              </select>
-              <input
-                type="number"
-                onWheel={letGo}
-                min="0"
-                step="any"
-                aria-label={`Quantity of ${label}`}
-                className="field py-1 text-right"
-                value={Number.isNaN(part.planned_qty) ? '' : part.planned_qty}
-                onChange={(e) => changePart(i, { planned_qty: e.target.valueAsNumber })}
+    <Panel padding={3}>
+      <form aria-label="Task card" noValidate onSubmit={confirm}>
+        <fieldset className="group" disabled={phase === 'saving'}>
+          <VStack gap={3}>
+            <HStack gap={3} vAlign="end" wrap="wrap">
+              <TextInput
+                label="Title"
+                containerClassName="grow"
+                value={draft.title}
+                onChange={(title) => change({ title })}
               />
-              <span className="text-dim">
-                {typeOf(part.part_type_id)?.unit.replace('content_min', 'video min')}
-              </span>
-              <button
-                type="button"
-                aria-label={`Remove ${label}`}
-                title="Remove"
-                className="btn justify-self-start p-1.5"
-                onClick={() => {
-                  addPart.current?.focus() // this button is about to disappear
-                  change({ parts: draft.parts.filter((_, j) => j !== i) })
-                }}
-              >
-                <svg aria-hidden viewBox="0 0 16 16" className="size-4" stroke="currentColor">
-                  <path d="M4 4l8 8M12 4l-8 8" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-              </button>
-            </div>
-          )
-        })}
-        <button
-          ref={addPart}
-          type="button"
-          className="btn justify-self-start py-1 text-sm"
-          onClick={() => {
-            const type = partTypes.find((t) => t.key === 'other') ?? partTypes[0]
-            change({ parts: [...draft.parts, { part_type_id: type.id, planned_qty: 1 }] })
-          }}
-        >
-          Add part
-        </button>
-      </fieldset>
+              <Selector
+                label="Category"
+                options={[
+                  { value: NO_CATEGORY, label: 'No category' },
+                  ...categories.map((c) => ({ value: c.id, label: c.name })),
+                ]}
+                value={draft.category_id ?? NO_CATEGORY}
+                onChange={(id) => change({ category_id: id === NO_CATEGORY ? null : id })}
+              />
+              <CheckboxInput
+                label="Maybe (tentative)"
+                value={draft.tentative}
+                onChange={(tentative) => change({ tentative })}
+              />
+            </HStack>
 
-      <div className="flex flex-wrap items-end gap-x-3 gap-y-1 border-t border-line pt-2">
-        <label className="grid gap-1 text-sm text-dim">
-          Your guess (minutes)
-          <input
-            ref={guessBox}
-            type="number"
-            onWheel={letGo}
-            inputMode="numeric"
-            min="1"
-            autoFocus={autoFocus}
-            className="field w-32 py-0.5 text-3xl font-semibold text-ink"
-            value={guess ?? ''}
-            onChange={(e) =>
-              change({ estimate_min: e.target.value === '' ? null : e.target.valueAsNumber })
-            }
-          />
-        </label>
-        <span className="pb-2 text-dim">
-          {guess != null && Number.isInteger(guess) && guess > 0 ? formatMinutes(guess) : ''}
-        </span>
-        <p id={reasonId} className="ml-auto pb-2 text-sm text-dim">
-          {reason ?? 'Press Enter to confirm.'}
-        </p>
-        <button
-          type="submit"
-          className="btn btn-primary mb-1"
-          disabled={phase === 'saving' || reason !== null}
-          aria-describedby={reasonId}
-        >
-          {phase === 'saving' ? 'Saving…' : 'Confirm task'}
-        </button>
-      </div>
-      </fieldset>
-      {problem && (
-        <p role="alert" className="text-error">
-          {problem}
-        </p>
-      )}
-    </form>
+            <fieldset className="group">
+              <legend className="dim">Parts</legend>
+              <VStack gap={1.5}>
+                {draft.parts.map((part, i) => {
+                  const label = typeOf(part.part_type_id)?.label ?? 'part'
+                  return (
+                    // rows have no id of their own; every field is controlled, so index keys are safe
+                    <HStack key={i} gap={2} vAlign="center">
+                      <Selector
+                        label={`Part type ${i + 1}`}
+                        isLabelHidden
+                        size="sm"
+                        width={220}
+                        options={partTypes.map((t) => ({ value: t.id, label: t.label }))}
+                        value={part.part_type_id}
+                        onChange={(id) => id && changePart(i, { part_type_id: id })}
+                      />
+                      <NumberText
+                        label={`Quantity of ${label}`}
+                        isLabelHidden
+                        size="sm"
+                        width={72}
+                        value={part.planned_qty}
+                        onChange={(qty) => changePart(i, { planned_qty: qty ?? NaN })}
+                      />
+                      <span className="dim">
+                        {typeOf(part.part_type_id)?.unit.replace('content_min', 'video min')}
+                      </span>
+                      <Button
+                        label={`Remove ${label}`}
+                        tooltip="Remove"
+                        variant="ghost"
+                        size="sm"
+                        isIconOnly
+                        icon={<span aria-hidden>✕</span>}
+                        onClick={() => {
+                          addPart.current?.focus() // this button is about to disappear
+                          change({ parts: draft.parts.filter((_, j) => j !== i) })
+                        }}
+                      />
+                    </HStack>
+                  )
+                })}
+                <HStack>
+                  <Button
+                    ref={addPart}
+                    label="Add part"
+                    size="sm"
+                    onClick={() => {
+                      const type = partTypes.find((t) => t.key === 'other') ?? partTypes[0]
+                      change({
+                        parts: [...draft.parts, { part_type_id: type.id, planned_qty: 1 }],
+                      })
+                    }}
+                  />
+                </HStack>
+              </VStack>
+            </fieldset>
+
+            <HStack gap={3} vAlign="end" wrap="wrap">
+              <NumberText
+                ref={guessBox}
+                label="Your guess (minutes)"
+                inputMode="numeric"
+                size="lg"
+                width={160}
+                hasAutoFocus={autoFocus}
+                value={guess ?? null}
+                onChange={(estimate_min) => change({ estimate_min })}
+              />
+              <span className="dim">
+                {guess != null && Number.isInteger(guess) && guess > 0 ? formatMinutes(guess) : ''}
+              </span>
+              <p id={reasonId} className="dim grow">
+                {reason ?? 'Press Enter to confirm.'}
+              </p>
+              <Button
+                type="submit"
+                variant="primary"
+                label={phase === 'saving' ? 'Saving…' : 'Confirm task'}
+                isDisabled={phase === 'saving' || reason !== null}
+                aria-describedby={reasonId}
+              />
+            </HStack>
+          </VStack>
+        </fieldset>
+        {problem && (
+          <p role="alert" className="problem">
+            {problem}
+          </p>
+        )}
+      </form>
+    </Panel>
   )
 }

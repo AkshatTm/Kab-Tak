@@ -27,5 +27,11 @@ test('a finished task shows up on Insights as progress and guess vs actual', asy
   await expect(row).toContainText('25 min')
   await expect(row).toContainText('<1 min')
   await expect(page.getByRole('region', { name: 'Admin' })).toContainText('Learning Admin (0/5)')
-  await page.screenshot({ path: '../docs/screenshots/S5-insights.png' })
+  await page.screenshot({ path: '../docs/screenshots/S5.5-insights.png' })
+
+  await page.getByRole('button', { name: 'Use light theme' }).click()
+  await page.getByRole('tab', { name: 'Chat' }).click()
+  await send(page, 'Read one chapter, 20 min')
+  await expect(page.getByRole('form', { name: 'Task card' })).toBeVisible()
+  await page.screenshot({ path: '../docs/screenshots/S5.5-light-card.png' })
 })

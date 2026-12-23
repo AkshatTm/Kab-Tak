@@ -1,5 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { Button } from '@astryxdesign/core/Button'
+import { Heading } from '@astryxdesign/core/Heading'
+import { HStack } from '@astryxdesign/core/HStack'
+import { StatusDot } from '@astryxdesign/core/StatusDot'
+import { Tab, TabList } from '@astryxdesign/core/TabList'
+import { useState } from 'react'
 import { getHealth } from './api/client'
 import ChatScreen from './components/ChatScreen'
 import InsightsScreen from './components/InsightsScreen'
@@ -7,13 +12,14 @@ import OverrunPrompt from './components/OverrunPrompt'
 import RecoveryPrompt from './components/RecoveryPrompt'
 import RunningBanner from './components/RunningBanner'
 import TodayScreen from './components/TodayScreen'
+import { setMode, useMode } from './theme/mode'
 
 const TABS = [
   ['chat', 'Chat'],
   ['today', 'Today'],
   ['insights', 'Insights'],
 ] as const
-type Tab = (typeof TABS)[number][0]
+type Screen = (typeof TABS)[number][0]
 
 export default function App() {
   const { data, error, isPending, isError } = useQuery({
@@ -21,91 +27,82 @@ export default function App() {
     queryFn: getHealth,
     refetchInterval: 5000,
   })
-  const [tab, setTab] = useState<Tab>('chat')
+  const [tab, setTab] = useState<Screen>('chat')
   const [recovering, setRecovering] = useState(true)
-  const buttons = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({})
+  const mode = useMode()
+  const other = mode === 'dark' ? 'light' : 'dark'
   let status = 'Connected'
   if (isPending) status = 'Connecting…'
   if (isError) status = 'Backend unreachable'
 
   /** Select and focus: focus must never stay inside a hidden panel. */
-  function show(next: Tab) {
+  function show(next: Screen) {
     setTab(next)
-    buttons.current[next]?.focus()
+    document.getElementById(`tab-${next}`)?.focus()
   }
 
-  function arrows(event: KeyboardEvent) {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
-    event.preventDefault()
-    const step = event.key === 'ArrowRight' ? 1 : TABS.length - 1
-    show(TABS[(TABS.findIndex(([id]) => id === tab) + step) % TABS.length][0])
-  }
+  const panel = (id: Screen) => ({
+    role: 'tabpanel',
+    id: `panel-${id}`,
+    'aria-labelledby': `tab-${id}`,
+    className: tab === id ? 'screen' : 'hidden',
+  })
 
   return (
-    <div className="flex h-dvh flex-col">
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2">
-        <h1 className="text-lg font-semibold">Kab Tak</h1>
-        <div role="tablist" aria-label="Screens" className="flex gap-1" onKeyDown={arrows}>
-          {TABS.map(([id, label]) => (
-            <button
-              key={id}
-              ref={(el) => {
-                buttons.current[id] = el
-              }}
-              type="button"
-              role="tab"
-              id={`tab-${id}`}
-              aria-selected={tab === id}
-              aria-controls={`panel-${id}`}
-              tabIndex={tab === id ? 0 : -1}
-              className={`btn py-1 ${tab === id ? 'bg-line' : 'border-transparent text-dim'}`}
-              onClick={() => setTab(id)}
+    <div className="app">
+      <header className="strip">
+        <HStack justify="between" vAlign="center" gap={2} wrap="wrap">
+          <Heading level={1} type="display-3">
+            Kab Tak
+          </Heading>
+          <TabList
+            role="tablist"
+            aria-label="Screens"
+            value={tab}
+            onChange={(next) => setTab(next as Screen)}
+          >
+            {TABS.map(([id, label]) => (
+              <Tab key={id} value={id} label={label} id={`tab-${id}`} panelId={`panel-${id}`} />
+            ))}
+          </TabList>
+          <HStack gap={3} vAlign="center">
+            {/* the words carry the state; the dot only repeats it */}
+            <HStack
+              gap={1.5}
+              vAlign="center"
+              data-testid="connection"
+              className={isError ? 'problem' : 'dim'}
             >
-              {label}
-            </button>
-          ))}
-        </div>
-        {/* the words carry the state; the dot's shape (filled or ring) only repeats it */}
-        <p
-          title={error?.message ?? (data && `Database ${data.db}, version ${data.version}`)}
-          className={`flex items-center gap-2 text-sm ${isError ? 'text-error' : 'text-dim'}`}
-        >
-          <span
-            aria-hidden
-            className={`size-2 rounded-full border border-current ${data && !isError ? 'bg-current' : ''}`}
-          />
-          {status}
-        </p>
+              <StatusDot
+                label={status}
+                variant={isError ? 'error' : data ? 'success' : 'neutral'}
+                tooltip={error?.message ?? (data && `Database ${data.db}, version ${data.version}`)}
+              />
+              <span title={error?.message ?? (data && `Database ${data.db}, version ${data.version}`)}>
+                {status}
+              </span>
+            </HStack>
+            <Button
+              label={`Use ${other} theme`}
+              variant="ghost"
+              size="sm"
+              onClick={() => setMode(other)}
+            >
+              {other === 'light' ? 'Light' : 'Dark'}
+            </Button>
+          </HStack>
+        </HStack>
       </header>
       <RunningBanner />
       <RecoveryPrompt onVisible={setRecovering} />
       <OverrunPrompt hidden={recovering} />
-      <main className="flex min-h-0 flex-1 flex-col">
+      <main className="screen">
         {/* chat stays mounted: the conversation lives only in memory (D8) */}
-        <div
-          role="tabpanel"
-          id="panel-chat"
-          aria-labelledby="tab-chat"
-          className={tab === 'chat' ? 'flex min-h-0 flex-1 flex-col' : 'hidden'}
-        >
+        <div {...panel('chat')}>
           <ChatScreen onToday={() => show('today')} />
         </div>
-        <div
-          role="tabpanel"
-          id="panel-today"
-          aria-labelledby="tab-today"
-          className={tab === 'today' ? 'flex min-h-0 flex-1 flex-col' : 'hidden'}
-        >
-          {tab === 'today' && <TodayScreen />}
-        </div>
-        <div
-          role="tabpanel"
-          id="panel-insights"
-          aria-labelledby="tab-insights"
-          className={tab === 'insights' ? 'flex min-h-0 flex-1 flex-col' : 'hidden'}
-        >
-          {tab === 'insights' && <InsightsScreen />}
-        </div>
+        <div {...panel('today')}>{tab === 'today' && <TodayScreen />}</div>
+        <div {...panel('insights')}>{tab === 'insights' && <InsightsScreen />}</div>
       </main>
     </div>
   )

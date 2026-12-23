@@ -43,7 +43,7 @@ it('"done" opens the prompt; answering announces it and returns to the message b
   expect(done).toHaveFocus()
   fireEvent.click(done)
   await waitFor(() =>
-    expect(screen.getByRole('status')).toHaveTextContent('Stopped “Graph problems”: done.'),
+    expect(screen.getByRole('status', { name: 'Chat status' })).toHaveTextContent('Stopped “Graph problems”: done.'),
   )
   expect(doneButton()).not.toBeInTheDocument()
   expect(box()).toHaveFocus()
@@ -58,7 +58,7 @@ it('Escape keeps the timer going and returns to the message box', async () => {
   send('done')
   fireEvent.keyDown(await screen.findByRole('button', { name: /^done/i }), { key: 'Escape' })
   expect(box()).toHaveFocus()
-  expect(screen.getByRole('status')).toHaveTextContent(/still timing/i)
+  expect(screen.getByRole('status', { name: 'Chat status' })).toHaveTextContent(/still timing/i)
   expect(api.posts('POST /api/tasks/t1/stop')).toHaveLength(0)
   await waitFor(() => expect(api.posts('POST /api/tasks/t1/keep-going')).toHaveLength(1))
   expect(api.posts('POST /api/tasks/t1/keep-going')[0].body).toEqual({ answers_recovery: false })

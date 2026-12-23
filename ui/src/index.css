@@ -1,96 +1,128 @@
-@import "tailwindcss";
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
 
-/* Late-night lab notebook: cool slate, warm paper-white ink, one desk-lamp amber for actions.
-   shortcut: dark only; the light theme in DESIGN_BRIEF.md arrives with the settings screen. */
-@theme {
-  --color-bg: oklch(0.21 0.012 250);
-  --color-surface: oklch(0.255 0.015 250);
-  --color-line: oklch(0.36 0.018 250);
-  --color-edge: oklch(0.58 0.022 250); /* control borders: 3:1 against surfaces */
-  --color-ink: oklch(0.93 0.008 90);
-  --color-dim: oklch(0.76 0.014 250);
-  --color-accent: oklch(0.81 0.11 75);
-  --color-on-accent: oklch(0.23 0.035 75);
-  --color-error: oklch(0.8 0.095 20);
-  --color-over: oklch(0.8 0.085 300);
-  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, "Nirmala UI", sans-serif;
+:root {
+  font-variant-numeric: tabular-nums;
 }
-
-@layer base {
-  :root {
-    color-scheme: dark;
-    scrollbar-color: var(--color-line) transparent;
-    font-variant-numeric: tabular-nums;
-  }
-  body {
-    background: var(--color-bg);
-    color: var(--color-ink);
-    caret-color: var(--color-accent);
-  }
-  ::selection {
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-  }
-  ::placeholder {
-    color: var(--color-dim);
-    opacity: 1;
-  }
-  :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-  }
+body {
+  margin: 0;
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--text-body-size);
 }
-
-@layer components {
-  .field {
-    min-width: 0;
-    border: 1px solid var(--color-edge);
-    border-radius: 0.375rem;
-    background: var(--color-bg);
-    padding: 0.375rem 0.625rem;
-  }
-  .field:hover {
-    border-color: var(--color-dim);
-  }
-  .meter {
-    width: 100%;
-    height: 0.5rem;
-    appearance: none;
-    overflow: hidden;
-    border-radius: 9999px;
-    background: var(--color-line);
-  }
-  .meter::-webkit-progress-bar {
-    background: var(--color-line);
-  }
-  .meter::-webkit-progress-value {
-    background: var(--color-accent);
-  }
-  .meter-over::-webkit-progress-value {
-    background: var(--color-over);
-  }
-  .btn {
-    border: 1px solid var(--color-edge);
-    border-radius: 0.375rem;
-    padding: 0.375rem 0.75rem;
-    cursor: pointer;
-  }
-  .btn:hover:enabled {
-    background: var(--color-line);
-  }
-  .btn-primary {
-    border-color: var(--color-accent);
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-    font-weight: 600;
-  }
-  .btn-primary:hover:enabled {
-    background: color-mix(in oklab, var(--color-accent), white 18%);
-  }
-  .btn:disabled {
-    border-color: var(--color-line);
-    background: transparent;
-    color: var(--color-dim);
-    cursor: not-allowed;
-  }
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.screen,
+.scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.scroll {
+  overflow: auto;
+}
+.column {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: var(--spacing-3) var(--spacing-4);
+  box-sizing: border-box;
+}
+.strip {
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-background-surface);
+  padding: var(--spacing-2) var(--spacing-4);
+}
+.dock {
+  border-top: var(--border-width) solid var(--color-border);
+  padding-block: var(--spacing-2);
+}
+.plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.said {
+  align-self: flex-end;
+  max-width: 85%;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  border-radius: var(--radius-container);
+  background: var(--color-background-muted);
+  padding: var(--spacing-2) var(--spacing-3);
+}
+.hidden {
+  display: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.dim {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+.problem {
+  margin: 0;
+  color: var(--color-text-error);
+}
+.over {
+  color: var(--color-text-warning);
+}
+.figure {
+  font-size: var(--text-heading-2-size);
+  font-weight: var(--font-weight-semibold);
+}
+.clip {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.grow {
+  flex: 1;
+  min-width: 12rem;
+}
+.mini {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  gap: var(--spacing-2);
+  height: 100dvh;
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: var(--spacing-2) var(--spacing-3);
+}
+.grow-tight {
+  flex: 1;
+}
+.native-field {
+  display: block;
+  box-sizing: border-box;
+  height: var(--size-element-md);
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-element);
+  background: var(--color-background-surface);
+  color: var(--color-text-primary);
+  padding-inline: var(--spacing-2);
+  font: inherit;
+}
+.native-field:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }

@@ -1,7 +1,12 @@
+import { Button } from '@astryxdesign/core/Button'
+import { Card } from '@astryxdesign/core/Card'
+import { HStack } from '@astryxdesign/core/HStack'
+import { VStack } from '@astryxdesign/core/VStack'
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { ApiError, pauseTask, startTask, type TaskOut } from '../api/client'
 import OutcomePrompt from './OutcomePrompt'
+import { useFocusOnMount } from './useFocusOnMount'
 
 type Props = {
   task: TaskOut // the one to start
@@ -23,6 +28,8 @@ export default function ResolveRunning(props: Props) {
   const alreadyFree = useRef(false)
   const queryClient = useQueryClient()
   const first = useRef<HTMLButtonElement>(null)
+
+  useFocusOnMount(first, autoFocus || freed !== null)
 
   // a disabled button drops focus: give it back so Enter and Escape keep working
   useEffect(() => {
@@ -84,52 +91,45 @@ export default function ResolveRunning(props: Props) {
   }
 
   return (
-    <div
-      role="group"
-      aria-label={`Start ${task.title}`}
-      onKeyDown={(e) => {
-        if (e.key !== 'Escape' || busy.current) return
-        if (freed) onDone(`${freed} “${running.title}”. “${task.title}” was not started.`)
-        else onCancel()
-      }}
-      className="grid gap-2 rounded-lg border border-line bg-surface p-3"
-    >
-      <div className="flex flex-wrap gap-2">
-        {freed ? (
-          <button
-            ref={first}
-            type="button"
-            className="btn"
-            autoFocus
-            disabled={waiting}
-            onClick={() => void once(() => startNext(freed))}
-          >
-            Start “{task.title}”
-          </button>
-        ) : (
-          <>
-            <button
+    <Card padding={3}>
+      <VStack
+        gap={2}
+        role="group"
+        aria-label={`Start ${task.title}`}
+        onKeyDown={(e) => {
+          if (e.key !== 'Escape' || busy.current) return
+          if (freed) onDone(`${freed} “${running.title}”. “${task.title}” was not started.`)
+          else onCancel()
+        }}
+      >
+        <HStack gap={2} wrap="wrap">
+          {freed ? (
+            <Button
               ref={first}
-              type="button"
-              className="btn btn-primary"
-              autoFocus={autoFocus}
-              disabled={waiting}
-              onClick={() => void pauseAndStart()}
-            >
-              Pause it and start
-            </button>
-            <button type="button" className="btn" disabled={waiting} onClick={() => setStopping(true)}>
-              Stop it first
-            </button>
-          </>
+              label={`Start “${task.title}”`}
+              isDisabled={waiting}
+              onClick={() => void once(() => startNext(freed))}
+            />
+          ) : (
+            <>
+              <Button
+                ref={first}
+                label="Pause it and start"
+                variant="primary"
+                isDisabled={waiting}
+                onClick={() => void pauseAndStart()}
+              />
+              <Button label="Stop it first" isDisabled={waiting} onClick={() => setStopping(true)} />
+            </>
+          )}
+        </HStack>
+        {problem && (
+          <p role="alert" className="problem">
+            {problem}
+          </p>
         )}
-      </div>
-      {problem && (
-        <p role="alert" className="text-error">
-          {problem}
-        </p>
-      )}
-      <p className="text-sm text-dim">Esc leaves things as they are.</p>
-    </div>
+        <p className="dim">Esc leaves things as they are.</p>
+      </VStack>
+    </Card>
   )
 }

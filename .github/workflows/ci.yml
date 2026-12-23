@@ -31,6 +31,8 @@ jobs:
       - run: npm ci
       - run: npm run gen:api
       - run: git diff --exit-code -- src/api/schema.ts
+      - run: npm run gen:theme
+      - run: git diff --exit-code -- src/theme
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
