@@ -98,7 +98,7 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
 | Layer | Choice |
 |---|---|
 | Desktop | Tauri 2, Windows only |
-| UI | React 18+, Vite, TypeScript, Tailwind, Recharts |
+| UI | React 19, Vite, TypeScript, Astryx (`@astryxdesign/core`) with the Kab Tak theme (dark default, light), Recharts |
 | Backend | Python 3.12+, uv, FastAPI, Pydantic v2, SQLModel, Alembic |
 | DB | SQLite (WAL mode), Postgres-safe schema (UUID text keys, UTC ISO-8601 timestamps, no SQLite-only types) |
 | LLM | OpenAI-compatible client; Groq → Cerebras → Gemini (AI Studio) fallback chain |

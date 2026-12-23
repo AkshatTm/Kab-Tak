@@ -1,3 +1,7 @@
+import { Button } from '@astryxdesign/core/Button'
+import { Heading } from '@astryxdesign/core/Heading'
+import { HStack } from '@astryxdesign/core/HStack'
+import { VStack } from '@astryxdesign/core/VStack'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { getCurrent, getRecovery, keepGoing, type Recovery } from '../api/client'
@@ -46,15 +50,11 @@ function Question({ found, onClose }: { found: Recovery; onClose: () => void }) 
   }
 
   return (
-    <div
-      role="group"
-      aria-labelledby={heading}
-      className="grid gap-2 border-b border-line bg-surface px-4 py-3"
-    >
-      <h2 id={heading} className="font-semibold">
+    <VStack gap={2} role="group" aria-labelledby={heading} className="strip">
+      <Heading level={2} type="display-3" id={heading}>
         Were you still working on “{task.title}”?
-      </h2>
-      <p className="text-dim">{REASONS[found.reason]}</p>
+      </Heading>
+      <p className="dim">{REASONS[found.reason]}</p>
       {stopAt ? (
         <OutcomePrompt
           task={task}
@@ -66,31 +66,30 @@ function Question({ found, onClose }: { found: Recovery; onClose: () => void }) 
           onCancel={() => setStopAt(null)}
         />
       ) : (
-        <form onSubmit={submit} noValidate className="flex flex-wrap items-end gap-2">
-          <label className="grid gap-1 text-sm text-dim">
-            Stop at
-            <input
-              ref={field}
-              type="datetime-local"
-              className="field text-base text-ink"
-              value={value}
-              onChange={(e) => setValue(e.target.value)}
-            />
-          </label>
-          <button type="submit" className="btn btn-primary">
-            Stop then
-          </button>
-          <button type="button" className="btn" onClick={() => void stillWorking()}>
-            Still working
-          </button>
+        <form onSubmit={submit} noValidate>
+          <HStack gap={2} vAlign="end" wrap="wrap">
+            {/* native: Astryx DateTimeInput commits on blur, so Enter could stop at the old time */}
+            <label className="dim">
+              Stop at
+              <input
+                ref={field}
+                type="datetime-local"
+                className="native-field"
+                value={value}
+                onChange={(e) => setValue(e.target.value)}
+              />
+            </label>
+            <Button label="Stop then" type="submit" variant="primary" />
+            <Button label="Still working" onClick={() => void stillWorking()} />
+          </HStack>
         </form>
       )}
       {problem && (
-        <p role="alert" className="text-error">
+        <p role="alert" className="problem">
           {problem}
         </p>
       )}
-    </div>
+    </VStack>
   )
 }
 

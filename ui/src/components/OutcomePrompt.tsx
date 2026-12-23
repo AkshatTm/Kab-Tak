@@ -1,6 +1,13 @@
+import { Button } from '@astryxdesign/core/Button'
+import { Card } from '@astryxdesign/core/Card'
+import { HStack } from '@astryxdesign/core/HStack'
+import { TextArea } from '@astryxdesign/core/TextArea'
+import { TextInput } from '@astryxdesign/core/TextInput'
+import { VStack } from '@astryxdesign/core/VStack'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { ApiError, getPartTypes, postOutcome, stopTask, type TaskOut } from '../api/client'
+import { useFocusOnMount } from './useFocusOnMount'
 
 type Outcome = 'done' | 'partly' | 'stuck'
 type Props = {
@@ -37,6 +44,7 @@ export default function OutcomePrompt(props: Props) {
   const firstQty = useRef<HTMLInputElement>(null)
   const queryClient = useQueryClient()
   const types = useQuery({ queryKey: ['part-types'], queryFn: getPartTypes })
+  useFocusOnMount(first, autoFocus && step === 'choose')
 
   async function stop(outcome: Outcome, completed: { part_id: string; completed_qty: number }[] = []) {
     if (busy.current) return
@@ -137,95 +145,95 @@ export default function OutcomePrompt(props: Props) {
   }
 
   return (
-    <div
-      ref={root}
-      role="group"
-      aria-label={`Outcome of ${task.title}`}
-      onKeyDown={keys}
-      className="grid gap-2 rounded-lg border border-line bg-surface p-3"
-    >
-      {step === 'choose' && (
-        <div className="flex flex-wrap gap-2">
-          {CHOICES.map(([outcome, label, key], i) => (
-            <button
-              key={outcome}
-              ref={i === 0 ? first : undefined}
-              type="button"
-              className="btn"
-              autoFocus={autoFocus && i === 0}
-              disabled={waiting}
-              aria-keyshortcuts={key}
-              onClick={() => choose(outcome)}
-            >
-              {label} <kbd className="text-sm text-dim">{key}</kbd>
-            </button>
-          ))}
-        </div>
-      )}
+    <Card padding={3}>
+      <VStack
+        ref={root}
+        gap={2}
+        role="group"
+        aria-label={`Outcome of ${task.title}`}
+        onKeyDown={keys}
+      >
+        {step === 'choose' && (
+          <HStack gap={2} wrap="wrap">
+            {CHOICES.map(([outcome, label, key], i) => (
+              <Button
+                key={outcome}
+                ref={i === 0 ? first : undefined}
+                label={label}
+                endContent={<kbd className="dim">{key}</kbd>}
+                isDisabled={waiting}
+                aria-keyshortcuts={key}
+                onClick={() => choose(outcome)}
+              />
+            ))}
+          </HStack>
+        )}
 
-      {step === 'text' && (
-        <form onSubmit={read} className="flex flex-wrap items-end gap-2">
-          <label className="grid flex-1 basis-56 gap-1 text-sm text-dim">
-            What did you finish?
-            <textarea
-              // typed "partly" may arrive while the next message is being written
-              autoFocus={preset === 'partly' ? autoFocus : true}
-              rows={1}
-              maxLength={4000}
-              className="field field-sizing-content resize-none text-base text-ink"
-              value={text}
-              readOnly={waiting}
-              onChange={(e) => setText(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return
-                e.preventDefault()
-                void read(e)
-              }}
-            />
-          </label>
-          <button type="submit" className="btn" disabled={waiting || !text.trim()}>
-            {waiting ? 'Reading…' : 'Next'}
-          </button>
-        </form>
-      )}
+        {step === 'text' && (
+          <form onSubmit={read}>
+            <HStack gap={2} vAlign="end" wrap="wrap">
+              <TextArea
+                // typed "partly" may arrive while the next message is being written
+                hasAutoFocus={preset === 'partly' ? autoFocus : true}
+                label="What did you finish?"
+                containerClassName="grow"
+                rows={1}
+                htmlMaxLength={4000}
+                value={text}
+                isReadOnly={waiting}
+                onChange={setText}
+                onKeyDown={(e) => {
+                  if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return
+                  e.preventDefault()
+                  void read(e)
+                }}
+              />
+              <Button
+                type="submit"
+                label={waiting ? 'Reading…' : 'Next'}
+                isDisabled={waiting || !text.trim()}
+              />
+            </HStack>
+          </form>
+        )}
 
-      {step === 'card' && (
-        <form onSubmit={save} noValidate className="grid gap-2">
-          <p className="text-dim">{note}</p>
-          {task.parts.map((part, i) => {
-            const type = types.data?.find((t) => t.id === part.part_type_id)
-            return (
-              <label key={part.id} className="flex flex-wrap items-center gap-2">
-                <span className="min-w-40">{type?.label ?? 'Part'}</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="any"
-                  ref={i === 0 ? firstQty : undefined}
-                  // a focused number box steps on mouse wheel: scrolling must not rewrite it
-                  onWheel={(e) => e.currentTarget.blur()}
-                  className="field w-24 py-1 text-right"
-                  value={done[part.id] ?? ''}
-                  onChange={(e) => setDone({ ...done, [part.id]: e.target.value })}
-                />
-                <span className="text-dim">
-                  of {part.planned_qty} {type?.unit.replace('content_min', 'video min')}
-                </span>
-              </label>
-            )
-          })}
-          <button type="submit" className="btn btn-primary justify-self-start" disabled={waiting}>
-            Save as partly
-          </button>
-        </form>
-      )}
+        {step === 'card' && (
+          <form onSubmit={save} noValidate>
+            <VStack gap={2} hAlign="start">
+              <p className="dim">{note}</p>
+              {task.parts.map((part, i) => {
+                const type = types.data?.find((t) => t.id === part.part_type_id)
+                const unit = type?.unit.replace('content_min', 'video min') ?? ''
+                return (
+                  <HStack key={part.id} gap={2} vAlign="center">
+                    <span className="grow">{type?.label ?? 'Part'}</span>
+                    <TextInput
+                      ref={i === 0 ? firstQty : undefined}
+                      label={`${type?.label ?? 'Part'} done`}
+                      isLabelHidden
+                      inputMode="decimal"
+                      width={96}
+                      value={done[part.id] ?? ''}
+                      onChange={(qty) => setDone({ ...done, [part.id]: qty })}
+                    />
+                    <span className="dim">
+                      of {part.planned_qty} {unit}
+                    </span>
+                  </HStack>
+                )
+              })}
+              <Button label="Save as partly" type="submit" variant="primary" isDisabled={waiting} />
+            </VStack>
+          </form>
+        )}
 
-      {problem && (
-        <p role="alert" className="text-error">
-          {problem}
-        </p>
-      )}
-      <p className="text-sm text-dim">Esc keeps the timer going.</p>
-    </div>
+        {problem && (
+          <p role="alert" className="problem">
+            {problem}
+          </p>
+        )}
+        <p className="dim">Esc keeps the timer going.</p>
+      </VStack>
+    </Card>
   )
 }

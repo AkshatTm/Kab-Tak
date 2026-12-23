@@ -48,7 +48,7 @@ test('the whole loop from chat, ending on Today', async ({ page }) => {
   await page.keyboard.press('p')
   await page.getByRole('textbox', { name: 'What did you finish?' }).fill('only did one')
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('spinbutton', { name: /Practice/i })).toHaveValue('1')
+  await expect(page.getByRole('textbox', { name: /Practice/i })).toHaveValue('1')
   await page.getByRole('button', { name: 'Save as partly' }).click()
   await expect(said(page).getByText('Stopped “Graph problems”: partly.')).toBeVisible()
   await expect(banner(page)).toBeHidden()

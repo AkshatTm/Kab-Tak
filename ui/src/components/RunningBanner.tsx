@@ -1,3 +1,6 @@
+import { Button } from '@astryxdesign/core/Button'
+import { HStack } from '@astryxdesign/core/HStack'
+import { Text } from '@astryxdesign/core/Text'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { getCurrent, keepGoing, type TaskOut } from '../api/client'
@@ -22,26 +25,23 @@ function Banner({ task }: { task: TaskOut }) {
 
   return (
     // no live region: a ticking time must not be read out
-    <section
-      aria-label="Current task"
-      className="flex flex-wrap items-baseline gap-x-3 border-b border-line bg-surface px-4 py-1.5"
-    >
-      <span className={running ? 'text-accent' : 'text-dim'}>{running ? 'Running' : 'Paused'}</span>
-      <strong className="min-w-48 flex-1 truncate">{task.title}</strong>
-      <span className="text-lg font-semibold">{formatActual(elapsedMin(task, now))}</span>
-      {task.estimate_min != null && (
-        <span className="text-dim">guess {formatMinutes(task.estimate_min)}</span>
-      )}
+    <section aria-label="Current task" className="strip">
+      <HStack gap={3} vAlign="center" wrap="wrap">
+        <Text color={running ? 'accent' : 'secondary'}>{running ? 'Running' : 'Paused'}</Text>
+        <strong className="grow clip">{task.title}</strong>
+        <span className="figure">{formatActual(elapsedMin(task, now))}</span>
+        {task.estimate_min != null && (
+          <Text color="secondary">guess {formatMinutes(task.estimate_min)}</Text>
+        )}
+      </HStack>
       {asked && (
-        <div className="grid basis-full gap-2 py-1">
-          <p className="flex flex-wrap items-center gap-3">
+        <>
+          <HStack gap={3} vAlign="center" wrap="wrap">
             <span>You asked to stop at {formatClock(asked, now)}.</span>
             {!finishing && (
-              <button type="button" className="btn py-1" onClick={() => setFinishing(true)}>
-                Finish stopping
-              </button>
+              <Button label="Finish stopping" size="sm" onClick={() => setFinishing(true)} />
             )}
-          </p>
+          </HStack>
           {finishing && (
             <OutcomePrompt
               task={task}
@@ -52,7 +52,7 @@ function Banner({ task }: { task: TaskOut }) {
               onCancel={(failed) => void close(failed)}
             />
           )}
-        </div>
+        </>
       )}
     </section>
   )

@@ -2,6 +2,9 @@
 
 One entry per change to SPEC.md: what changed and why. Newest first.
 
+## 2026-12-23 — S5.5: Astryx design system
+- SPEC §2.2: the UI is built on Astryx instead of Tailwind (owner's request); a light theme joins the dark one.
+
 ## 2026-12-04 — S5: observation dashboard and shadow Level A
 - SPEC §1.5 F6, §3.3: pause and stop that would count an unanswered long gap answer 422.
 - SPEC §3.3: removed `POST /predict` (predictions are made inside task creation, D9); described `GET /calibration`.

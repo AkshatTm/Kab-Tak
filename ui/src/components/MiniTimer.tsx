@@ -1,3 +1,7 @@
+import { Button } from '@astryxdesign/core/Button'
+import { HStack } from '@astryxdesign/core/HStack'
+import { ProgressBar } from '@astryxdesign/core/ProgressBar'
+import { Text } from '@astryxdesign/core/Text'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { getCurrent, pauseTask, requestStop, resumeTask, type TaskOut } from '../api/client'
 import { formatMinutes } from '../card/cardState'
@@ -29,49 +33,48 @@ function Timer({ task }: { task: TaskOut }) {
 
   return (
     <>
-      <p className="flex items-baseline gap-2">
-        <span className={running ? 'text-accent' : 'text-dim'}>{running ? 'Running' : 'Paused'}</span>
-        <strong title={task.title} className="min-w-0 truncate">
-          {task.title}
+      <HStack gap={2} vAlign="center">
+        <Text color={running ? 'accent' : 'secondary'}>{running ? 'Running' : 'Paused'}</Text>
+        <strong className="clip">
+          <span title={task.title}>{task.title}</span>
         </strong>
-      </p>
-      <p className="flex items-baseline gap-2 whitespace-nowrap">
-        <span className="text-2xl font-semibold">{formatActual(elapsed)}</span>{' '}
-        {guess != null && <span className="text-dim">of {formatMinutes(guess)}</span>}
-        {over && <span className="ml-auto text-over">{formatActual(elapsed - guess)} over</span>}
-      </p>
+      </HStack>
+      <HStack gap={2} vAlign="end">
+        <span className="figure">{formatActual(elapsed)}</span>{' '}
+        {guess != null && <span className="dim">of {formatMinutes(guess)}</span>}
+        {over && <span className="over">{formatActual(elapsed - guess)} over</span>}
+      </HStack>
       {act.isError ? (
-        <p role="alert" className="truncate text-sm text-error" title={act.error.message}>
+        <p role="alert" className="problem clip">
           That didn't work: {act.error.message}
         </p>
       ) : (
         guess != null && (
-          <progress
-            aria-label="Time against your guess"
-            className={`meter ${over ? 'meter-over' : ''}`}
+          <ProgressBar
+            label="Time against your guess"
+            isLabelHidden
+            variant={over ? 'warning' : 'accent'}
             max={guess}
             value={Math.min(elapsed, guess)}
           />
         )
       )}
-      <div className="flex gap-2">
-        <button
-          type="button"
-          className="btn flex-1 py-1"
+      <HStack gap={2}>
+        <Button
+          label={running ? 'Pause' : 'Resume'}
+          size="sm"
+          className="grow-tight"
           aria-disabled={act.isPending}
           onClick={() => send(running ? 'pause' : 'resume')}
-        >
-          {running ? 'Pause' : 'Resume'}
-        </button>
-        <button
-          type="button"
-          className="btn flex-1 py-1"
+        />
+        <Button
+          label="Stop"
+          size="sm"
+          className="grow-tight"
           aria-disabled={act.isPending}
           onClick={() => send('stop')}
-        >
-          Stop
-        </button>
-      </div>
+        />
+      </HStack>
     </>
   )
 }
@@ -84,17 +87,15 @@ export default function MiniTimer() {
   })
 
   return (
-    <main className="flex h-dvh flex-col justify-center-safe gap-2 overflow-y-auto px-3 py-2">
+    <main className="mini">
       {error ? (
-        <p role="alert" className="text-error">
+        <p role="alert" className="problem">
           Can't reach the backend: {error.message}
         </p>
       ) : data ? (
         <Timer key={data.id} task={data} />
       ) : (
-        <p className="text-center text-dim">
-          {data === null ? 'Nothing is running.' : 'Connecting…'}
-        </p>
+        <p className="dim">{data === null ? 'Nothing is running.' : 'Connecting…'}</p>
       )}
     </main>
   )

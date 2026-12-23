@@ -37,8 +37,8 @@ it('shows a running task with its time against the guess', async () => {
   expect(await screen.findByTitle('Graph problems')).toHaveTextContent('Graph problems')
   expect(screen.getByRole('main')).toHaveTextContent(/running/i)
   expect(screen.getByRole('main')).toHaveTextContent('12 min of 40 min')
-  expect(bar()).toHaveAttribute('max', '40')
-  expect(Number(bar()!.getAttribute('value'))).toBeCloseTo(12, 0)
+  expect(bar()).toHaveAttribute('aria-valuemax', '40')
+  expect(Number(bar()!.getAttribute('aria-valuenow'))).toBeCloseTo(12, 0)
   expect(bar()).toHaveAccessibleName(/against your guess/i)
   expect(screen.getByRole('button', { name: 'Pause' })).toBeEnabled()
 })
@@ -53,7 +53,7 @@ it('shows a paused task with Resume', async () => {
 it('says in words how far past the guess it is, with the bar full', async () => {
   show(paused({ closed_min: 52.5 }))
   expect(await screen.findByText(/12 min over/)).toBeInTheDocument()
-  expect(bar()).toHaveAttribute('value', '40')
+  expect(bar()).toHaveAttribute('aria-valuenow', '40')
 })
 
 it('has no bar without a guess', async () => {

@@ -1,3 +1,7 @@
+import { Button } from '@astryxdesign/core/Button'
+import { TextArea } from '@astryxdesign/core/TextArea'
+import { HStack } from '@astryxdesign/core/HStack'
+import { VStack } from '@astryxdesign/core/VStack'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -90,29 +94,26 @@ export default function ChatScreen({ onToday }: { onToday?: () => void }) {
   const listsFailed = categories.isError || partTypes.isError
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto px-4">
-        <div className="mx-auto grid max-w-2xl gap-2 py-3">
+    <div className="screen">
+      <div className="scroll">
+        <VStack gap={2} className="column">
           {entries.length === 0 && (
-            <p className="text-dim">
+            <p className="dim">
               Type what you're about to work on, with your own time guess. For example: “Solve 2
               graph problems, I think 40 min.”
             </p>
           )}
-          <ol aria-label="Conversation" className="grid gap-2">
+          <VStack as="ol" gap={2} aria-label="Conversation" className="plain">
             {entries.map((entry) =>
               'text' in entry ? (
-                <li
-                  key={entry.id}
-                  className="max-w-[85%] justify-self-end rounded-lg bg-line px-3 py-2 break-words whitespace-pre-wrap"
-                >
+                <li key={entry.id} className="said">
                   <span className="sr-only">You: </span>
                   {entry.text}
                 </li>
               ) : 'note' in entry ? (
                 <li key={entry.id}>{entry.note}</li>
               ) : (
-                <li key={entry.id} className="grid gap-2">
+                <VStack as="li" key={entry.id} gap={2}>
                   <p>{entry.response.reply}</p>
                   {entry.id === live && entry.response.task && entry.response.stop_at && (
                     <>
@@ -165,66 +166,63 @@ export default function ChatScreen({ onToday }: { onToday?: () => void }) {
                         />
                       ))
                     : entry.response.cards.length > 0 &&
-                      !listsFailed && <p className="text-dim">Loading the card…</p>}
-                </li>
+                      !listsFailed && <p className="dim">Loading the card…</p>}
+                </VStack>
               ),
             )}
-          </ol>
-          <div role="status" className={chat.isPending ? 'text-dim' : 'sr-only'}>
+          </VStack>
+          <div role="status" aria-label="Chat status" className={chat.isPending ? 'dim' : 'sr-only'}>
             {chat.isPending ? 'Reading your message…' : said}
           </div>
           {listsFailed && (
-            <p role="alert" className="text-error">
+            <p role="alert" className="problem">
               Couldn't load categories and part types.{' '}
-              <button
-                type="button"
-                className="btn text-sm text-ink"
+              <Button
+                label="Try again"
+                size="sm"
                 onClick={() => {
                   void categories.refetch()
                   void partTypes.refetch()
                 }}
-              >
-                Try again
-              </button>
+              />
             </p>
           )}
           {chat.isError && (
-            <p role="alert" className="text-error">
+            <p role="alert" className="problem">
               Couldn't send: {chat.error.message}. Your text is back in the box.
             </p>
           )}
           <div ref={end} />
-        </div>
+        </VStack>
       </div>
 
       <form
-        className="border-t border-line px-4 py-2"
+        className="dock"
         onSubmit={(e) => {
           e.preventDefault()
           send()
         }}
       >
-        <div className="mx-auto flex max-w-2xl items-end gap-2">
-          <textarea
+        <HStack gap={2} vAlign="end" className="column">
+          <TextArea
             ref={input}
-            autoFocus
-            aria-label="Message"
+            hasAutoFocus
+            label="Message"
+            isLabelHidden
             rows={1}
-            maxLength={4000}
+            htmlMaxLength={4000}
             placeholder="Task and your guess"
-            className="field field-sizing-content max-h-32 flex-1 resize-none"
+            containerClassName="grow"
             value={text}
-            onChange={(e) => setText(e.target.value)}
+            onChange={setText}
             onKeyDown={(e) => {
               if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return
               e.preventDefault()
               send()
             }}
           />
-          <button type="submit" className="btn" disabled={!text.trim() || chat.isPending}>
-            Send
-          </button>
-        </div>
+          <Button label="Send" type="submit" isDisabled={!text.trim() || chat.isPending} />
+        </HStack>
       </form>
     </div>
   )

@@ -1,3 +1,5 @@
+import { Button } from '@astryxdesign/core/Button'
+import { HStack } from '@astryxdesign/core/HStack'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { getCurrent } from '../api/client'
@@ -38,7 +40,7 @@ export default function OverrunPrompt({ hidden }: { hidden?: boolean }) {
         {message && `${TITLE} ${message}`}
       </p>
       {due && (
-        <div role="group" aria-label={TITLE} className="border-b border-line bg-surface px-4 py-2">
+        <div role="group" aria-label={TITLE} className="strip">
           {answer?.taskId === due.id ? (
             <OutcomePrompt
               task={due}
@@ -49,20 +51,14 @@ export default function OverrunPrompt({ hidden }: { hidden?: boolean }) {
               onCancel={() => setAnswer(null)}
             />
           ) : (
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="min-w-48 flex-1">
+            <HStack gap={2} vAlign="center" wrap="wrap">
+              <p className="grow">
                 <strong>{TITLE}</strong> {message}
               </p>
-              <button type="button" className="btn" onClick={() => setKept([...kept, due.id])}>
-                Keep going
-              </button>
-              <button type="button" className="btn" onClick={() => choose('done')}>
-                Done
-              </button>
-              <button type="button" className="btn" onClick={() => choose('stuck')}>
-                Stuck
-              </button>
-            </div>
+              <Button label="Keep going" onClick={() => setKept([...kept, due.id])} />
+              <Button label="Done" onClick={() => choose('done')} />
+              <Button label="Stuck" onClick={() => choose('stuck')} />
+            </HStack>
           )}
         </div>
       )}
