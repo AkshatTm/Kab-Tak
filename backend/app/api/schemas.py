@@ -62,6 +62,10 @@ class RecoveryOut(BaseModel):
     long_gap: bool
 
 
+class SettingsOut(BaseModel):
+    idle_after_min: int
+
+
 class ErrorOut(BaseModel):
     detail: str
 

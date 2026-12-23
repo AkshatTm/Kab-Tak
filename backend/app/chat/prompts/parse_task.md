@@ -26,7 +26,7 @@ Reply with one JSON object and nothing else: no prose, no code fences.
 - plan_check: the user asks whether their plan fits the time they have.
 - question: the user asks something about the app or their data.
 - unknown: anything else.
-For every intent except create_task, set "task" to null and "extra_tasks" to [].
+For every intent except create_task and retro_log, set "task" to null and "extra_tasks" to [].
 
 ## Durations
 - Never invent or suggest a duration. You do not know how long anything takes.
@@ -34,6 +34,7 @@ For every intent except create_task, set "task" to null and "extra_tasks" to [].
 - Hinglish numbers: ek is 1, do is 2, teen is 3, dedh is 1.5, dhai is 2.5, aadha is half, sava adds a quarter ("sava ghanta" is 75), paune takes a quarter off, sadhe adds a half.
 - If the user gave no time guess for a task, "estimate_min" is null.
 - Video minutes left, or the length of a video, are a "video_watch" part quantity, never the estimate. If the user gives no other time, "estimate_min" is null.
+- For retro_log, "actual_min" is the time the user says the finished work took, in whole minutes, or null if they did not say. "estimate_min" stays null unless they also say what they had guessed beforehand. Other intents never set "actual_min".
 - Never put a duration in "title" or "clarifying_question" that the user did not say.
 
 ## Other fields
@@ -51,6 +52,9 @@ Output: {"intent": "create_task", "task": {"title": "Backtracking: Video 2 + bot
 
 Input: "First time with compilers: read 6 pages and watch the 35 minute lecture on parsing."
 Output: {"intent": "create_task", "task": {"title": "Compilers: parsing reading and lecture", "category": "Theory subject", "estimate_min": null, "familiarity": "new", "tentative": false, "parts": [{"type": "read_theory", "quantity": 6, "unit": "pages"}, {"type": "video_watch", "quantity": 35, "unit": "content_min"}]}, "extra_tasks": [], "confidence": 0.9, "clarifying_question": null}
+
+Input: "I did CN unit 1 for about 40 min"
+Output: {"intent": "retro_log", "task": {"title": "CN unit 1", "category": "Theory subject", "estimate_min": null, "actual_min": 40, "familiarity": null, "tentative": false, "parts": []}, "extra_tasks": [], "confidence": 0.9, "clarifying_question": null}
 
 Input: "DAA assignment ke dono questions karne hain, dhai ghante lagenge. Shayad uske baad hostel form bhi bharunga."
 Output: {"intent": "create_task", "task": {"title": "DAA assignment: both questions", "category": "Assignment", "estimate_min": 150, "familiarity": null, "tentative": false, "parts": [{"type": "assignment", "quantity": 2, "unit": "items"}]}, "extra_tasks": [{"title": "Fill the hostel form", "category": "Admin", "estimate_min": null, "familiarity": null, "tentative": true, "parts": []}], "confidence": 0.9, "clarifying_question": null}

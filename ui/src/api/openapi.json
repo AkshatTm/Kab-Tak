@@ -209,6 +209,14 @@
             "title": "Reply",
             "type": "string"
           },
+          "retro_cards": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RetroCard"
+            },
+            "title": "Retro Cards",
+            "type": "array"
+          },
           "running_task": {
             "anyOf": [
               {
@@ -751,6 +759,11 @@
               }
             ],
             "title": "At"
+          },
+          "idle": {
+            "default": false,
+            "title": "Idle",
+            "type": "boolean"
           }
         },
         "title": "PauseIn",
@@ -823,6 +836,173 @@
         "title": "RecoveryOut",
         "type": "object"
       },
+      "RetroCard": {
+        "properties": {
+          "active_min": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 10000.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Min"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "estimate_min": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 10000.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate Min"
+          },
+          "outcome": {
+            "default": "done",
+            "enum": [
+              "done",
+              "partly",
+              "stuck"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "parts": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PartIn"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "raw_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Text"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "RetroCard",
+        "type": "object"
+      },
+      "RetroIn": {
+        "properties": {
+          "active_min": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 10000.0,
+            "title": "Active Min",
+            "type": "integer"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "client_key": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Key"
+          },
+          "estimate_min": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 10000.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate Min"
+          },
+          "outcome": {
+            "default": "done",
+            "enum": [
+              "done",
+              "partly",
+              "stuck"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "parts": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PartIn"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "raw_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Text"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "active_min"
+        ],
+        "title": "RetroIn",
+        "type": "object"
+      },
       "RevealOut": {
         "properties": {
           "category": {
@@ -862,6 +1042,19 @@
           "recent"
         ],
         "title": "RevealOut",
+        "type": "object"
+      },
+      "SettingsOut": {
+        "properties": {
+          "idle_after_min": {
+            "title": "Idle After Min",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "idle_after_min"
+        ],
+        "title": "SettingsOut",
         "type": "object"
       },
       "StopIn": {
@@ -1501,6 +1694,43 @@
         "summary": "Add Correction"
       }
     },
+    "/api/export": {
+      "get": {
+        "operationId": "export_api_export_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "default": "json",
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "title": "Format",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export"
+      }
+    },
     "/api/health": {
       "get": {
         "operationId": "health_api_health_get",
@@ -1539,6 +1769,24 @@
           }
         },
         "summary": "Part Types"
+      }
+    },
+    "/api/settings": {
+      "get": {
+        "operationId": "settings_api_settings_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Settings"
       }
     },
     "/api/tasks": {
@@ -1678,6 +1926,64 @@
           }
         },
         "summary": "Recovery"
+      }
+    },
+    "/api/tasks/retro": {
+      "post": {
+        "operationId": "log_retro_api_tasks_retro_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetroIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Log Retro"
       }
     },
     "/api/tasks/running": {
