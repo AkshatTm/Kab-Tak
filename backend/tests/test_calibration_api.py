@@ -5,6 +5,7 @@ from typing import Any, cast
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from sqlalchemy import Engine
 from sqlmodel import Session
 
 from app.db.engine import make_engine
@@ -12,6 +13,7 @@ from app.db.models import Setting
 from app.main import create_app
 from app.settings import Settings
 from tests.fakeclock import FakeClock
+from tests.test_shadow import rows
 
 H = {"X-KabTak-Token": "t0k"}
 
@@ -121,3 +123,71 @@ def test_thresholds_come_from_settings(
 
 def test_it_needs_the_token(client: TestClient) -> None:
     assert TestClient(client.app).get("/api/calibration").status_code == 401
+
+
+@pytest.fixture
+def migrated_engine(migrated_url: str) -> Iterator[Engine]:
+    e = make_engine(migrated_url)
+    yield e
+    e.dispose()
+
+
+def ready(client: TestClient, clock: FakeClock, url: str, done: int = 5) -> str:
+    put(url, "installed_at", (clock.now() - timedelta(days=30)).isoformat())
+    dsa = ids(client)["DSA"]
+    for n in range(done):
+        finish(client, clock, dsa, f"old {n}")
+    return dsa
+
+
+def create(client: TestClient, **extra: object) -> dict[str, Any]:
+    body = {"title": "new", "estimate_min": 10, **extra}
+    r = client.post("/api/tasks", json=body)
+    assert r.status_code == 201, r.text
+    return dict(r.json())
+
+
+def test_reveals_after_the_guess_in_prediction_mode(
+    client: TestClient, clock: FakeClock, migrated_url: str, migrated_engine: Engine
+) -> None:
+    dsa = ready(client, clock, migrated_url)
+    reveal = create(client, category_id=dsa)["reveal"]
+    assert reveal["low_min"] <= reveal["point_min"] <= reveal["high_min"]
+    assert round(reveal["point_min"]) == 20
+    assert reveal["done_count"] == 5
+    assert reveal["category"] == "DSA"
+    assert [t["title"] for t in reveal["recent"]] == [f"old {n}" for n in (4, 3, 2, 1, 0)]
+    assert [r.shown for r in rows(migrated_engine)].count(True) == 1
+    assert rows(migrated_engine)[-1].model_version == "levelA-v2"
+
+
+def test_stays_hidden_in_observation(
+    client: TestClient, clock: FakeClock, migrated_url: str, migrated_engine: Engine
+) -> None:
+    dsa = ready(client, clock, migrated_url, done=4)
+    assert create(client, category_id=dsa)["reveal"] is None
+    assert not any(r.shown for r in rows(migrated_engine))
+
+
+def test_no_reveal_without_a_guess_or_a_category(
+    client: TestClient, clock: FakeClock, migrated_url: str
+) -> None:
+    dsa = ready(client, clock, migrated_url)
+    assert create(client, category_id=dsa, estimate_min=None)["reveal"] is None
+    assert create(client)["reveal"] is None
+
+
+def test_a_retry_returns_the_same_reveal(
+    client: TestClient, clock: FakeClock, migrated_url: str
+) -> None:
+    dsa = ready(client, clock, migrated_url)
+    first = create(client, category_id=dsa, client_key="k1")["reveal"]
+    assert create(client, category_id=dsa, client_key="k1")["reveal"] == first
+
+
+def test_reading_a_task_never_carries_a_prediction(
+    client: TestClient, clock: FakeClock, migrated_url: str
+) -> None:
+    dsa = ready(client, clock, migrated_url)
+    tid = create(client, category_id=dsa)["id"]
+    assert client.get(f"/api/tasks/{tid}").json().get("reveal") is None

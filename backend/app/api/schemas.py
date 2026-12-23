@@ -5,6 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from app.calib.service import RevealOut
 from app.timer.service import TaskView
 
 
@@ -47,6 +48,10 @@ class TaskOut(BaseModel):
             closed_min=v.closed_min,
             stop_requested_at=v.stop_requested_at,
         )
+
+
+class CreatedTaskOut(TaskOut):
+    reveal: RevealOut | None  # only here: the guess is already stored (SPEC 1.6)
 
 
 class RecoveryOut(BaseModel):

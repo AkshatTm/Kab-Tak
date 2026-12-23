@@ -25,7 +25,7 @@ TWO = [sample("A", 10, 20)] * 3 + [sample("B", 10, 10)]
 
 
 def test_model_version() -> None:
-    assert MODEL_VERSION == "levelA-v1"
+    assert MODEL_VERSION == "levelA-v2"
 
 
 def test_no_data_uses_the_prior_and_has_no_spread() -> None:
@@ -123,3 +123,11 @@ def test_every_forecast_is_finite_positive_and_ordered(
 def test_rows_too_old_to_weigh_anything_are_ignored(age: float) -> None:
     rows = [Sample("A", 10, 20, age_days=age)]
     assert forecast(60, "A", rows).point_min == pytest.approx(90)
+
+
+def test_the_range_always_contains_the_point() -> None:
+    rows = [Sample("c", 10, 10, 0) for _ in range(19)] + [Sample("c", 10, 50, 0)]
+    got = forecast(100, "c", rows)
+    assert got.low_min == pytest.approx(100)
+    assert got.point_min == pytest.approx(108.380, abs=0.001)
+    assert got.high_min == got.point_min
