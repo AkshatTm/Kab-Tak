@@ -2,6 +2,12 @@
 
 One entry per change to SPEC.md: what changed and why. Newest first.
 
+## 2026-12-23 — S7: content rates, blend and backtest
+- SPEC §3.4: defined Level B training rows, activation and clipping, the Level C weight and range fallback, and what the backtest counts as "before".
+- SPEC §3.4: one row per available level, only C (else A) shown; a change of parts predicts again.
+- SPEC §3.3: `GET /calibration` gains `rates`; `reveal` gains `model_level`.
+- SPEC §2.2: removed `statsmodels` (unused).
+
 ## 2026-12-23 — S6: guess-first reveal
 - SPEC §3.3/§3.4: `POST /tasks` answers with `reveal` in prediction mode; `shown` is true only then.
 - SPEC §3.4: the range always contains the point, so `model_version` is now `levelA-v2`.

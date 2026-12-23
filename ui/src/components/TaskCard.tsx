@@ -13,7 +13,7 @@ import {
   type PartType,
   type Reveal as Prediction,
 } from '../api/client'
-import { blocker, formatMinutes, fromCard, isEdited, toTaskCreate, type Card } from '../card/cardState'
+import { blocker, formatMinutes, fromCard, isEdited, toTaskCreate, unitLabel, type Card } from '../card/cardState'
 import NumberText from './NumberText'
 import Reveal from './Reveal'
 
@@ -158,7 +158,7 @@ export default function TaskCard(props: Props) {
                         onChange={(qty) => changePart(i, { planned_qty: qty ?? NaN })}
                       />
                       <span className="dim">
-                        {typeOf(part.part_type_id)?.unit.replace('content_min', 'video min')}
+                        {unitLabel(typeOf(part.part_type_id)?.unit ?? '')}
                       </span>
                       <Button
                         label={`Remove ${label}`}
