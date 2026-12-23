@@ -1,6 +1,6 @@
 # Golden data: the Python backend's behaviour, frozen
 
-Captured from `backend/app` at commit d7b7006. All files are UTF-8. Deterministic: fake clock starting `2026-01-01T12:00:00Z`, local zone `+05:30`, throwaway databases, fake LLM.
+Captured from the Python backend (`backend/app`, since removed) at commit d7b7006; it cannot be regenerated. All files are UTF-8. Deterministic: fake clock starting `2026-01-01T12:00:00Z`, local zone `+05:30`, throwaway databases, fake LLM.
 
 ## durations.json
 - `cases[]`: `{text, spans[], stated_estimate[]}`
@@ -65,4 +65,4 @@ Export of a DB loaded from `alembic_0002.sql`. `export.json` is the exact respon
 ## Not captured
 - Random draws (`synthetic`, plan check residuals): different RNG in Rust.
 - Exact wording of transport/SDK errors in `llm_calls.error`.
-- 60 s heartbeat timer, shutdown drain, real clock, Windows vault: behaviour only in the Python tests.
+- 60 s heartbeat timer, shutdown drain, real clock, Windows vault: not part of this data.

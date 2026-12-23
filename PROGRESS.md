@@ -2,12 +2,11 @@
 
 ## Resume block
 <!-- /resume reads this. /done rewrites it. Keep it short. -->
-- **Current slice:** S6 — Prediction mode, guess-first reveal (not started; S5 merged, PR #7)
-- **Status:** tagged **S**: plan and build on Sonnet 5.5.
-- **Last commit:** see `git log -1` on `main`
-- **Open PR:** none
-- **Next prompt:** "/resume" then "/slice S6", stop after writing the plan.
-- **Blockers / notes:** S4 desktop checks are partly unchecked (see Known gaps from S4). No API key is in Credential Manager (commands in README). Windows notifications are off on this PC. `%APPDATA%\KabTak\data.db` is still an empty 0-byte file, so no real tasks are being collected yet. Dev runs use a tmp `KABTAK_DB_URL`.
+- **Current work:** Rust port of the backend (`plans/RUST_PORT.md`, ADR 0006), on branch `refactor/rust-backend`; Python is removed. Not pushed or merged.
+- **Merged on `main`:** S0–S7, S9, S10. **Not started:** S8 Insights, S11 Ship for others (both directly in Rust).
+- **Open on the port:** installer build and install / quit / relaunch check; opening a copy of the real database.
+- **After the port:** S8, S11, then `/ponytail-audit` + `/ponytail-debt`.
+- **Notes:** S4 desktop checks are partly unchecked (see Known gaps from S4). Dev runs should use a tmp `KABTAK_DB_URL`.
 
 ## Slice log
 | Slice | Model used | PR | Result / evidence | Notes |
@@ -19,7 +18,11 @@
 | S4 | Opus 5.5 (plan), Sonnet 5.5 (build, Sonnet review subagent) | #6 | pytest 429 passed; ruff + mypy clean; UI 153 tests, typecheck, lint, build green; Playwright 4 passed; cargo test 9 passed, clippy clean; installer 24.87 MiB, install / upgrade / uninstall run on this PC; screenshots `docs/screenshots/S4-*.png` | No Opus escalation. Review fixes: wake race, interrupted backup, hidden-window polling, overrun vs recovery race, prompt reopening, `taskkill` full path |
 | S5 | Sonnet 5.5 (Sonnet review subagent) | #7 | CI green including the desktop installer job; pytest 486 passed; ruff + mypy clean; UI 163 tests, typecheck, lint, build green; Playwright 5 passed; cargo test 9 passed, clippy clean; tmp-DB row `levelA-v1`, `shown = 0`; screenshot `docs/screenshots/S5-insights.png` | No Opus escalation. Review fixes: overrun answer replayed after "Still working", Esc silently answered the sleep question, wrong "Paused" message. Impeccable audit 18/20 |
 | S5.5 | Sonnet 5.6 | #8 | CI green incl. desktop job; 162 UI tests, 5 Playwright; screenshots `docs/screenshots/S5.5-*.png` | Owner asked for Astryx; light theme added; tabs open on press; recovery time stays a native input |
-| S6 | Sonnet 5.6 | (this PR) | pytest, UI tests, 6 Playwright; screenshot `docs/screenshots/S6-reveal.png` | Level A range now contains the point (`levelA-v2`) |
+| S6 | Sonnet 5.6 | #9 | 492 backend tests, 165 UI tests, 6 Playwright; screenshot `docs/screenshots/S6-reveal.png` | Level A range now contains the point (`levelA-v2`) |
+| S7 | Opus (plan), Sonnet (build) | #12 | UI 169 tests, 7 Playwright; synthetic backtest in the PR; screenshots `docs/screenshots/S7-*.png` | `--data real` not run; no separate review or design audit |
+| S9 | not recorded | #11 | pytest 512 passed; UI 170 tests, 7 Playwright; screenshot `docs/screenshots/S9-plan.png` | Prompt not run against a real LLM; desktop build not checked |
+| S10 | not recorded | #10 | pytest 517 passed; vitest 182, Playwright 7, cargo test 13; screenshot `docs/screenshots/S10-retro-card.png` | Nothing run inside the Tauri window |
+| Rust port | not recorded | (not yet) | cargo test 333 passed, 1 ignored (live eval); clippy clean; UI 192 tests, typecheck, lint; 9 Playwright; behaviour frozen in `backend/tests/golden/` (`plans/RUST_PORT.md`) | No code comments (owner rule) |
 
 ## Decisions made during build
 <!-- Small decisions. Big ones get an ADR in docs/adr/. -->
@@ -38,10 +41,23 @@
 - S5: `keep-going` takes `answers_recovery`; Esc sends false.
 - S5: the CI `desktop` job also runs on PRs that touch `backend/`, `ui/`, `src-tauri/`, `config/` or `scripts/` (it was `main` or a `desktop` label only).
 
+## Known limits (`shortcut:` notes carried over from the removed Python code)
+- The duration parser is a fixed word list, not a language parser. A missed phrase only nulls the estimate; extend the tables when the eval shows one.
+- Two tasks may both claim one stated duration; split by clause if the eval shows it.
+- One in-process database lock means one process; use a database-level guard if the backend ever runs as several.
+- The task list filters by study day in code, not SQL; push it into SQL if it gets slow.
+- Undo relies on SQLite insertion order (`rowid`); add a sequence column if this moves to Postgres.
+- Without `APPDATA`, the database goes to `~/.kabtak`.
+
+## Known gaps from S7
+- Each create re-walks up to 60 tasks inside the lock; cost grows with total history.
+- Quantities that never vary leave setup and rate inseparable.
+- α and the B/C ranges ignore recency inside the last 30.
+- `read_theory` has one unit for chapters and pages, so its rate mixes them.
+
 ## Known gaps from S2
 - Duration parsing accepts "30 min break" or "deadline in 2 hours" as the user's estimate.
 - Two tasks in one message can share one stated duration.
-- A slowly trickling LLM reply can outlast the deadline.
 - Cerebras is untested (no key).
 - Tauri window, screen reader and touch are untested.
 - Dark theme only.

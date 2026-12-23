@@ -70,26 +70,24 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
 ```
 ┌──────────────────────── Tauri 2 app (Windows) ────────────────────────┐
 │  React + Vite + TS UI  (chat, task card, today, insights, settings)   │
-│  Rust shell: tray, mini-timer window, notifications, idle detection,  │
-│              spawns + supervises the Python sidecar                   │
-└───────────────┬───────────────────────────────────────────────────────┘
-                │ HTTP on 127.0.0.1:<random free port>, per-launch token
-┌───────────────▼──────────────── Python sidecar (FastAPI) ─────────────┐
-│  api/        routes                                                   │
-│  chat/       fast-path command parser + LLM parser                    │
-│  llm/        provider chain: Groq → Cerebras → Gemini                 │
-│  timer/      session state machine                                    │
-│  calib/      Level A / B / C models, backtest, metrics                │
-│  plan/       Monte Carlo plan check                                   │
-│  db/         SQLModel + Alembic, SQLite file in %APPDATA%             │
+│  Rust shell: tray, mini-timer window, notifications, idle detection   │
+│                                                                       │
+│  Rust backend (crate `kabtak-backend`, axum), in the same process     │
+│    api/        routes                                                 │
+│    chat/       fast-path command parser + LLM parser                  │
+│    llm/        provider chain: Groq → Cerebras → Gemini               │
+│    timer/      session state machine, recovery                        │
+│    calib/      Level A / B / C models, backtest, metrics              │
+│    plan/       Monte Carlo plan check                                 │
+│    db/         rusqlite + SQL migrations, SQLite file in %APPDATA%    │
 └───────────────────────────────────────────────────────────────────────┘
+      UI → backend: HTTP on 127.0.0.1:<random free port>, per-launch token
 ```
-- During development the UI runs in the browser (`vite dev`) against `uvicorn` directly.
-- Before every Alembic upgrade at startup, `data.db` is copied to `data.db.bak-<current-revision>`; a failed migration stops the app.
-- In release, the backend is bundled with PyInstaller as a **one-folder** app, installed beside the shell, which starts and supervises it.
-  - The backend binds port 0 and prints `KABTAK_READY port=<n>`; the shell passes the token in the environment and hands port and token to the UI with `get_backend_info`.
-  - The backend exits when its stdin closes, so it never outlives the shell.
-  - A crashed backend is restarted after 1, 2 and 4 s; a fourth crash in a row is reported in the UI.
+- During development the UI runs in the browser (`vite dev`) against the `kabtak-dev` binary, which also reads the repo's `.env`. `tauri dev` uses that server too.
+- Before a migration of an existing database at startup, `data.db` is copied to `data.db.bak-<current-revision>` (an existing backup is never overwritten); a failed migration or an unknown revision stops the backend and leaves the file untouched.
+- In release, the shell starts the backend inside its own process and stops it on exit.
+  - The backend binds port 0; the shell hands the port and a per-launch token to the UI with `get_backend_info`.
+  - If the backend cannot start, the UI shows the reason.
   - The X button hides the app to the tray (told once with a notification). Quit is in the tray menu. A second launch focuses the first.
 - The backend is the long-term "time data core". Later phases (Telegram bot, Rust daemon, agent/MCP)
   talk to the same API.
@@ -99,14 +97,16 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
 |---|---|
 | Desktop | Tauri 2, Windows only |
 | UI | React 19, Vite, TypeScript, Astryx (`@astryxdesign/core`) with the Kab Tak theme (dark default, light), Recharts |
-| Backend | Python 3.12+, uv, FastAPI, Pydantic v2, SQLModel, Alembic |
-| DB | SQLite (WAL mode), Postgres-safe schema (UUID text keys, UTC ISO-8601 timestamps, no SQLite-only types) |
-| LLM | OpenAI-compatible client; Groq → Cerebras → Gemini (AI Studio) fallback chain |
-| Modelling | numpy, scipy (NNLS); MAPIE later |
-| Secrets | Environment (`.env` in dev), else Windows Credential Manager via `keyring` (service `KabTak`). The installed app reads no `.env` |
-| Tests | pytest, Hypothesis, Playwright; Vitest for UI units |
-| Lint | ruff, mypy (backend); eslint, tsc (UI); cargo clippy (Rust) |
+| Backend | Rust: axum, tokio, rusqlite (bundled SQLite), serde, ureq |
+| DB | SQLite (WAL mode), Postgres-safe schema (UUID text keys, UTC timestamps, no SQLite-only types) |
+| LLM | OpenAI-compatible HTTP client; Groq → Cerebras → Gemini (AI Studio) fallback chain |
+| Modelling | own Lawson–Hanson NNLS and seeded random generator |
+| Secrets | Environment (`.env` in dev), else Windows Credential Manager (service `KabTak`). The installed app reads no `.env` |
+| Tests | cargo test, proptest, Playwright; Vitest for UI units |
+| Lint | cargo clippy (Rust); eslint, tsc (UI) |
 | CI | GitHub Actions on `windows-latest` |
+
+The API contract is `ui/src/api/openapi.json`: it is edited by hand with the route it describes, the backend's tests check the server against it, and `npm run gen:api` generates the TypeScript types from it.
 
 ### 2.3 LLM provider chain
 - Order: **Groq (primary) → Cerebras → Gemini**. Move to the next provider on 429, 5xx, timeout (8 s), or
@@ -117,7 +117,7 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
   key come from config.
 - Default model ids are in `config/llm.toml` and **must be verified against each provider's current docs
   when implementing** (model lists change).
-- Request JSON output; validate with Pydantic. On validation failure: one retry that includes the
+- Request JSON output; validate it against the expected schema. On validation failure: one retry that includes the
   validation error, then fall through to the next provider.
 - Every call is logged to `llm_calls` (provider, model, latency, ok/error, token counts). No silent failures.
 - If all providers fail: show "Couldn't understand that — fill the card manually" with an empty editable card.
@@ -134,7 +134,7 @@ Both thresholds live in settings. The UI shows per-category progress: "Learning 
      command was typed. That moment is saved as a `stop_requested` event, so a restart keeps it and the
      running banner offers *Finish stopping*. Esc on the outcome question means keep going.
    - `undo` reverses the newest timer event of any task, once. A stop cannot be undone.
-2. **LLM path:** everything else goes to the parser with the system prompt in `chat/prompts/parse_task.md`,
+2. **LLM path:** everything else goes to the parser with the system prompt in `backend/prompts/parse_task.md`,
    the list of categories and part types, and up to 10 recent correction examples (few-shot from the user's own fixes).
 3. Output is an **intent**: `create_task | update_task | stop_with_outcome | retro_log | plan_check | question | unknown`.
 `create_task`, `question`, `unknown`, `retro_log` (a card for finished work: time taken, and optionally the guess made beforehand, both only if the user wrote them) and `plan_check` are handled; the other intents are recognised and answered "not available yet". For `plan_check` the parser lists the tasks with the user's own guesses; nothing is saved and the list opens on the Plan screen, where the user enters the available time.
@@ -149,7 +149,7 @@ stop − first start.
 
 ## 3. Data & API contract
 
-### 3.1 Tables (SQLModel)
+### 3.1 Tables
 | Table | Key columns |
 |---|---|
 | `categories` | id, name (unique), parent_id (nullable, for subcategories), created_at |
@@ -168,7 +168,7 @@ Seed part types: `video_watch (content_min)`, `read_theory (units|pages)`, `hand
 `project_coding (items)`, `other (items)`.
 Seed categories: `DSA`, `Theory subject`, `Assignment`, `Project coding`, `Admin`.
 
-### 3.2 LLM parse schema (Pydantic)
+### 3.2 LLM parse schema
 ```json
 {
   "intent": "create_task",
@@ -251,7 +251,7 @@ Notation: `E` = user estimate (min), `A` = actual active minutes, `r = ln(A / E)
 - Prediction runs after the task is saved. If it fails, the error is logged, no row is written and the save stands.
 
 **Level B — content rates (activates when tasks-with-parts ≥ 3 × number of active part types in a category)**
-- Model: `A ≈ c₀ + Σ_k rate_k · qty_k`, solved with weighted non-negative least squares (scipy `nnls`
+- Model: `A ≈ c₀ + Σ_k rate_k · qty_k`, solved with weighted non-negative least squares (Lawson–Hanson
   on √w-scaled rows). `c₀` = per-task setup overhead.
 - Uses `completed_qty` when present, otherwise `planned_qty` for `done` tasks.
 - Output example: "1 content-min of lecture ≈ 1.8 min; handwrite 1 problem ≈ 15 min".

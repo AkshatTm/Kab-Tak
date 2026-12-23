@@ -27,7 +27,7 @@ user's own logs. The LLM only turns chat into structured data and never predicts
 
 ## Operating Context
 
-- Windows desktop app (a Tauri shell around a React UI and a local Python backend); in development the
+- Windows desktop app (a Tauri shell around a React UI and a local Rust backend); in development the
   UI runs in the browser.
 - The main loop: type the task in plain words (English, Hindi or Hinglish), check the parsed task card,
   confirm, start, pause, resume, stop, mark Done, Partly or Stuck.
