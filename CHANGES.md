@@ -2,6 +2,11 @@
 
 One entry per change to SPEC.md: what changed and why. Newest first.
 
+## 2026-12-23 — S11: ship for others
+- SPEC §1.5: F15 says when onboarding opens and what it requires; new F17 (in-app updates).
+- SPEC §2.2: release row. §3.3: `GET /settings` returns key status, `PUT /settings` saves keys and adds a category.
+- The installer stays unsigned (owner decision).
+
 ## 2026-12-23 — S8: insights
 - SPEC §3.3: `GET /insights` response, default range and which tasks each figure counts. Per-category bias and the model figures leave out categories in observation.
 - UI font: Schibsted Grotesk, bundled, with the old system fonts as fallback (owner choice).
