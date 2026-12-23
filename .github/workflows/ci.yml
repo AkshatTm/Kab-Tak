@@ -9,18 +9,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: test -f SPEC.md && test -f ROADMAP.md
-  backend:
-    runs-on: windows-latest
-    defaults: { run: { working-directory: backend } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
-      - run: uv sync
-      - run: uv run python -m app.openapi ../ui/src/api/openapi.json
-      - run: git diff --exit-code -- ../ui/src/api/openapi.json
-      - run: uv run ruff check .
-      - run: uv run mypy .
-      - run: uv run pytest
   ui:
     runs-on: windows-latest
     defaults: { run: { working-directory: ui } }
@@ -41,25 +29,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: Swatinem/rust-cache@v2
-        with: { workspaces: src-tauri }
       - run: npm ci
         working-directory: ui
       - run: npm run build
         working-directory: ui
-      - run: cargo clippy --all-targets -- -D warnings
-        working-directory: src-tauri
-      - run: cargo test
-        working-directory: src-tauri
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
   e2e:
     runs-on: windows-latest
     defaults: { run: { working-directory: ui } }
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
       - uses: actions/setup-node@v4
         with: { node-version: lts/*, cache: npm, cache-dependency-path: ui/package-lock.json }
-      - run: uv sync
-        working-directory: backend
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build -p kabtak-backend --bin kabtak-dev
       - run: npm ci
       - run: npx playwright install chromium
       - run: npm run e2e
@@ -78,33 +62,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           files=$(gh api --paginate "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --jq '.[].filename')
-          if grep -qE '^(backend|ui|src-tauri|config|scripts)/' <<< "$files"; then
+          if grep -qE '^((backend|ui|src-tauri|config|scripts)/|Cargo\.(toml|lock)$)' <<< "$files"; then
             echo "bundled=true" >> "$GITHUB_OUTPUT"
           fi
   desktop:
     runs-on: windows-latest
-    needs: [changes, backend, ui, rust]
+    needs: [changes, ui, rust]
     if: github.ref == 'refs/heads/main' || needs.changes.outputs.bundled == 'true' || contains(github.event.pull_request.labels.*.name, 'desktop')
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
-      - run: uv sync
-        working-directory: backend
       - uses: actions/setup-node@v4
         with: { node-version: lts/*, cache: npm, cache-dependency-path: ui/package-lock.json }
       - run: npm ci
         working-directory: ui
       - uses: Swatinem/rust-cache@v2
-        with: { workspaces: src-tauri }
-      - run: ./scripts/build-sidecar.ps1
-      - name: Smoke test the bundled backend
-        working-directory: backend
-        env:
-          KABTAK_SIDECAR_EXE: ${{ github.workspace }}\src-tauri\binaries\kabtak-backend\kabtak-backend.exe
-        run: uv run pytest tests/test_sidecar.py -v
       - run: npx --yes @tauri-apps/cli@2.12.6 build --config src-tauri/tauri.bundle.conf.json
       - uses: actions/upload-artifact@v4
         with:
           name: kabtak-setup
-          path: src-tauri/target/release/bundle/nsis/*-setup.exe
+          path: target/release/bundle/nsis/*-setup.exe
           if-no-files-found: error

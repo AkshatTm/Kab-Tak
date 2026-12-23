@@ -7,6 +7,7 @@
 
 !macro NSIS_HOOK_PREINSTALL
   !insertmacro KABTAK_CLOSE
+  RMDir /r "$INSTDIR\kabtak-backend"
 !macroend
 
 !macro NSIS_HOOK_PREUNINSTALL

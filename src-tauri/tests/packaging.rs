@@ -18,13 +18,24 @@ fn a_bare_build_makes_no_installer() {
 }
 
 #[test]
-fn the_installer_puts_the_backend_where_the_shell_looks() {
+fn the_installer_ships_the_app_alone() {
   let bundle = &json("tauri.bundle.conf.json")["bundle"];
   assert_eq!(bundle["active"], true);
-  assert_eq!(bundle["resources"]["binaries/kabtak-backend/"], "kabtak-backend/");
-  assert!(read("src/backend.rs").contains("\"kabtak-backend/kabtak-backend\""));
+  assert!(bundle.get("resources").is_none());
   assert_eq!(bundle["windows"]["nsis"]["installMode"], "currentUser");
   assert_eq!(bundle["windows"]["nsis"]["installerHooks"], "./windows/hooks.nsh");
+}
+
+#[test]
+fn an_upgrade_removes_only_the_old_backend_folder() {
+  let hooks = read("windows/hooks.nsh");
+  let from = hooks.find("!macro NSIS_HOOK_PREINSTALL").expect("preinstall");
+  let body = &hooks[from..from + hooks[from..].find("!macroend").expect("end")];
+  let close = body.find("!insertmacro KABTAK_CLOSE").expect("closes first");
+  let remove = body.find(r#"RMDir /r "$INSTDIR\kabtak-backend""#).expect("removes the folder");
+  assert!(close < remove);
+  assert_eq!(hooks.matches("RMDir").count(), 1);
+  assert!(!hooks.contains("APPDATA"));
 }
 
 #[test]
